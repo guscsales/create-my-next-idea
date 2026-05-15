@@ -1,6 +1,7 @@
 import { z } from 'zod';
+import { cmniConfig } from '@/cmni-config';
 
-export const signupSchema = z.object({
+const baseSchema = z.object({
   organizationName: z
     .string()
     .trim()
@@ -9,4 +10,17 @@ export const signupSchema = z.object({
   email: z.string().email('auth_login_email_validation_invalid')
 });
 
-export type SignupSchema = z.infer<typeof signupSchema>;
+const passwordSchema = baseSchema
+  .extend({
+    password: z.string().min(8, 'auth_signup_password_validation_min'),
+    confirmPassword: z.string()
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'auth_signup_password_mismatch',
+    path: ['confirmPassword']
+  });
+
+export const signupSchema =
+  cmniConfig.loginType === 'emailAndPassword' ? passwordSchema : baseSchema;
+
+export type SignupSchema = z.infer<typeof passwordSchema>;

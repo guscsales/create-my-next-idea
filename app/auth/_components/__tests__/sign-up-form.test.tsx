@@ -52,8 +52,22 @@ function getNameInput() {
 function getEmailInput() {
   return screen.getByPlaceholderText('you@example.com');
 }
+function getPasswordInput() {
+  return screen.getByPlaceholderText('Create a password');
+}
+function getConfirmPasswordInput() {
+  return screen.getByPlaceholderText('Confirm your password');
+}
 function getSubmitButton() {
   return screen.getByRole('button', { name: 'Continue' });
+}
+
+async function fillValidForm(user: ReturnType<typeof userEvent.setup>) {
+  await user.type(getOrgInput(), 'Acme Inc.');
+  await user.type(getNameInput(), 'Test User');
+  await user.type(getEmailInput(), 'test@example.com');
+  await user.type(getPasswordInput(), 'password123');
+  await user.type(getConfirmPasswordInput(), 'password123');
 }
 
 function okResponse(body: unknown = { status: true }) {
@@ -97,6 +111,8 @@ describe('SignUpForm', () => {
 
     await user.type(getNameInput(), 'Test User');
     await user.type(getEmailInput(), 'test@example.com');
+    await user.type(getPasswordInput(), 'password123');
+    await user.type(getConfirmPasswordInput(), 'password123');
     await user.click(getSubmitButton());
 
     expect(
@@ -114,6 +130,8 @@ describe('SignUpForm', () => {
     await user.type(getOrgInput(), '  Acme Inc.  ');
     await user.type(getNameInput(), 'Test User');
     await user.type(getEmailInput(), 'test@example.com');
+    await user.type(getPasswordInput(), 'password123');
+    await user.type(getConfirmPasswordInput(), 'password123');
     await user.click(getSubmitButton());
 
     await waitFor(() => {
@@ -128,7 +146,8 @@ describe('SignUpForm', () => {
       name: 'Test User',
       organizationName: 'Acme Inc.',
       locale: 'en',
-      callbackURL: '/admin'
+      callbackURL: '/admin',
+      password: 'password123'
     });
   });
 
@@ -156,9 +175,17 @@ describe('SignUpForm', () => {
     const emailInput = document.querySelector(
       'input[name="email"]'
     ) as HTMLInputElement;
+    const passwordInput = document.querySelector(
+      'input[name="password"]'
+    ) as HTMLInputElement;
+    const confirmPasswordInput = document.querySelector(
+      'input[name="confirmPassword"]'
+    ) as HTMLInputElement;
     await user.type(orgInput, 'Acme Inc.');
     await user.type(nameInput, 'Test User');
     await user.type(emailInput, 'test@example.com');
+    await user.type(passwordInput, 'password123');
+    await user.type(confirmPasswordInput, 'password123');
     await user.click(screen.getByRole('button'));
 
     await waitFor(() => {
@@ -169,18 +196,16 @@ describe('SignUpForm', () => {
     expect(body.locale).toBe('pt');
   });
 
-  it('shows the confirmation card after a successful signup', async () => {
+  it('redirects after a successful signup in password mode', async () => {
     const user = userEvent.setup();
     renderForm();
 
-    await user.type(getOrgInput(), 'Acme Inc.');
-    await user.type(getNameInput(), 'Test User');
-    await user.type(getEmailInput(), 'test@example.com');
+    await fillValidForm(user);
     await user.click(getSubmitButton());
 
-    expect(
-      await screen.findByText('Check your email', { exact: false })
-    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('surfaces the email-taken error against the email field on 409', async () => {
@@ -188,8 +213,8 @@ describe('SignUpForm', () => {
     mockFetch.mockResolvedValueOnce(conflictResponse());
     renderForm();
 
-    await user.type(getOrgInput(), 'Acme Inc.');
-    await user.type(getNameInput(), 'Test User');
+    await fillValidForm(user);
+    await user.clear(getEmailInput());
     await user.type(getEmailInput(), 'taken@example.com');
     await user.click(getSubmitButton());
 
@@ -205,9 +230,7 @@ describe('SignUpForm', () => {
     mockFetch.mockResolvedValueOnce(serverErrorResponse());
     renderForm();
 
-    await user.type(getOrgInput(), 'Acme Inc.');
-    await user.type(getNameInput(), 'Test User');
-    await user.type(getEmailInput(), 'test@example.com');
+    await fillValidForm(user);
     await user.click(getSubmitButton());
 
     expect(

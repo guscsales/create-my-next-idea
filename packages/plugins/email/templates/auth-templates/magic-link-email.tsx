@@ -17,7 +17,9 @@ export default function MagicLinkEmail({ magicLinkUrl }: MagicLinkEmailProps) {
       </Text>
 
       <Section className="mb-6">
-        <ButtonLink href={magicLinkUrl}>Sign in to Create My Next Idea</ButtonLink>
+        <ButtonLink href={magicLinkUrl}>
+          Sign in to Create My Next Idea
+        </ButtonLink>
       </Section>
 
       <Text className="text-muted text-sm m-0 mb-4">

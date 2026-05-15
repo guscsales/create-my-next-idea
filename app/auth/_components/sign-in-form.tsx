@@ -3,9 +3,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MailCheckIcon } from 'lucide-react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
+import { cmniConfig } from '@/cmni-config';
 import { authClient } from '@/packages/plugins/auth/auth-client';
 import { useI18n } from '@/packages/plugins/i18n';
 import { Button } from '@/packages/ui/core-components/button';
@@ -20,12 +21,15 @@ import { Input } from '@/packages/ui/core-components/input';
 import { InputWrapper } from '@/packages/ui/core-components/input-wrapper';
 import { type LoginSchema, loginSchema } from '../_validators/login-validator';
 
+const isPasswordMode = cmniConfig.loginType === 'emailAndPassword';
+
 function encodeOAuthQuery(query: string) {
   return btoa(query).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
 export function SignInForm() {
   const { t } = useI18n();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const isOAuthFlow = searchParams.has('client_id') && searchParams.has('sig');
   const redirectTo = isOAuthFlow
@@ -46,6 +50,24 @@ export function SignInForm() {
 
   function onSubmit(data: LoginSchema) {
     startTransition(async () => {
+      if (isPasswordMode) {
+        const { error } = await authClient.signIn.email({
+          email: data.email,
+          password: data.password!,
+          callbackURL: redirectTo
+        });
+
+        if (error) {
+          setError('root', {
+            message: error.message ?? t('auth_login_error_invalid_credentials')
+          });
+          return;
+        }
+
+        router.push(redirectTo);
+        return;
+      }
+
       const { error } = await authClient.signIn.magicLink({
         email: data.email,
         callbackURL: redirectTo
@@ -88,7 +110,11 @@ export function SignInForm() {
       <Card>
         <CardHeader>
           <CardTitle>{t('auth_login_title')}</CardTitle>
-          <CardDescription>{t('auth_login_description')}</CardDescription>
+          <CardDescription>
+            {isPasswordMode
+              ? t('auth_login_description_password')
+              : t('auth_login_description')}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form
@@ -106,6 +132,31 @@ export function SignInForm() {
                 {...register('email')}
               />
             </InputWrapper>
+            {isPasswordMode && (
+              <InputWrapper>
+                <Input
+                  label={t('auth_login_password_label')}
+                  type="password"
+                  placeholder={t('auth_login_password_placeholder')}
+                  error={
+                    errors.password?.message
+                      ? t(errors.password.message)
+                      : undefined
+                  }
+                  {...register('password')}
+                />
+              </InputWrapper>
+            )}
+            {isPasswordMode && (
+              <div className="flex justify-end">
+                <Link
+                  href="/auth/forgot-password"
+                  className="text-sm text-muted-foreground hover:text-foreground underline cursor-pointer"
+                >
+                  {t('auth_login_forgot_password')}
+                </Link>
+              </div>
+            )}
             {errors.root && (
               <p className="text-sm text-destructive">{errors.root.message}</p>
             )}

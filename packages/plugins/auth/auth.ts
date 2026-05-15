@@ -17,6 +17,7 @@ import { members } from '@/packages/plugins/database/primary/schemas/members';
 import { users } from '@/packages/plugins/database/primary/schemas/users';
 import { sendEmail } from '@/packages/plugins/email/send-email';
 import MagicLinkEmail from '@/packages/plugins/email/templates/auth-templates/magic-link-email';
+import ResetPasswordEmail from '@/packages/plugins/email/templates/auth-templates/reset-password-email';
 import {
   formatCookieValue,
   getLocaleCookieKey,
@@ -156,6 +157,17 @@ export const auth = betterAuth({
           }
         }
       }
+    }
+  },
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 8,
+    sendResetPassword: async ({ user, url }) => {
+      await sendEmail({
+        to: user.email,
+        subject: 'Reset your password',
+        react: ResetPasswordEmail({ resetUrl: url, userName: user.name })
+      });
     }
   },
   plugins: [

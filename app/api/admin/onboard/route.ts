@@ -4,6 +4,7 @@ import { onboardBodySchema } from '@/packages/factory/admin/validators';
 import { requireInternalApiKey } from '@/packages/factory/internal-api';
 import { createOrganization } from '@/packages/factory/organizations/services/organization-service';
 import { syncUserOrganizations } from '@/packages/factory/users/services/user-organization-service';
+import { auth } from '@/packages/plugins/auth/auth';
 import { db } from '@/packages/plugins/database/primary/client';
 import { schema } from '@/packages/plugins/database/primary/schema-map';
 
@@ -31,16 +32,36 @@ export async function POST(request: Request) {
     );
   }
 
-  const userId = crypto.randomUUID();
+  let userId: string;
 
-  await db.insert(schema.users).values({
-    id: userId,
-    name: parsed.data.name,
-    email: parsed.data.email,
-    emailVerified: true,
-    role: 'admin',
-    active: true
-  });
+  if (parsed.data.password) {
+    const result = await auth.api.signUpEmail({
+      body: {
+        email: parsed.data.email,
+        name: parsed.data.name,
+        password: parsed.data.password
+      },
+      headers: request.headers
+    });
+
+    userId = result.user.id;
+
+    await db
+      .update(schema.users)
+      .set({ role: 'admin', active: true, emailVerified: true })
+      .where(eq(schema.users.id, userId));
+  } else {
+    userId = crypto.randomUUID();
+
+    await db.insert(schema.users).values({
+      id: userId,
+      name: parsed.data.name,
+      email: parsed.data.email,
+      emailVerified: true,
+      role: 'admin',
+      active: true
+    });
+  }
 
   const organization = await createOrganization({
     name: 'Default',

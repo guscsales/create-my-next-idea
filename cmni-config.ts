@@ -1,3 +1,4 @@
 export const cmniConfig = {
-  authenticatedPaths: ['^/admin']
+  authenticatedPaths: ['^/admin'],
+  loginType: 'emailAndPassword' as 'magic' | 'emailAndPassword'
 };

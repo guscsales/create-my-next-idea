@@ -3,9 +3,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MailCheckIcon } from 'lucide-react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
+import { cmniConfig } from '@/cmni-config';
 import { useI18n } from '@/packages/plugins/i18n';
 import { Button } from '@/packages/ui/core-components/button';
 import {
@@ -22,8 +23,11 @@ import {
   signupSchema
 } from '../_validators/signup-validator';
 
+const isPasswordMode = cmniConfig.loginType === 'emailAndPassword';
+
 export function SignUpForm() {
   const { t, locale } = useI18n();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('r') || '/admin';
   const [isPending, startTransition] = useTransition();
@@ -49,7 +53,8 @@ export function SignUpForm() {
           name: data.name,
           organizationName: data.organizationName.trim(),
           locale,
-          callbackURL: redirectTo
+          callbackURL: redirectTo,
+          ...(isPasswordMode && { password: data.password })
         })
       });
 
@@ -64,6 +69,11 @@ export function SignUpForm() {
         setError('root', {
           message: t('auth_login_error_send_failed')
         });
+        return;
+      }
+
+      if (isPasswordMode) {
+        router.push(redirectTo);
         return;
       }
 
@@ -137,6 +147,36 @@ export function SignUpForm() {
                 {...register('email')}
               />
             </InputWrapper>
+            {isPasswordMode && (
+              <InputWrapper>
+                <Input
+                  label={t('auth_signup_password_label')}
+                  type="password"
+                  placeholder={t('auth_signup_password_placeholder')}
+                  error={
+                    errors.password?.message
+                      ? t(errors.password.message)
+                      : undefined
+                  }
+                  {...register('password')}
+                />
+              </InputWrapper>
+            )}
+            {isPasswordMode && (
+              <InputWrapper>
+                <Input
+                  label={t('auth_signup_confirm_password_label')}
+                  type="password"
+                  placeholder={t('auth_signup_confirm_password_placeholder')}
+                  error={
+                    errors.confirmPassword?.message
+                      ? t(errors.confirmPassword.message)
+                      : undefined
+                  }
+                  {...register('confirmPassword')}
+                />
+              </InputWrapper>
+            )}
             {errors.root && (
               <p className="text-sm text-destructive">{errors.root.message}</p>
             )}
