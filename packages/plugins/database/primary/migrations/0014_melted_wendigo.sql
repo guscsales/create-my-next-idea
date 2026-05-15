@@ -1,1 +1,0 @@
-ALTER TABLE "content_category" ADD COLUMN "ai_write_instructions" text DEFAULT '' NOT NULL;

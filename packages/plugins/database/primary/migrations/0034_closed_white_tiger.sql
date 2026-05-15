@@ -1,1 +1,0 @@
-ALTER TABLE "signup_intent" ADD COLUMN "locale" text;

@@ -1,1 +1,0 @@
-ALTER TABLE "content_category" ADD COLUMN IF NOT EXISTS "auto_posting" boolean DEFAULT true NOT NULL;

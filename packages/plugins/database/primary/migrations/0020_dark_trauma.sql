@@ -1,1 +1,0 @@
-ALTER TABLE "user" ADD COLUMN "active_organization_id" text;

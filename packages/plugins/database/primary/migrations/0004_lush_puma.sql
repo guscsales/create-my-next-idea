@@ -1,1 +1,0 @@
-ALTER TABLE "metadata" ALTER COLUMN "relation_type" DROP NOT NULL;

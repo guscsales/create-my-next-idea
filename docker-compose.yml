@@ -1,7 +1,7 @@
 services:
   pg_main:
     image: postgres:17
-    container_name: pg-main
+    container_name: cmni-pg-main
     ports:
       - "5432:5432"
     environment:

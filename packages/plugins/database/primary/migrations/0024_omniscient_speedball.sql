@@ -1,2 +1,0 @@
-ALTER TABLE "content_category" ADD COLUMN "enable_business_offer_bridge" boolean DEFAULT false NOT NULL;--> statement-breakpoint
-ALTER TABLE "organization" ADD COLUMN "business_offers" jsonb DEFAULT '[]'::jsonb NOT NULL;
