@@ -21,8 +21,8 @@ const envSchema = z.object({
   STRIPE_SECRET_KEY: z.string(),
   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z.string(),
   STRIPE_WEBHOOK_SECRET: z.string(),
-  STRIPE_PRICE_STARTER: z.string(),
-  STRIPE_PRICE_PRO: z.string(),
+  STRIPE_PRICE_STARTER: z.string().optional(),
+  STRIPE_PRICE_PRO: z.string().optional(),
   ENABLE_TELEMETRY: z
     .preprocess((val) => val === 'true' || val === true, z.boolean())
     .optional()
