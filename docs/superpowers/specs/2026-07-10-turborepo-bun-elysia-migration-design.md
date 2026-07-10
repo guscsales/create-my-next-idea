@@ -129,6 +129,16 @@ Dev: both apps on `localhost` (7879 web, 2610 api). Cookies are shared across lo
 | ConflictError | 409 | `{ error: <message key> }` |
 | Unknown | 500 | `{ error: 'internal_error' }` (logged) |
 
+## Deliverable: Reusable Migration Guide
+
+Besides the migrated codebase, produce `docs/MIGRATION-GUIDE.md` — a detailed step-by-step playbook for migrating **other** Next.js monolith apps to this same structure. Written last, distilled from what actually happened during this migration (including gotchas hit along the way). Contents:
+
+1. Prerequisites and inventory checklist (routes, auth, webhooks, background jobs, env vars).
+2. Ordered phases with exact commands: scaffold turbo + bun workspaces → extract packages (`db`, `contracts`, `ui`, `email`, `logger`, `config`) → scaffold Elysia backend → move Better Auth (cookie/CORS config) → port routes module-by-module (thin route → service class → repository class template) → move Trigger.dev/webhooks → swap frontend hooks to Eden Treaty → rewrite RSC guards → delete `app/api`.
+3. Copy-paste templates per layer (route, service, repository, factory, error mapping, module test).
+4. Verification checklist per phase (what to run, what green looks like).
+5. Troubleshooting section: cookie domain, CORS credentials, Eden type resolution, Elysia+Zod validation, localhost dev quirks.
+
 ## Out of Scope
 
 - Deployment infrastructure (Dockerfiles, hosting choice for the Bun app) — separate task.
