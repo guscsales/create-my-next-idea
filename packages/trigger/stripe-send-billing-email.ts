@@ -1,18 +1,18 @@
+import { sendEmail } from '@repo/email';
+import SubscriptionActiveEmail from '@repo/email/templates/billing-templates/subscription-active';
+import SubscriptionCancelScheduledEmail from '@repo/email/templates/billing-templates/subscription-cancel-scheduled';
+import SubscriptionCanceledEmail from '@repo/email/templates/billing-templates/subscription-canceled';
+import SubscriptionFailedAuthEmail from '@repo/email/templates/billing-templates/subscription-failed-auth';
+import SubscriptionPastDueEmail from '@repo/email/templates/billing-templates/subscription-past-due';
+import TrialReminderEmail, {
+  type TrialReminderStage
+} from '@repo/email/templates/billing-templates/trial-reminder';
 import { createLoggerClient } from '@repo/logger';
 import { logger, task } from '@trigger.dev/sdk/v3';
 import { format } from 'date-fns';
 import { enUS, ptBR } from 'date-fns/locale';
 import { env } from '@/env';
 import { getBillingRecipientForUser } from '@/packages/factory/billing/services/billing-recipient-service';
-import { sendEmail } from '@/packages/plugins/email/send-email';
-import SubscriptionActiveEmail from '@/packages/plugins/email/templates/billing-templates/subscription-active';
-import SubscriptionCancelScheduledEmail from '@/packages/plugins/email/templates/billing-templates/subscription-cancel-scheduled';
-import SubscriptionCanceledEmail from '@/packages/plugins/email/templates/billing-templates/subscription-canceled';
-import SubscriptionFailedAuthEmail from '@/packages/plugins/email/templates/billing-templates/subscription-failed-auth';
-import SubscriptionPastDueEmail from '@/packages/plugins/email/templates/billing-templates/subscription-past-due';
-import TrialReminderEmail, {
-  type TrialReminderStage
-} from '@/packages/plugins/email/templates/billing-templates/trial-reminder';
 
 const localLogger = createLoggerClient('stripe-send-billing-email');
 

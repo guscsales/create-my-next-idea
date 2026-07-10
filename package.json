@@ -21,7 +21,7 @@
     "db:push": "bun --cwd packages/db db:push",
     "db:migrate": "bun --cwd packages/db db:migrate",
     "db:studio": "bun --cwd packages/db db:studio",
-    "email": "email dev --dir packages/plugins/email/templates --port 7777"
+    "email": "bun --cwd packages/email email"
   },
   "dependencies": {
     "@casl/ability": "^6.8.0",
@@ -44,6 +44,7 @@
     "@repo/config": "workspace:*",
     "@repo/contracts": "workspace:*",
     "@repo/db": "workspace:*",
+    "@repo/email": "workspace:*",
     "@repo/logger": "workspace:*",
     "@stripe/react-stripe-js": "^6.3.0",
     "@stripe/stripe-js": "^9.4.0",

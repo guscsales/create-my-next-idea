@@ -25,6 +25,7 @@
         "@repo/config": "workspace:*",
         "@repo/contracts": "workspace:*",
         "@repo/db": "workspace:*",
+        "@repo/email": "workspace:*",
         "@repo/logger": "workspace:*",
         "@stripe/react-stripe-js": "^6.3.0",
         "@stripe/stripe-js": "^9.4.0",
@@ -122,6 +123,19 @@
       "devDependencies": {
         "dotenv": "^17.3.1",
         "drizzle-kit": "^0.31.9",
+      },
+    },
+    "packages/email": {
+      "name": "@repo/email",
+      "version": "0.0.1",
+      "dependencies": {
+        "@react-email/components": "^1.0.10",
+        "@repo/logger": "workspace:*",
+        "react": "19.2.3",
+        "resend": "^6.9.4",
+      },
+      "devDependencies": {
+        "react-email": "^5.2.10",
       },
     },
     "packages/logger": {
@@ -766,6 +780,8 @@
     "@repo/contracts": ["@repo/contracts@workspace:packages/contracts"],
 
     "@repo/db": ["@repo/db@workspace:packages/db"],
+
+    "@repo/email": ["@repo/email@workspace:packages/email"],
 
     "@repo/logger": ["@repo/logger@workspace:packages/logger"],
 

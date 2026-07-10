@@ -11,7 +11,7 @@ vi.mock('@/env', () => ({
   }
 }));
 
-vi.mock('@/packages/plugins/email/send-email', () => ({
+vi.mock('@repo/email', () => ({
   sendEmail: vi.fn().mockResolvedValue({ data: { id: 'mock-email-id' } })
 }));
 
@@ -22,7 +22,7 @@ beforeAll(async () => {
   const mod = await import('@/packages/plugins/auth/auth');
   auth = mod.auth;
 
-  const emailMod = await import('@/packages/plugins/email/send-email');
+  const emailMod = await import('@repo/email');
   sendEmail = emailMod.sendEmail as ReturnType<typeof vi.fn>;
 });
 

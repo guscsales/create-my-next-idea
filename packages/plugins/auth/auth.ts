@@ -1,5 +1,8 @@
 import { db, schema } from '@repo/db';
 import { members, users } from '@repo/db/schemas';
+import { sendEmail } from '@repo/email';
+import MagicLinkEmail from '@repo/email/templates/auth-templates/magic-link-email';
+import ResetPasswordEmail from '@repo/email/templates/auth-templates/reset-password-email';
 import { createLoggerClient } from '@repo/logger';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
@@ -14,9 +17,6 @@ import { name as packageName } from '@/package.json';
 import { consumeSignupIntent } from '@/packages/factory/auth/signup-intent-service';
 import { getUserLocale } from '@/packages/factory/metadata/services/user-metadata-service';
 import { createTenantForUser } from '@/packages/factory/organizations/services/auto-tenant-service';
-import { sendEmail } from '@/packages/plugins/email/send-email';
-import MagicLinkEmail from '@/packages/plugins/email/templates/auth-templates/magic-link-email';
-import ResetPasswordEmail from '@/packages/plugins/email/templates/auth-templates/reset-password-email';
 import {
   formatCookieValue,
   getLocaleCookieKey,

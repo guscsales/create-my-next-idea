@@ -1,6 +1,5 @@
 import { createLoggerClient } from '@repo/logger';
 import type { ReactElement } from 'react';
-import { env } from '@/env';
 import { getResendClient } from './client';
 
 const logger = createLoggerClient('email');
@@ -11,12 +10,20 @@ interface SendEmailParams {
   react: ReactElement;
 }
 
+function getFromEmail(): string {
+  const fromEmail = process.env.RESEND_FROM_EMAIL;
+  if (!fromEmail) {
+    throw new Error('RESEND_FROM_EMAIL environment variable is not set');
+  }
+  return fromEmail;
+}
+
 export async function sendEmail({ to, subject, react }: SendEmailParams) {
   const resend = getResendClient();
 
   try {
     const result = await resend.emails.send({
-      from: env.RESEND_FROM_EMAIL,
+      from: getFromEmail(),
       to: Array.isArray(to) ? to : [to],
       subject,
       react

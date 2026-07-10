@@ -39,17 +39,14 @@ const sentEmails: Array<{
   magicLinkUrl?: string;
 }> = [];
 
-vi.mock(
-  '@/packages/plugins/email/templates/auth-templates/magic-link-email',
-  () => ({
-    default: (props: { magicLinkUrl: string }) => ({
-      type: 'magic-link-email-stub',
-      props
-    })
+vi.mock('@repo/email/templates/auth-templates/magic-link-email', () => ({
+  default: (props: { magicLinkUrl: string }) => ({
+    type: 'magic-link-email-stub',
+    props
   })
-);
+}));
 
-vi.mock('@/packages/plugins/email/send-email', () => ({
+vi.mock('@repo/email', () => ({
   sendEmail: vi.fn(
     async ({
       to,
