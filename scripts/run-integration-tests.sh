@@ -1,6 +1,15 @@
 #!/bin/bash
 set -e
 
+# Resolve the repo root from this script's own location so the harness works
+# regardless of the caller's cwd. Turbo invokes it via @repo/web-app's
+# `test:integration` script with cwd=apps/web-app, but the helpers below
+# (test-db-wait.sh, `bun db:push`, the integration vitest config) are all
+# anchored at the repo root, so we cd there first.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
+
 PKG_NAME=$(node -p "require('./package.json').name")
 CONTAINER_NAME="${PKG_NAME}-test-db"
 DATABASE_URL="postgresql://testuser:testpass@localhost:5555/testdb"
@@ -28,7 +37,7 @@ docker run --name "$CONTAINER_NAME" \
   -d postgres:17
 
 # Wait for PostgreSQL to be ready
-bash scripts/test-db-wait.sh
+bash "$SCRIPT_DIR/test-db-wait.sh"
 
 # Push schema to test database
 DATABASE_URL="$DATABASE_URL" bun db:push
@@ -40,4 +49,4 @@ DATABASE_URL="$DATABASE_URL" \
   BETTER_AUTH_ALLOWED_ORIGINS=http://localhost:3000 \
   NEXT_PUBLIC_WEBSITE_URL=http://localhost:3000 \
   ENCRYPTION_SECRET=test-encryption-secret-min-32-chars-long \
-  vitest run --config vitest.integration.config.ts
+  vitest run --config apps/web-app/vitest.integration.config.ts
