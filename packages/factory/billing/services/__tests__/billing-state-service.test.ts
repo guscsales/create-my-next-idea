@@ -36,7 +36,7 @@ const orgRows: Array<{
 const updatePayloads: Record<string, unknown>[] = [];
 const insertValues = vi.fn();
 
-vi.mock('@/packages/plugins/database/primary/client', () => ({
+vi.mock('@repo/db', () => ({
   db: {
     select: () => ({
       from: () => ({

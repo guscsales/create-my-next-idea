@@ -27,7 +27,7 @@ vi.mock(
   })
 );
 
-vi.mock('@/packages/plugins/database/primary/client', () => ({
+vi.mock('@repo/db', () => ({
   db: {
     select: () => ({
       from: () => ({

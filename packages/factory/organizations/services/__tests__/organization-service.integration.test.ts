@@ -15,8 +15,8 @@ let updateOrganization: typeof import('../organization-service').updateOrganizat
 let deleteOrganization: typeof import('../organization-service').deleteOrganization;
 let regenerateApiKey: typeof import('../organization-service').regenerateApiKey;
 let getOrganizationByApiKey: typeof import('../organization-service').getOrganizationByApiKey;
-let db: typeof import('@/packages/plugins/database/primary/client').db;
-let schema: typeof import('@/packages/plugins/database/primary/schema-map').schema;
+let db: typeof import('@repo/db').db;
+let schema: typeof import('@repo/db').schema;
 
 beforeAll(async () => {
   const service = await import('../organization-service');
@@ -27,13 +27,9 @@ beforeAll(async () => {
   regenerateApiKey = service.regenerateApiKey;
   getOrganizationByApiKey = service.getOrganizationByApiKey;
 
-  const dbMod = await import('@/packages/plugins/database/primary/client');
+  const dbMod = await import('@repo/db');
   db = dbMod.db;
-
-  const schemaMod = await import(
-    '@/packages/plugins/database/primary/schema-map'
-  );
-  schema = schemaMod.schema;
+  schema = dbMod.schema;
 
   // Clean up all related tables from previous test runs
   await db.delete(schema.members);

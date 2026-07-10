@@ -17,10 +17,10 @@
     "test:integration": "bash scripts/run-integration-tests.sh",
     "trigger:dev": "trigger dev",
     "trigger:deploy": "trigger deploy",
-    "db:generate": "USE_DOTENV=true drizzle-kit generate",
-    "db:push": "USE_DOTENV=true drizzle-kit push",
-    "db:migrate": "USE_DOTENV=true drizzle-kit migrate",
-    "db:studio": "USE_DOTENV=true drizzle-kit studio",
+    "db:generate": "bun --cwd packages/db db:generate",
+    "db:push": "bun --cwd packages/db db:push",
+    "db:migrate": "bun --cwd packages/db db:migrate",
+    "db:studio": "bun --cwd packages/db db:studio",
     "email": "email dev --dir packages/plugins/email/templates --port 7777"
   },
   "dependencies": {
@@ -42,6 +42,7 @@
     "@radix-ui/react-visually-hidden": "^1.2.4",
     "@react-email/components": "^1.0.10",
     "@repo/config": "workspace:*",
+    "@repo/db": "workspace:*",
     "@repo/logger": "workspace:*",
     "@stripe/react-stripe-js": "^6.3.0",
     "@stripe/stripe-js": "^9.4.0",

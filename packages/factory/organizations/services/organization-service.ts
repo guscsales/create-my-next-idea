@@ -1,7 +1,6 @@
+import { db, schema } from '@repo/db';
+import type { BusinessOffer } from '@repo/db/schemas';
 import { asc, count, desc, eq, ilike, or } from 'drizzle-orm';
-import { db } from '@/packages/plugins/database/primary/client';
-import { schema } from '@/packages/plugins/database/primary/schema-map';
-import type { BusinessOffer } from '@/packages/plugins/database/primary/schemas/organizations';
 import { upsertMetadata } from '../../metadata/services/metadata-service';
 import { generateApiKey } from '../../utils';
 

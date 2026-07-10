@@ -1,8 +1,8 @@
+import { db } from '@repo/db';
+import { subscriptions } from '@repo/db/schemas';
 import { createLoggerClient } from '@repo/logger';
 import { logger, schedules } from '@trigger.dev/sdk/v3';
 import { and, eq, gte, isNotNull, lte } from 'drizzle-orm';
-import { db } from '@/packages/plugins/database/primary/client';
-import { subscriptions } from '@/packages/plugins/database/primary/schemas/subscriptions';
 import type { stripeSendBillingEmail } from './stripe-send-billing-email';
 import { triggerTask } from './utils';
 

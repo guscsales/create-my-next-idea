@@ -15,8 +15,8 @@ let syncUserOrganizations: typeof import('../user-organization-service').syncUse
 let listAllOrganizations: typeof import('../user-organization-service').listAllOrganizations;
 let setUserActiveOrganization: typeof import('../user-organization-service').setUserActiveOrganization;
 let UserNotAMemberOfOrganizationError: typeof import('../user-organization-service').UserNotAMemberOfOrganizationError;
-let db: typeof import('@/packages/plugins/database/primary/client').db;
-let schema: typeof import('@/packages/plugins/database/primary/schema-map').schema;
+let db: typeof import('@repo/db').db;
+let schema: typeof import('@repo/db').schema;
 
 let testUserId: string;
 let testOrg1Id: string;
@@ -31,13 +31,9 @@ beforeAll(async () => {
   setUserActiveOrganization = service.setUserActiveOrganization;
   UserNotAMemberOfOrganizationError = service.UserNotAMemberOfOrganizationError;
 
-  const dbMod = await import('@/packages/plugins/database/primary/client');
+  const dbMod = await import('@repo/db');
   db = dbMod.db;
-
-  const schemaMod = await import(
-    '@/packages/plugins/database/primary/schema-map'
-  );
-  schema = schemaMod.schema;
+  schema = dbMod.schema;
 
   // Clean up from previous test runs
   await db.delete(schema.members);

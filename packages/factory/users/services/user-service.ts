@@ -1,3 +1,4 @@
+import { db, schema } from '@repo/db';
 import {
   and,
   asc,
@@ -9,8 +10,6 @@ import {
   or,
   sql
 } from 'drizzle-orm';
-import { db } from '@/packages/plugins/database/primary/client';
-import { schema } from '@/packages/plugins/database/primary/schema-map';
 
 export type SortDirection = 'asc' | 'desc';
 

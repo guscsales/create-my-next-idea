@@ -10,11 +10,8 @@ const mockDb = {
 
 const mockSendVerificationEmail = vi.fn();
 
-vi.mock('@/packages/plugins/database/primary/client', () => ({
-  db: mockDb
-}));
-
-vi.mock('@/packages/plugins/database/primary/schema-map', () => ({
+vi.mock('@repo/db', () => ({
+  db: mockDb,
   schema: {
     users: {
       id: 'id',
@@ -35,10 +32,6 @@ vi.mock('@/packages/plugins/auth/auth', () => ({
         mockSendVerificationEmail(...args)
     }
   }
-}));
-
-vi.mock('@/env', () => ({
-  env: {}
 }));
 
 const { POST } = await import('../route');

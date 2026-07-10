@@ -1,8 +1,7 @@
+import { db, schema } from '@repo/db';
 import { createLoggerClient } from '@repo/logger';
 import { and, eq, sql } from 'drizzle-orm';
 import { encrypt } from '@/packages/factory/encryption';
-import { db } from '@/packages/plugins/database/primary/client';
-import { schema } from '@/packages/plugins/database/primary/schema-map';
 
 const logger = createLoggerClient('MetadataService');
 

@@ -7,7 +7,7 @@ vi.mock('@/env', () => ({
   }
 }));
 
-vi.mock('@/packages/plugins/database/primary/client', () => ({
+vi.mock('@repo/db', () => ({
   db: {
     select: vi.fn().mockReturnThis(),
     from: vi.fn().mockReturnThis(),
@@ -15,10 +15,7 @@ vi.mock('@/packages/plugins/database/primary/client', () => ({
     insert: vi.fn().mockReturnThis(),
     values: vi.fn().mockReturnThis(),
     onConflictDoUpdate: vi.fn().mockResolvedValue(undefined)
-  }
-}));
-
-vi.mock('@/packages/plugins/database/primary/schema-map', () => ({
+  },
   schema: {
     metadata: {
       key: 'key',
@@ -39,7 +36,7 @@ describe('upsertEncryptedMetadata', () => {
   });
 
   it('encrypts non-null values before storing', async () => {
-    const { db } = await import('@/packages/plugins/database/primary/client');
+    const { db } = await import('@repo/db');
     const insertMock = vi.mocked(db.insert);
 
     await upsertEncryptedMetadata('org-123', 'organization', {
@@ -67,7 +64,7 @@ describe('upsertEncryptedMetadata', () => {
   });
 
   it('passes null values through without encryption', async () => {
-    const { db } = await import('@/packages/plugins/database/primary/client');
+    const { db } = await import('@repo/db');
 
     await upsertEncryptedMetadata('org-123', 'organization', {
       credentials: null
@@ -87,7 +84,7 @@ describe('upsertEncryptedMetadata', () => {
   });
 
   it('passes undefined values through without encryption', async () => {
-    const { db } = await import('@/packages/plugins/database/primary/client');
+    const { db } = await import('@repo/db');
 
     await upsertEncryptedMetadata('org-123', 'organization', {
       credentials: undefined
@@ -107,7 +104,7 @@ describe('upsertEncryptedMetadata', () => {
   });
 
   it('does nothing when entries is empty', async () => {
-    const { db } = await import('@/packages/plugins/database/primary/client');
+    const { db } = await import('@repo/db');
     const insertMock = vi.mocked(db.insert);
     insertMock.mockClear();
 

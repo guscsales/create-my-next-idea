@@ -1,6 +1,14 @@
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
 
+// @repo/db's client reads `DATABASE_URL` directly from `process.env` (it must
+// not depend on the app's `@/env` module). Unit tests that transitively
+// import the real client module — without mocking `@repo/db` itself — never
+// issue a real query, but the module still constructs a `postgres()` client
+// at import time, which throws if the var is unset. Provide a harmless
+// fallback so those tests don't fail solely due to missing env setup.
+process.env.DATABASE_URL ??= 'postgres://user:password@localhost:5432/test';
+
 // I18nProvider (used by every admin/www component test) calls useRouter() and
 // react-cookie's Cookies. Provide global no-op mocks so tests that wrap with
 // I18nProvider don't have to repeat these mocks in every file. Tests that need

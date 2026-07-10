@@ -1,11 +1,11 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { BusinessOffer } from '@repo/db/schemas';
 import { PlusIcon, Trash2 } from 'lucide-react';
 import { useTransition } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import type { OrganizationMetadata } from '@/packages/factory/metadata/models/organization-metadata';
-import type { BusinessOffer } from '@/packages/plugins/database/primary/schemas/organizations';
 import { useI18n } from '@/packages/plugins/i18n';
 import { Button } from '@/packages/ui/core-components/button';
 import {

@@ -72,19 +72,16 @@ vi.mock('@/packages/plugins/email/send-email', () => ({
 
 let auth: typeof import('../auth').auth;
 let signupRoute: typeof import('@/app/api/auth/signup/route');
-let db: typeof import('@/packages/plugins/database/primary/client').db;
-let schema: typeof import('@/packages/plugins/database/primary/schema-map').schema;
+let db: typeof import('@repo/db').db;
+let schema: typeof import('@repo/db').schema;
 
 beforeAll(async () => {
   const authMod = await import('../auth');
   auth = authMod.auth;
   signupRoute = await import('@/app/api/auth/signup/route');
-  const dbMod = await import('@/packages/plugins/database/primary/client');
+  const dbMod = await import('@repo/db');
   db = dbMod.db;
-  const schemaMod = await import(
-    '@/packages/plugins/database/primary/schema-map'
-  );
-  schema = schemaMod.schema;
+  schema = dbMod.schema;
 });
 
 beforeEach(async () => {

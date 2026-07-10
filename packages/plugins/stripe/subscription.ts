@@ -1,10 +1,10 @@
+import { db } from '@repo/db';
+import { subscriptions } from '@repo/db/schemas';
 import { createLoggerClient } from '@repo/logger';
 import { eq } from 'drizzle-orm';
 import type { PlanId } from '@/packages/factory/plans';
 import { getStripePriceId } from '@/packages/factory/plans/stripe-prices';
 import { getSubscriptionByOrganizationId } from '@/packages/factory/subscriptions/services/subscription-service';
-import { db } from '@/packages/plugins/database/primary/client';
-import { subscriptions } from '@/packages/plugins/database/primary/schemas/subscriptions';
 import { getStripeClient } from './client';
 
 const logger = createLoggerClient('stripe.subscription');

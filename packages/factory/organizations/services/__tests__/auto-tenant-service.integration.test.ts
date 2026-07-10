@@ -1,3 +1,4 @@
+import { subscriptions } from '@repo/db/schemas';
 import { and, eq } from 'drizzle-orm';
 import {
   afterAll,
@@ -8,8 +9,6 @@ import {
   it,
   vi
 } from 'vitest';
-
-import { subscriptions } from '@/packages/plugins/database/primary/schemas/subscriptions';
 
 vi.mock('@/env', () => ({
   env: {
@@ -23,8 +22,8 @@ vi.mock('@/env', () => ({
 }));
 
 let createTenantForUser: typeof import('../auto-tenant-service').createTenantForUser;
-let db: typeof import('@/packages/plugins/database/primary/client').db;
-let schema: typeof import('@/packages/plugins/database/primary/schema-map').schema;
+let db: typeof import('@repo/db').db;
+let schema: typeof import('@repo/db').schema;
 
 async function _getContentLanguages(
   orgId: string
@@ -55,13 +54,9 @@ beforeAll(async () => {
   const service = await import('../auto-tenant-service');
   createTenantForUser = service.createTenantForUser;
 
-  const dbMod = await import('@/packages/plugins/database/primary/client');
+  const dbMod = await import('@repo/db');
   db = dbMod.db;
-
-  const schemaMod = await import(
-    '@/packages/plugins/database/primary/schema-map'
-  );
-  schema = schemaMod.schema;
+  schema = dbMod.schema;
 });
 
 beforeEach(async () => {

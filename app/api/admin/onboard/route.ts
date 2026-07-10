@@ -1,3 +1,4 @@
+import { db, schema } from '@repo/db';
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { onboardBodySchema } from '@/packages/factory/admin/validators';
@@ -5,8 +6,6 @@ import { requireInternalApiKey } from '@/packages/factory/internal-api';
 import { createOrganization } from '@/packages/factory/organizations/services/organization-service';
 import { syncUserOrganizations } from '@/packages/factory/users/services/user-organization-service';
 import { auth } from '@/packages/plugins/auth/auth';
-import { db } from '@/packages/plugins/database/primary/client';
-import { schema } from '@/packages/plugins/database/primary/schema-map';
 
 export async function POST(request: Request) {
   const unauthorized = await requireInternalApiKey();

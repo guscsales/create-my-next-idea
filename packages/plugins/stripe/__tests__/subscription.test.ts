@@ -32,7 +32,7 @@ vi.mock(
 
 const updateSet = vi.fn();
 
-vi.mock('@/packages/plugins/database/primary/client', () => ({
+vi.mock('@repo/db', () => ({
   db: {
     update: () => ({
       set: (values: Record<string, unknown>) => {

@@ -1,3 +1,5 @@
+import { db } from '@repo/db';
+import { stripeEvents, subscriptions } from '@repo/db/schemas';
 import { createLoggerClient } from '@repo/logger';
 import { eq } from 'drizzle-orm';
 import type Stripe from 'stripe';
@@ -9,9 +11,6 @@ import {
   getSubscriptionByUserId,
   resolveBillingOrgIdForUser
 } from '@/packages/factory/subscriptions/services/subscription-service';
-import { db } from '@/packages/plugins/database/primary/client';
-import { stripeEvents } from '@/packages/plugins/database/primary/schemas/stripe-events';
-import { subscriptions } from '@/packages/plugins/database/primary/schemas/subscriptions';
 
 const logger = createLoggerClient('billing-state');
 

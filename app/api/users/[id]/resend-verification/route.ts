@@ -1,8 +1,7 @@
+import { db, schema } from '@repo/db';
 import { eq } from 'drizzle-orm';
 import { type NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/packages/plugins/auth/auth';
-import { db } from '@/packages/plugins/database/primary/client';
-import { schema } from '@/packages/plugins/database/primary/schema-map';
 
 export async function POST(
   _request: NextRequest,

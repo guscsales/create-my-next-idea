@@ -1,6 +1,5 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
-import { env } from '@/env';
 import { schema } from './schema-map';
 
 /*
@@ -12,9 +11,22 @@ const globalForDb = globalThis as unknown as {
 };
 
 /*
+ * Packages must not depend on app-level env modules (e.g. `@/env`). Read the
+ * connection string directly from `process.env` and fail fast with a clear
+ * error if it's missing.
+ */
+const databaseUrl = process.env.DATABASE_URL;
+
+if (!databaseUrl) {
+  throw new Error(
+    'DATABASE_URL environment variable is required to create the @repo/db client'
+  );
+}
+
+/*
  * Create the PostgreSQL connection client
  */
-const client = postgres(env.DATABASE_URL);
+const client = postgres(databaseUrl);
 
 /*
  * Create a single Drizzle client instance. In development, this will reuse an existing

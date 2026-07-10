@@ -1,0 +1,25 @@
+{
+  "name": "@repo/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas": "./src/schemas/index.ts"
+  },
+  "scripts": {
+    "test:unit": "vitest run",
+    "db:generate": "USE_DOTENV=true drizzle-kit generate",
+    "db:push": "USE_DOTENV=true drizzle-kit push",
+    "db:migrate": "USE_DOTENV=true drizzle-kit migrate",
+    "db:studio": "USE_DOTENV=true drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.1",
+    "postgres": "^3.4.8"
+  },
+  "devDependencies": {
+    "dotenv": "^17.3.1",
+    "drizzle-kit": "^0.31.9"
+  }
+}

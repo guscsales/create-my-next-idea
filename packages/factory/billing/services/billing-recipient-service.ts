@@ -1,3 +1,5 @@
+import { db } from '@repo/db';
+import { users } from '@repo/db/schemas';
 import { eq } from 'drizzle-orm';
 import { getUserLocale } from '@/packages/factory/metadata/services/user-metadata-service';
 import { PLANS, type PlanId, type PlanStatus } from '@/packages/factory/plans';
@@ -5,8 +7,6 @@ import {
   getOwnerUserIdForOrganization,
   getSubscriptionByUserId
 } from '@/packages/factory/subscriptions/services/subscription-service';
-import { db } from '@/packages/plugins/database/primary/client';
-import { users } from '@/packages/plugins/database/primary/schemas/users';
 
 export type EmailLocale = 'en' | 'pt';
 

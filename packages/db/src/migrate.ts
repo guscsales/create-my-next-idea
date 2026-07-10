@@ -1,15 +1,24 @@
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { config } from 'dotenv';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import postgres from 'postgres';
 
+/*
+ * Resolve paths relative to this package (not `process.cwd()`), so this
+ * script behaves the same whether it's invoked from the repo root or from
+ * `packages/db` directly (e.g. via `bun --cwd packages/db`).
+ */
+const currentDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(currentDir, '../../..');
+
 const nodeEnv = process.env.NODE_ENV ?? 'development';
 
 if (nodeEnv === 'development') {
-  config({ path: resolve(process.cwd(), '.env.local'), quiet: true });
+  config({ path: resolve(repoRoot, '.env.local'), quiet: true });
 } else if (nodeEnv === 'production') {
-  config({ path: resolve(process.cwd(), '.env.prod'), quiet: true });
+  config({ path: resolve(repoRoot, '.env.prod'), quiet: true });
 }
 
 (async () => {
@@ -22,7 +31,7 @@ if (nodeEnv === 'development') {
   const db = drizzle(migrationClient);
 
   await migrate(db, {
-    migrationsFolder: resolve(__dirname, 'migrations')
+    migrationsFolder: resolve(currentDir, 'migrations')
   });
   await migrationClient.end();
 })();

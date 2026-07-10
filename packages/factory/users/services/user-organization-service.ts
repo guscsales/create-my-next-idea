@@ -1,6 +1,5 @@
+import { db, schema } from '@repo/db';
 import { and, eq, inArray } from 'drizzle-orm';
-import { db } from '@/packages/plugins/database/primary/client';
-import { schema } from '@/packages/plugins/database/primary/schema-map';
 
 export class UserNotAMemberOfOrganizationError extends Error {
   constructor(userId: string, organizationId: string) {

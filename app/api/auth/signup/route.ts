@@ -1,11 +1,11 @@
 import { cmniConfig } from '@repo/config';
+import { db } from '@repo/db';
+import { users } from '@repo/db/schemas';
 import { eq } from 'drizzle-orm';
 import { type NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { captureSignupIntent } from '@/packages/factory/auth/signup-intent-service';
 import { auth } from '@/packages/plugins/auth/auth';
-import { db } from '@/packages/plugins/database/primary/client';
-import { users } from '@/packages/plugins/database/primary/schemas/users';
 
 const signupBodySchema = z.object({
   email: z.string().email(),

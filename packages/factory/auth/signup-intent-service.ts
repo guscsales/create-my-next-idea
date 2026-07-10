@@ -1,6 +1,6 @@
+import { db } from '@repo/db';
+import { signupIntents } from '@repo/db/schemas';
 import { eq } from 'drizzle-orm';
-import { db } from '@/packages/plugins/database/primary/client';
-import { signupIntents } from '@/packages/plugins/database/primary/schemas/signup-intents';
 
 export type SignupLocale = 'en' | 'pt';
 

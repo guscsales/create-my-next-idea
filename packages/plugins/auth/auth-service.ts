@@ -1,3 +1,5 @@
+import { db } from '@repo/db';
+import { members, organizations, sessions, users } from '@repo/db/schemas';
 import { differenceInCalendarDays } from 'date-fns';
 import { eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
@@ -9,11 +11,6 @@ import {
 import { auth } from '@/packages/plugins/auth/auth';
 import type { UserRole } from '@/packages/plugins/authorization';
 import { defineAbilitiesFor } from '@/packages/plugins/authorization';
-import { db } from '@/packages/plugins/database/primary/client';
-import { members } from '@/packages/plugins/database/primary/schemas/members';
-import { organizations } from '@/packages/plugins/database/primary/schemas/organizations';
-import { sessions } from '@/packages/plugins/database/primary/schemas/sessions';
-import { users } from '@/packages/plugins/database/primary/schemas/users';
 
 export interface SessionOrganizationBilling {
   id: string;

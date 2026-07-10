@@ -12,8 +12,8 @@ vi.mock('@/env', () => ({
 let getMetadataByRelation: typeof import('../metadata-service').getMetadataByRelation;
 let upsertMetadata: typeof import('../metadata-service').upsertMetadata;
 let getDefaultGlobalMetadata: typeof import('../metadata-service').getDefaultGlobalMetadata;
-let db: typeof import('@/packages/plugins/database/primary/client').db;
-let schema: typeof import('@/packages/plugins/database/primary/schema-map').schema;
+let db: typeof import('@repo/db').db;
+let schema: typeof import('@repo/db').schema;
 
 beforeAll(async () => {
   const service = await import('../metadata-service');
@@ -21,13 +21,9 @@ beforeAll(async () => {
   upsertMetadata = service.upsertMetadata;
   getDefaultGlobalMetadata = service.getDefaultGlobalMetadata;
 
-  const dbMod = await import('@/packages/plugins/database/primary/client');
+  const dbMod = await import('@repo/db');
   db = dbMod.db;
-
-  const schemaMod = await import(
-    '@/packages/plugins/database/primary/schema-map'
-  );
-  schema = schemaMod.schema;
+  schema = dbMod.schema;
 
   await db.delete(schema.metadata);
   await db.delete(schema.members);

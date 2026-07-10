@@ -1,12 +1,11 @@
-import { and, asc, eq } from 'drizzle-orm';
-
-import { db } from '@/packages/plugins/database/primary/client';
-import { members } from '@/packages/plugins/database/primary/schemas/members';
+import { db } from '@repo/db';
 import {
+  members,
   type SubscriptionRow,
-  subscriptions
-} from '@/packages/plugins/database/primary/schemas/subscriptions';
-import { users } from '@/packages/plugins/database/primary/schemas/users';
+  subscriptions,
+  users
+} from '@repo/db/schemas';
+import { and, asc, eq } from 'drizzle-orm';
 
 export async function getSubscriptionByUserId(
   userId: string

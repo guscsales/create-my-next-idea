@@ -1,6 +1,5 @@
+import { users } from '@repo/db/schemas';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { users } from '@/packages/plugins/database/primary/schemas/users';
 
 vi.mock('@/env', () => ({
   env: { STRIPE_SECRET_KEY: 'sk_test_123' }
@@ -82,7 +81,7 @@ const mockDb = {
   })
 };
 
-vi.mock('@/packages/plugins/database/primary/client', () => ({
+vi.mock('@repo/db', () => ({
   db: mockDb
 }));
 

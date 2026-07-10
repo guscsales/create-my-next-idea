@@ -13,8 +13,8 @@ let listUsers: typeof import('../user-service').listUsers;
 let createUser: typeof import('../user-service').createUser;
 let updateUser: typeof import('../user-service').updateUser;
 let deleteUser: typeof import('../user-service').deleteUser;
-let db: typeof import('@/packages/plugins/database/primary/client').db;
-let schema: typeof import('@/packages/plugins/database/primary/schema-map').schema;
+let db: typeof import('@repo/db').db;
+let schema: typeof import('@repo/db').schema;
 
 beforeAll(async () => {
   const service = await import('../user-service');
@@ -23,13 +23,9 @@ beforeAll(async () => {
   updateUser = service.updateUser;
   deleteUser = service.deleteUser;
 
-  const dbMod = await import('@/packages/plugins/database/primary/client');
+  const dbMod = await import('@repo/db');
   db = dbMod.db;
-
-  const schemaMod = await import(
-    '@/packages/plugins/database/primary/schema-map'
-  );
-  schema = schemaMod.schema;
+  schema = dbMod.schema;
 
   // Clean up all related tables from previous test runs
   await db.delete(schema.members);

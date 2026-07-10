@@ -48,7 +48,7 @@ vi.mock(
   })
 );
 
-vi.mock('@/packages/plugins/database/primary/client', () => ({
+vi.mock('@repo/db', () => ({
   db: {
     select: () => makeSelectChain(),
     update: (table: { _tableName?: string }) => ({
@@ -66,16 +66,10 @@ vi.mock('@/packages/plugins/database/primary/client', () => ({
   }
 }));
 
-vi.mock('@/packages/plugins/database/primary/schemas/organizations', () => ({
-  organizations: { _tableName: 'organizations' }
-}));
-vi.mock('@/packages/plugins/database/primary/schemas/users', () => ({
-  users: { _tableName: 'users', id: 'users.id', activeOrganizationId: 'col' }
-}));
-vi.mock('@/packages/plugins/database/primary/schemas/members', () => ({
-  members: { _tableName: 'members', userId: 'col', organizationId: 'col' }
-}));
-vi.mock('@/packages/plugins/database/primary/schemas/sessions', () => ({
+vi.mock('@repo/db/schemas', () => ({
+  organizations: { _tableName: 'organizations' },
+  users: { _tableName: 'users', id: 'users.id', activeOrganizationId: 'col' },
+  members: { _tableName: 'members', userId: 'col', organizationId: 'col' },
   sessions: { _tableName: 'sessions', id: 'col' }
 }));
 

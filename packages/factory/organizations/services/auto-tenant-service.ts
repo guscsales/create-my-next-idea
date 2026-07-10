@@ -1,8 +1,7 @@
+import { db, schema } from '@repo/db';
+import { subscriptions } from '@repo/db/schemas';
 import { eq } from 'drizzle-orm';
 import { getTrialEndDate } from '@/packages/factory/plans';
-import { db } from '@/packages/plugins/database/primary/client';
-import { schema } from '@/packages/plugins/database/primary/schema-map';
-import { subscriptions } from '@/packages/plugins/database/primary/schemas/subscriptions';
 import { upsertMetadata } from '../../metadata/services/metadata-service';
 import { generateApiKey, normalizeString, randomId } from '../../utils';
 
