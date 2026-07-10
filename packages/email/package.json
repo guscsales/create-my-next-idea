@@ -1,0 +1,23 @@
+{
+  "name": "@repo/email",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./templates/*": "./src/templates/*"
+  },
+  "scripts": {
+    "test:unit": "vitest run",
+    "email": "email dev --dir src/templates --port 7777"
+  },
+  "dependencies": {
+    "@react-email/components": "^1.0.10",
+    "@repo/logger": "workspace:*",
+    "react": "19.2.3",
+    "resend": "^6.9.4"
+  },
+  "devDependencies": {
+    "react-email": "^5.2.10"
+  }
+}
