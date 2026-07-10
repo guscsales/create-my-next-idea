@@ -129,6 +129,16 @@ Dev: both apps on `localhost` (7879 web, 2610 api). Cookies are shared across lo
 | ConflictError | 409 | `{ error: <message key> }` |
 | Unknown | 500 | `{ error: 'internal_error' }` (logged) |
 
+## Deployment Artifacts (Docker)
+
+Backend deploys to Vercel via **Container Images** (pattern from sibling repo `~/workspace/codegus/vercel-docker-test`):
+
+- **`Dockerfile.vercel` at repo root** — Vercel auto-detects this file and routes all traffic to the container. Based on `oven/bun:1-alpine`. Monorepo-aware: copies root `package.json` + `bun.lock` + workspace `package.json`s, `bun install --frozen-lockfile`, copies `apps/backend` + `packages/*` sources, runs `bun run apps/backend/src/index.ts`. Listens on `PORT` (default `80`, Vercel's container default). The backend Vercel project uses the repo root; the web-app is a separate Vercel project with `rootDirectory: apps/web-app` (Next.js preset).
+- **`.dockerignore`** at repo root (node_modules, .next, coverage, .database, apps/web-app).
+- **`docker-compose.yml`** (root, extended) — existing `pg_main` (postgres:17) stays; add `api` service: `build: { context: ., dockerfile: Dockerfile.vercel }`, dev command `bun --watch apps/backend/src/index.ts`, source volume mount + anonymous `node_modules` volume (image deps win over host), ports `2610:80`, depends_on `pg_main`.
+
+Dev flow: `docker compose up --build` gives postgres + hot-reload backend; or bare `bun dev` per app via turbo.
+
 ## Deliverable: Reusable Migration Guide
 
 Besides the migrated codebase, produce `docs/MIGRATION-GUIDE.md` — a detailed step-by-step playbook for migrating **other** Next.js monolith apps to this same structure. Written last, distilled from what actually happened during this migration (including gotchas hit along the way). Contents:
@@ -141,6 +151,6 @@ Besides the migrated codebase, produce `docs/MIGRATION-GUIDE.md` — a detailed 
 
 ## Out of Scope
 
-- Deployment infrastructure (Dockerfiles, hosting choice for the Bun app) — separate task.
+- CI pipelines and actual Vercel project provisioning (Dockerfile.vercel + compose ARE in scope; wiring the Vercel projects/domains is a follow-up).
 - New features or API redesigns: routes keep current paths/semantics under `api.<domain>`.
 - Magic-link login (config flag exists; only emailAndPassword is wired today and that stays).
