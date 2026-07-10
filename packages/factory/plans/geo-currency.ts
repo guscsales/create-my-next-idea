@@ -1,4 +1,4 @@
-import type { Currency } from './plans-config';
+import type { Currency } from '@repo/contracts/plans';
 
 export function getCurrencyFromCountry(country: string | null): Currency {
   if (!country) return 'usd';

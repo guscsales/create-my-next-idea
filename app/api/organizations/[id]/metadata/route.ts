@@ -1,9 +1,9 @@
+import { upsertMetadataBodySchema } from '@repo/contracts';
 import { NextResponse } from 'next/server';
 import {
   getMetadataByRelation,
   upsertMetadata
 } from '@/packages/factory/metadata/services/metadata-service';
-import { upsertMetadataBodySchema } from '@/packages/factory/metadata/validators';
 
 export async function GET(
   _request: Request,

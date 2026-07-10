@@ -1,5 +1,5 @@
+import { PLAN_IDS, type PlanId } from '@repo/contracts/plans';
 import { env } from '@/env';
-import { PLAN_IDS, type PlanId } from './plans-config';
 
 const PLAN_TO_STRIPE_PRICE_ID: Record<PlanId, string | undefined> = {
   trial: undefined,

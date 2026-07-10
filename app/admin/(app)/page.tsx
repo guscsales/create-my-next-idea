@@ -1,7 +1,7 @@
+import type { UserRole } from '@repo/contracts/authorization';
 import { redirect } from 'next/navigation';
 import { listUserOrganizations } from '@/packages/factory/users/services/user-organization-service';
 import { requireSession } from '@/packages/plugins/auth/auth-guard';
-import type { UserRole } from '@/packages/plugins/authorization';
 
 export default async function AdminPage() {
   const session = await requireSession('/admin');

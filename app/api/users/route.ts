@@ -1,3 +1,4 @@
+import { createUserBodySchema } from '@repo/contracts';
 import { type NextRequest, NextResponse } from 'next/server';
 import {
   createUser,
@@ -5,7 +6,6 @@ import {
   type SortDirection,
   type UserSortField
 } from '@/packages/factory/users/services/user-service';
-import { createUserBodySchema } from '@/packages/factory/users/validators';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;

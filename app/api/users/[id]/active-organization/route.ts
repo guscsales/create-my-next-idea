@@ -1,9 +1,9 @@
+import { setUserActiveOrganizationBodySchema } from '@repo/contracts';
 import { type NextRequest, NextResponse } from 'next/server';
 import {
   setUserActiveOrganization,
   UserNotAMemberOfOrganizationError
 } from '@/packages/factory/users/services/user-organization-service';
-import { setUserActiveOrganizationBodySchema } from '@/packages/factory/users/validators';
 
 export async function PUT(
   request: NextRequest,

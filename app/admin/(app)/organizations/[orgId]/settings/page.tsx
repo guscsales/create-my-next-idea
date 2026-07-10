@@ -1,6 +1,6 @@
+import type { OrganizationMetadata } from '@repo/contracts';
 import type { Metadata } from 'next';
 import { getI18n } from '@/app/admin/_i18n/server';
-import type { OrganizationMetadata } from '@/packages/factory/metadata/models/organization-metadata';
 import { getMetadataByRelation } from '@/packages/factory/metadata/services/metadata-service';
 import { getOrganizationById } from '@/packages/factory/organizations/services/organization-service';
 import { AppPageContent } from '@/packages/ui/app-components/app-page-content';

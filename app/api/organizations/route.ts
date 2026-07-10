@@ -1,3 +1,4 @@
+import { createOrganizationBodySchema } from '@repo/contracts';
 import { type NextRequest, NextResponse } from 'next/server';
 import {
   createOrganization,
@@ -5,7 +6,6 @@ import {
   type OrganizationSortField,
   type SortDirection
 } from '@/packages/factory/organizations/services/organization-service';
-import { createOrganizationBodySchema } from '@/packages/factory/organizations/validators';
 import { listAllOrganizations } from '@/packages/factory/users/services/user-organization-service';
 
 export async function GET(request: NextRequest) {

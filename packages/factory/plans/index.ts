@@ -1,4 +1,3 @@
-export { getCurrencyFromCountry } from './geo-currency';
 export {
   type Currency,
   type FeatureKeyEntry,
@@ -18,5 +17,6 @@ export {
   type PurchasablePlanId,
   SUPPORTED_CURRENCIES,
   TRIAL_DURATION_DAYS
-} from './plans-config';
+} from '@repo/contracts/plans';
+export { getCurrencyFromCountry } from './geo-currency';
 export { getPlanById, getTrialEndDate, isPaidPlan } from './utils';

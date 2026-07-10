@@ -1,8 +1,8 @@
 import 'server-only';
 
+import type { Currency, PlanId } from '@repo/contracts/plans';
 import { unstable_cache } from 'next/cache';
 import { getStripeClient } from '@/packages/plugins/stripe/client';
-import type { Currency, PlanId } from './plans-config';
 import { getStripePriceIdRecord } from './stripe-prices';
 
 export interface FormattedPrice {

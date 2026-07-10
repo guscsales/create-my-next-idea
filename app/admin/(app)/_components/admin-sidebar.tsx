@@ -1,8 +1,8 @@
 'use client';
 
+import type { AppAction, AppSubject } from '@repo/contracts/authorization';
 import { SettingsIcon, UsersIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import type { AppAction, AppSubject } from '@/packages/plugins/authorization';
 import { useAbility } from '@/packages/plugins/authorization/ability-provider';
 import { useI18n } from '@/packages/plugins/i18n';
 import {

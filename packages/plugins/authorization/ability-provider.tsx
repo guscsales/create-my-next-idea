@@ -1,8 +1,11 @@
 'use client';
 
+import {
+  type AppAbility,
+  defineAbilitiesFor,
+  type UserRole
+} from '@repo/contracts/authorization';
 import { createContext, useContext, useMemo } from 'react';
-import { type AppAbility, defineAbilitiesFor } from './abilities';
-import type { UserRole } from './roles';
 
 const AbilityContext = createContext<AppAbility | null>(null);
 

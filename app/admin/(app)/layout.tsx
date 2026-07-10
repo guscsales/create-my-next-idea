@@ -1,3 +1,9 @@
+import type {
+  AppAction,
+  AppSubject,
+  UserRole
+} from '@repo/contracts/authorization';
+import { defineAbilitiesFor } from '@repo/contracts/authorization';
 import { BuildingIcon, UsersIcon } from 'lucide-react';
 import { cookies, headers } from 'next/headers';
 import { getI18n } from '@/app/admin/_i18n/server';
@@ -7,12 +13,6 @@ import {
   requireBillingActive,
   requireSession
 } from '@/packages/plugins/auth/auth-guard';
-import type {
-  AppAction,
-  AppSubject,
-  UserRole
-} from '@/packages/plugins/authorization';
-import { defineAbilitiesFor } from '@/packages/plugins/authorization';
 import { AbilityProvider } from '@/packages/plugins/authorization/ability-provider';
 import {
   SidebarInset,

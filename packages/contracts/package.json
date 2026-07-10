@@ -1,0 +1,18 @@
+{
+  "name": "@repo/contracts",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./authorization": "./src/authorization/index.ts",
+    "./plans": "./src/plans.ts"
+  },
+  "scripts": {
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@casl/ability": "^6.8.0",
+    "zod": "^4.3.6"
+  }
+}

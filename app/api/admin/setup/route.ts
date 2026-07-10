@@ -1,9 +1,9 @@
+import { setupBodySchema } from '@repo/contracts';
 import { NextResponse } from 'next/server';
 import {
   isSetupRequired,
   performSetup
 } from '@/packages/factory/setup/services/setup-service';
-import { setupBodySchema } from '@/packages/factory/setup/validators';
 
 export async function GET() {
   const setupRequired = await isSetupRequired();

@@ -1,9 +1,9 @@
+import { updateUserBodySchema } from '@repo/contracts';
 import { type NextRequest, NextResponse } from 'next/server';
 import {
   deleteUser,
   updateUser
 } from '@/packages/factory/users/services/user-service';
-import { updateUserBodySchema } from '@/packages/factory/users/validators';
 import { getSession } from '@/packages/plugins/auth/auth-service';
 
 export async function PUT(

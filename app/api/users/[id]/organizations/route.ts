@@ -1,9 +1,9 @@
+import { syncUserOrganizationsBodySchema } from '@repo/contracts';
 import { type NextRequest, NextResponse } from 'next/server';
 import {
   listUserOrganizations,
   syncUserOrganizations
 } from '@/packages/factory/users/services/user-organization-service';
-import { syncUserOrganizationsBodySchema } from '@/packages/factory/users/validators';
 
 export async function GET(
   _request: NextRequest,

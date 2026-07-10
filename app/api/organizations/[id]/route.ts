@@ -1,3 +1,4 @@
+import { updateOrganizationBodySchema } from '@repo/contracts';
 import { type NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/packages/factory/core';
 import { getMetadataByRelation } from '@/packages/factory/metadata/services/metadata-service';
@@ -6,7 +7,6 @@ import {
   getOrganizationById,
   updateOrganization
 } from '@/packages/factory/organizations/services/organization-service';
-import { updateOrganizationBodySchema } from '@/packages/factory/organizations/validators';
 
 export async function GET(
   _request: NextRequest,

@@ -1,9 +1,9 @@
+import type { UserMetadata } from '@repo/contracts';
 import {
   DEFAULT_LANGUAGE_CODE,
   LANGUAGE_CODES,
   type LanguageCode
 } from '../../languages';
-import type { UserMetadata } from '../models/user-metadata';
 import { getMetadataByRelation, upsertMetadata } from './metadata-service';
 
 function _isLanguageCode(value: unknown): value is LanguageCode {

@@ -1,9 +1,9 @@
 import 'server-only';
 
+import type { Currency } from '@repo/contracts/plans';
 import { headers } from 'next/headers';
 import { env } from '@/env';
 import { getCurrencyFromCountry } from './geo-currency';
-import type { Currency } from './plans-config';
 
 export async function getCurrencyFromRequest(): Promise<Currency> {
   if (env.MOCK_COUNTRY) {

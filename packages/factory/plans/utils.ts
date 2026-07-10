@@ -1,10 +1,10 @@
-import { addDays } from 'date-fns';
 import {
   PLANS,
   type Plan,
   type PlanId,
   TRIAL_DURATION_DAYS
-} from './plans-config';
+} from '@repo/contracts/plans';
+import { addDays } from 'date-fns';
 
 export function getPlanById(planId: PlanId): Plan {
   return PLANS[planId];

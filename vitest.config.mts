@@ -18,7 +18,12 @@ export default defineConfig({
     environment: 'happy-dom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
-    exclude: ['**/*.integration.test.ts', 'node_modules/**', '.claude/**', '.trigger/**'],
+    exclude: [
+      '**/*.integration.test.ts',
+      '**/node_modules/**',
+      '.claude/**',
+      '.trigger/**'
+    ],
     coverage: {
       reporter: ['text', 'html'],
       reportsDirectory: './coverage'
