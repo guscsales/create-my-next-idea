@@ -1,7 +1,7 @@
+import { getTrialEndDate } from '@legacy/factory/plans';
 import { db, schema } from '@repo/db';
 import { subscriptions } from '@repo/db/schemas';
 import { eq } from 'drizzle-orm';
-import { getTrialEndDate } from '@/packages/factory/plans';
 import { upsertMetadata } from '../../metadata/services/metadata-service';
 import { generateApiKey, normalizeString, randomId } from '../../utils';
 

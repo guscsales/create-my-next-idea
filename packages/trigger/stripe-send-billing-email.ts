@@ -1,3 +1,4 @@
+import { getBillingRecipientForUser } from '@legacy/factory/billing/services/billing-recipient-service';
 import { sendEmail } from '@repo/email';
 import SubscriptionActiveEmail from '@repo/email/templates/billing-templates/subscription-active';
 import SubscriptionCancelScheduledEmail from '@repo/email/templates/billing-templates/subscription-cancel-scheduled';
@@ -12,7 +13,6 @@ import { logger, task } from '@trigger.dev/sdk/v3';
 import { format } from 'date-fns';
 import { enUS, ptBR } from 'date-fns/locale';
 import { env } from '@/env';
-import { getBillingRecipientForUser } from '@/packages/factory/billing/services/billing-recipient-service';
 
 const localLogger = createLoggerClient('stripe-send-billing-email');
 

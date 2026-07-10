@@ -1,7 +1,7 @@
+import type { SubscriptionSyncResult } from '@legacy/factory/billing/services/billing-state-service';
+import type { stripeSendBillingEmail } from '@legacy/trigger/stripe-send-billing-email';
+import { triggerTask } from '@legacy/trigger/utils';
 import type Stripe from 'stripe';
-import type { SubscriptionSyncResult } from '@/packages/factory/billing/services/billing-state-service';
-import type { stripeSendBillingEmail } from '@/packages/trigger/stripe-send-billing-email';
-import { triggerTask } from '@/packages/trigger/utils';
 
 interface DispatchOptions {
   eventId?: string;

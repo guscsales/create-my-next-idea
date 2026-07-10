@@ -27,7 +27,7 @@ vi.mock('@repo/db', () => ({
   }
 }));
 
-import { decrypt } from '@/packages/factory/encryption';
+import { decrypt } from '@legacy/factory/encryption';
 import { upsertEncryptedMetadata } from '../metadata-service';
 
 describe('upsertEncryptedMetadata', () => {

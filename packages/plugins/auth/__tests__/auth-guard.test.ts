@@ -18,14 +18,11 @@ vi.mock('@/env', () => ({
   }
 }));
 
-vi.mock(
-  '@/packages/factory/subscriptions/services/subscription-service',
-  () => ({
-    getSubscriptionByUserId: (...args: unknown[]) =>
-      mockGetSubscriptionByUserId(...args),
-    resolveBillingOrgIdForUser: vi.fn(async () => 'org_1')
-  })
-);
+vi.mock('@legacy/factory/subscriptions/services/subscription-service', () => ({
+  getSubscriptionByUserId: (...args: unknown[]) =>
+    mockGetSubscriptionByUserId(...args),
+  resolveBillingOrgIdForUser: vi.fn(async () => 'org_1')
+}));
 
 vi.mock('@repo/db', () => ({
   db: {
@@ -58,7 +55,7 @@ vi.mock('next/navigation', () => ({
   }
 }));
 
-vi.mock('@/packages/plugins/auth/auth', () => ({
+vi.mock('@legacy/plugins/auth/auth', () => ({
   auth: {
     api: {
       getSession: (...args: unknown[]) => mockGetSession(...args)

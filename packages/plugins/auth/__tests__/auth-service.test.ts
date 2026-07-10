@@ -40,13 +40,10 @@ function makeSelectChain() {
   };
 }
 
-vi.mock(
-  '@/packages/factory/subscriptions/services/subscription-service',
-  () => ({
-    getSubscriptionByUserId: vi.fn(async () => null),
-    resolveBillingOrgIdForUser: vi.fn(async () => null)
-  })
-);
+vi.mock('@legacy/factory/subscriptions/services/subscription-service', () => ({
+  getSubscriptionByUserId: vi.fn(async () => null),
+  resolveBillingOrgIdForUser: vi.fn(async () => null)
+}));
 
 vi.mock('@repo/db', () => ({
   db: {
@@ -73,7 +70,7 @@ vi.mock('@repo/db/schemas', () => ({
   sessions: { _tableName: 'sessions', id: 'col' }
 }));
 
-vi.mock('@/packages/plugins/auth/auth', () => ({
+vi.mock('@legacy/plugins/auth/auth', () => ({
   auth: { api: { getSession: vi.fn() } }
 }));
 

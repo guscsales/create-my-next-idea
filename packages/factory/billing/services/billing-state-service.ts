@@ -1,16 +1,16 @@
-import { db } from '@repo/db';
-import { stripeEvents, subscriptions } from '@repo/db/schemas';
-import { createLoggerClient } from '@repo/logger';
-import { eq } from 'drizzle-orm';
-import type Stripe from 'stripe';
-import type { PlanId, PlanStatus } from '@/packages/factory/plans';
-import { resolvePlanIdFromPriceId as _resolvePlanIdFromPriceId } from '@/packages/factory/plans/stripe-prices';
+import type { PlanId, PlanStatus } from '@legacy/factory/plans';
+import { resolvePlanIdFromPriceId as _resolvePlanIdFromPriceId } from '@legacy/factory/plans/stripe-prices';
 import {
   getOwnerUserIdForOrganization,
   getSubscriptionByStripeCustomerId,
   getSubscriptionByUserId,
   resolveBillingOrgIdForUser
-} from '@/packages/factory/subscriptions/services/subscription-service';
+} from '@legacy/factory/subscriptions/services/subscription-service';
+import { db } from '@repo/db';
+import { stripeEvents, subscriptions } from '@repo/db/schemas';
+import { createLoggerClient } from '@repo/logger';
+import { eq } from 'drizzle-orm';
+import type Stripe from 'stripe';
 
 const logger = createLoggerClient('billing-state');
 

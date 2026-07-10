@@ -1,3 +1,6 @@
+import { getSubscriptionByUserId } from '@legacy/factory/subscriptions/services/subscription-service';
+import { auth } from '@legacy/plugins/auth/auth';
+import { bindSession } from '@legacy/plugins/auth/auth-service';
 import type {
   AppAction,
   AppSubject,
@@ -6,9 +9,6 @@ import type {
 import { defineAbilitiesFor } from '@repo/contracts/authorization';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getSubscriptionByUserId } from '@/packages/factory/subscriptions/services/subscription-service';
-import { auth } from '@/packages/plugins/auth/auth';
-import { bindSession } from '@/packages/plugins/auth/auth-service';
 
 const BILLING_INACTIVE_STATUSES = ['past_due', 'canceled', 'unpaid'] as const;
 

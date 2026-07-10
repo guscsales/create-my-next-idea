@@ -1,3 +1,6 @@
+import { consumeSignupIntent } from '@legacy/factory/auth/signup-intent-service';
+import { getUserLocale } from '@legacy/factory/metadata/services/user-metadata-service';
+import { createTenantForUser } from '@legacy/factory/organizations/services/auto-tenant-service';
 import { db, schema } from '@repo/db';
 import { members, users } from '@repo/db/schemas';
 import { sendEmail } from '@repo/email';
@@ -13,15 +16,8 @@ import { organization } from 'better-auth/plugins/organization';
 import { eq } from 'drizzle-orm';
 import { cookies, headers } from 'next/headers';
 import { env } from '@/env';
+import { formatCookieValue, getLocaleCookieKey, i18nConfig } from '@/lib/i18n';
 import { name as packageName } from '@/package.json';
-import { consumeSignupIntent } from '@/packages/factory/auth/signup-intent-service';
-import { getUserLocale } from '@/packages/factory/metadata/services/user-metadata-service';
-import { createTenantForUser } from '@/packages/factory/organizations/services/auto-tenant-service';
-import {
-  formatCookieValue,
-  getLocaleCookieKey,
-  i18nConfig
-} from '@/packages/plugins/i18n';
 
 const authLogger = createLoggerClient('auth');
 

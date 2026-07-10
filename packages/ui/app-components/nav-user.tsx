@@ -1,5 +1,6 @@
 'use client';
 
+import { authClient } from '@legacy/plugins/auth/auth-client';
 import {
   ChevronsUpDownIcon,
   CreditCardIcon,
@@ -8,7 +9,6 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { authClient } from '@/packages/plugins/auth/auth-client';
 import { Avatar, AvatarFallback, AvatarImage } from '../core-components/avatar';
 import {
   DropdownMenu,

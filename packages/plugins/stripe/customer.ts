@@ -1,13 +1,13 @@
+import {
+  getOwnerUserIdForOrganization,
+  getSubscriptionByUserId,
+  resolveBillingOrgIdForUser
+} from '@legacy/factory/subscriptions/services/subscription-service';
 import { db } from '@repo/db';
 import { organizations, subscriptions, users } from '@repo/db/schemas';
 import { createLoggerClient } from '@repo/logger';
 import { eq } from 'drizzle-orm';
 import type Stripe from 'stripe';
-import {
-  getOwnerUserIdForOrganization,
-  getSubscriptionByUserId,
-  resolveBillingOrgIdForUser
-} from '@/packages/factory/subscriptions/services/subscription-service';
 import { getStripeClient } from './client';
 
 const logger = createLoggerClient('stripe.customer');

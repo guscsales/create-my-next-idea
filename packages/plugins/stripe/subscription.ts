@@ -1,10 +1,10 @@
+import type { PlanId } from '@legacy/factory/plans';
+import { getStripePriceId } from '@legacy/factory/plans/stripe-prices';
+import { getSubscriptionByOrganizationId } from '@legacy/factory/subscriptions/services/subscription-service';
 import { db } from '@repo/db';
 import { subscriptions } from '@repo/db/schemas';
 import { createLoggerClient } from '@repo/logger';
 import { eq } from 'drizzle-orm';
-import type { PlanId } from '@/packages/factory/plans';
-import { getStripePriceId } from '@/packages/factory/plans/stripe-prices';
-import { getSubscriptionByOrganizationId } from '@/packages/factory/subscriptions/services/subscription-service';
 import { getStripeClient } from './client';
 
 const logger = createLoggerClient('stripe.subscription');

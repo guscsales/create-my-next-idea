@@ -1,12 +1,12 @@
-import { db } from '@repo/db';
-import { users } from '@repo/db/schemas';
-import { eq } from 'drizzle-orm';
-import { getUserLocale } from '@/packages/factory/metadata/services/user-metadata-service';
-import { PLANS, type PlanId, type PlanStatus } from '@/packages/factory/plans';
+import { getUserLocale } from '@legacy/factory/metadata/services/user-metadata-service';
+import { PLANS, type PlanId, type PlanStatus } from '@legacy/factory/plans';
 import {
   getOwnerUserIdForOrganization,
   getSubscriptionByUserId
-} from '@/packages/factory/subscriptions/services/subscription-service';
+} from '@legacy/factory/subscriptions/services/subscription-service';
+import { db } from '@repo/db';
+import { users } from '@repo/db/schemas';
+import { eq } from 'drizzle-orm';
 
 export type EmailLocale = 'en' | 'pt';
 

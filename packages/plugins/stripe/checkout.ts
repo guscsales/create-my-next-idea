@@ -1,6 +1,6 @@
+import { isPaidPlan, type PlanId } from '@legacy/factory/plans';
+import { getStripePriceId } from '@legacy/factory/plans/stripe-prices';
 import { createLoggerClient } from '@repo/logger';
-import { isPaidPlan, type PlanId } from '@/packages/factory/plans';
-import { getStripePriceId } from '@/packages/factory/plans/stripe-prices';
 import { getStripeClient } from './client';
 import { getOrCreateStripeCustomer } from './customer';
 

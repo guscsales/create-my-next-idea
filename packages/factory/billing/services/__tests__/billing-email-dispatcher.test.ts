@@ -6,7 +6,7 @@ vi.mock('@/env', () => ({
 
 const mockTriggerTask = vi.fn();
 
-vi.mock('@/packages/trigger/utils', () => ({
+vi.mock('@legacy/trigger/utils', () => ({
   triggerTask: (...args: unknown[]) => mockTriggerTask(...args)
 }));
 

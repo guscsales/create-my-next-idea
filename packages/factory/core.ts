@@ -1,6 +1,6 @@
+import { auth } from '@legacy/plugins/auth/auth';
 import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
-import { auth } from '@/packages/plugins/auth/auth';
 import { getOrganizationByApiKey } from './organizations/services/organization-service';
 
 type Session = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>;

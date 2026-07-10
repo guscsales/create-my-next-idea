@@ -13,7 +13,7 @@ vi.mock('next/headers', () => ({
   headers: vi.fn()
 }));
 
-vi.mock('@/packages/plugins/auth/auth', () => ({
+vi.mock('@legacy/plugins/auth/auth', () => ({
   auth: {
     api: {
       getSession: vi.fn()
@@ -25,8 +25,8 @@ vi.mock('../organizations/services/organization-service', () => ({
   getOrganizationByApiKey: vi.fn()
 }));
 
+import { auth } from '@legacy/plugins/auth/auth';
 import { headers } from 'next/headers';
-import { auth } from '@/packages/plugins/auth/auth';
 import { authenticateRequest, requireAuth, requireSession } from '../core';
 import { getOrganizationByApiKey } from '../organizations/services/organization-service';
 

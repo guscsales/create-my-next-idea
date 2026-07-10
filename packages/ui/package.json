@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./core-components/*": "./core-components/*",
-    "./app-components/*": "./app-components/*",
-    "./hooks/*": "./hooks/*",
-    "./providers/*": "./providers/*",
-    "./contexts/*": "./contexts/*",
+    "./core-components/*": "./core-components/*.tsx",
+    "./app-components/*": "./app-components/*.tsx",
+    "./hooks/use-mobile": "./hooks/use-mobile.ts",
+    "./hooks/*": "./hooks/*.tsx",
+    "./providers/*": "./providers/*.tsx",
+    "./contexts/*": "./contexts/*.tsx",
     "./utils": "./utils.ts",
     "./fonts": "./fonts.ts"
   },

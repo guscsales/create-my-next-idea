@@ -16,7 +16,7 @@ vi.mock('next/cache', () => ({
 
 const pricesRetrieve = vi.fn();
 
-vi.mock('@/packages/plugins/stripe/client', () => ({
+vi.mock('@legacy/plugins/stripe/client', () => ({
   getStripeClient: () => ({
     prices: {
       retrieve: (...args: unknown[]) => pricesRetrieve(...args)

@@ -2,9 +2,30 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "dev": { "cache": false, "persistent": true },
+    "start": { "cache": false, "persistent": true },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": [
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "BETTER_AUTH_ALLOWED_ORIGINS",
+        "NEXT_PUBLIC_WEBSITE_URL",
+        "RESEND_API_KEY",
+        "RESEND_FROM_EMAIL",
+        "INTERNAL_API_KEY",
+        "TRIGGER_SECRET_KEY",
+        "ENCRYPTION_SECRET",
+        "STRIPE_SECRET_KEY",
+        "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+        "STRIPE_WEBHOOK_SECRET",
+        "STRIPE_PRICE_STARTER",
+        "STRIPE_PRICE_PRO",
+        "ENABLE_TELEMETRY",
+        "MOCK_COUNTRY",
+        "NEXT_PHASE"
+      ]
     },
     "test": { "dependsOn": ["test:unit", "test:integration"] },
     "test:unit": { "outputs": ["coverage/**"] },

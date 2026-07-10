@@ -29,17 +29,14 @@ const getSubscriptionByUserId = vi.fn();
 const resolveBillingOrgIdForUser = vi.fn();
 const getOwnerUserIdForOrganization = vi.fn();
 
-vi.mock(
-  '@/packages/factory/subscriptions/services/subscription-service',
-  () => ({
-    getSubscriptionByUserId: (...args: unknown[]) =>
-      getSubscriptionByUserId(...args),
-    resolveBillingOrgIdForUser: (...args: unknown[]) =>
-      resolveBillingOrgIdForUser(...args),
-    getOwnerUserIdForOrganization: (...args: unknown[]) =>
-      getOwnerUserIdForOrganization(...args)
-  })
-);
+vi.mock('@legacy/factory/subscriptions/services/subscription-service', () => ({
+  getSubscriptionByUserId: (...args: unknown[]) =>
+    getSubscriptionByUserId(...args),
+  resolveBillingOrgIdForUser: (...args: unknown[]) =>
+    resolveBillingOrgIdForUser(...args),
+  getOwnerUserIdForOrganization: (...args: unknown[]) =>
+    getOwnerUserIdForOrganization(...args)
+}));
 
 const orgRow = {
   id: 'org_1',

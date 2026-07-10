@@ -22,13 +22,10 @@ vi.mock('../client', () => ({
 
 const getSubscriptionByOrganizationId = vi.fn();
 
-vi.mock(
-  '@/packages/factory/subscriptions/services/subscription-service',
-  () => ({
-    getSubscriptionByOrganizationId: (...args: unknown[]) =>
-      getSubscriptionByOrganizationId(...args)
-  })
-);
+vi.mock('@legacy/factory/subscriptions/services/subscription-service', () => ({
+  getSubscriptionByOrganizationId: (...args: unknown[]) =>
+    getSubscriptionByOrganizationId(...args)
+}));
 
 const updateSet = vi.fn();
 

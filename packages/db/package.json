@@ -8,7 +8,7 @@
     "./schemas": "./src/schemas/index.ts"
   },
   "scripts": {
-    "test:unit": "vitest run",
+    "test:unit": "vitest run --passWithNoTests",
     "db:generate": "USE_DOTENV=true drizzle-kit generate",
     "db:push": "USE_DOTENV=true drizzle-kit push",
     "db:migrate": "USE_DOTENV=true drizzle-kit migrate",

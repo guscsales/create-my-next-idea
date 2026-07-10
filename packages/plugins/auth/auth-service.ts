@@ -1,3 +1,9 @@
+import type { Currency, PlanId, PlanStatus } from '@legacy/factory/plans';
+import {
+  getSubscriptionByUserId,
+  resolveBillingOrgIdForUser
+} from '@legacy/factory/subscriptions/services/subscription-service';
+import { auth } from '@legacy/plugins/auth/auth';
 import type { UserRole } from '@repo/contracts/authorization';
 import { defineAbilitiesFor } from '@repo/contracts/authorization';
 import { db } from '@repo/db';
@@ -5,12 +11,6 @@ import { members, organizations, sessions, users } from '@repo/db/schemas';
 import { differenceInCalendarDays } from 'date-fns';
 import { eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
-import type { Currency, PlanId, PlanStatus } from '@/packages/factory/plans';
-import {
-  getSubscriptionByUserId,
-  resolveBillingOrgIdForUser
-} from '@/packages/factory/subscriptions/services/subscription-service';
-import { auth } from '@/packages/plugins/auth/auth';
 
 export interface SessionOrganizationBilling {
   id: string;
