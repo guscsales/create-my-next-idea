@@ -1,10 +1,5 @@
 'use client';
 
-import { format } from 'date-fns';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { toast } from 'sonner';
-import { useI18n } from '@/packages/plugins/i18n';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,7 +9,12 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle
-} from '@/packages/ui/core-components/alert-dialog';
+} from '@repo/ui/core-components/alert-dialog';
+import { format } from 'date-fns';
+import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
+import { toast } from 'sonner';
+import { useI18n } from '@/packages/plugins/i18n';
 
 interface CancelSubscriptionDialogProps {
   open: boolean;

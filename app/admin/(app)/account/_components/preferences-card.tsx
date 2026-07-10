@@ -1,6 +1,20 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@repo/ui/core-components/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@repo/ui/core-components/card';
+import {
+  FormGroup,
+  FormGroupContent
+} from '@repo/ui/core-components/form-group';
+import { InputSelect } from '@repo/ui/core-components/input-select';
 import { useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import {
@@ -10,20 +24,6 @@ import {
   type LanguageCode
 } from '@/packages/factory/languages';
 import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from '@/packages/ui/core-components/card';
-import {
-  FormGroup,
-  FormGroupContent
-} from '@/packages/ui/core-components/form-group';
-import { InputSelect } from '@/packages/ui/core-components/input-select';
 import { useAccountMetadata } from '../_hooks/use-account-metadata';
 import {
   type AccountPreferencesSchema,

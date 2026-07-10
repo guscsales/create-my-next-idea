@@ -1,4 +1,3 @@
-import { ChevronRightIcon } from 'lucide-react';
 import {
   Card,
   CardAction,
@@ -7,7 +6,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle
-} from '@/packages/ui/core-components/card';
+} from '@repo/ui/core-components/card';
+import { ChevronRightIcon } from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 function WorkspaceDetailsContent() {

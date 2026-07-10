@@ -1,10 +1,12 @@
-import { env } from '@/env';
 import { GoogleAnalytics } from './google-analytics';
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? '';
+const ENABLE_TELEMETRY =
+  process.env.ENABLE_TELEMETRY === 'true' ||
+  process.env.ENABLE_TELEMETRY === '1';
 
 export function AppTelemetry() {
-  if (!env.ENABLE_TELEMETRY) {
+  if (!ENABLE_TELEMETRY) {
     return null;
   }
 

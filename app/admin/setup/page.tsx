@@ -1,12 +1,12 @@
-import { redirect } from 'next/navigation';
-import { isSetupRequired } from '@/packages/factory/setup/services/setup-service';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle
-} from '@/packages/ui/core-components/card';
+} from '@repo/ui/core-components/card';
+import { redirect } from 'next/navigation';
+import { isSetupRequired } from '@/packages/factory/setup/services/setup-service';
 import { SetupForm } from './_components/setup-form';
 
 export default async function SetupPage() {

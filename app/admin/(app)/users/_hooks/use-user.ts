@@ -1,5 +1,5 @@
+import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { toast } from '@/packages/ui/core-components/toaster';
 import type {
   CreateUserFormData,
   UpdateUserFormData

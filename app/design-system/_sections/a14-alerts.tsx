@@ -1,10 +1,10 @@
-import { AlertTriangle, Check, Info, XCircle } from 'lucide-react';
 import {
   Alert,
   AlertAction,
   AlertDescription,
   AlertTitle
-} from '@/packages/ui/core-components/alert';
+} from '@repo/ui/core-components/alert';
+import { AlertTriangle, Check, Info, XCircle } from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 export function A14Alerts() {

@@ -1,8 +1,8 @@
-import { BlurText } from '@/packages/ui/core-components/blur-text';
-import { BrailleLoader } from '@/packages/ui/core-components/braille-loader';
-import { Clipboard } from '@/packages/ui/core-components/clipboard';
-import { CountUp } from '@/packages/ui/core-components/count-up';
-import { cn } from '@/packages/ui/utils';
+import { BlurText } from '@repo/ui/core-components/blur-text';
+import { BrailleLoader } from '@repo/ui/core-components/braille-loader';
+import { Clipboard } from '@repo/ui/core-components/clipboard';
+import { CountUp } from '@repo/ui/core-components/count-up';
+import { cn } from '@repo/ui/utils';
 import { Section, SubSection } from '../_components/section';
 
 interface UtilityCellProps extends React.ComponentProps<'div'> {

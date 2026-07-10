@@ -1,6 +1,5 @@
 'use client';
 
-import { AlertCircleIcon } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,8 +10,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger
-} from '@/packages/ui/core-components/alert-dialog';
-import { Button } from '@/packages/ui/core-components/button';
+} from '@repo/ui/core-components/alert-dialog';
+import { Button } from '@repo/ui/core-components/button';
+import { AlertCircleIcon } from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 export function A19AlertDialog() {

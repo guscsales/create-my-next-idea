@@ -2,11 +2,8 @@
 
 import { type HTMLMotionProps, motion } from 'motion/react';
 import * as React from 'react';
-import { getStrictContext } from '@/packages/ui/contexts/get-strict-context';
-import {
-  type UseIsInViewOptions,
-  useIsInView
-} from '@/packages/ui/hooks/use-is-in-view';
+import { getStrictContext } from '../contexts/get-strict-context';
+import { type UseIsInViewOptions, useIsInView } from '../hooks/use-is-in-view';
 
 type TypingTextContextType = {
   isTyping: boolean;

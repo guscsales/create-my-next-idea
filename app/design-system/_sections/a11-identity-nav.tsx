@@ -1,5 +1,5 @@
-import { AvatarUserName } from '@/packages/ui/core-components/avatar-user-name';
-import { BackLink } from '@/packages/ui/core-components/back-link';
+import { AvatarUserName } from '@repo/ui/core-components/avatar-user-name';
+import { BackLink } from '@repo/ui/core-components/back-link';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,8 +7,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator
-} from '@/packages/ui/core-components/breadcrumb';
-import { Separator } from '@/packages/ui/core-components/separator';
+} from '@repo/ui/core-components/breadcrumb';
+import { Separator } from '@repo/ui/core-components/separator';
 import { Section, SubSection } from '../_components/section';
 
 export function A11IdentityNav() {

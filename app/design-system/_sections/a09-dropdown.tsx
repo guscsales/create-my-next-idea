@@ -1,12 +1,4 @@
-import {
-  ChevronDownIcon,
-  CommandIcon,
-  CopyIcon,
-  DownloadIcon,
-  PencilIcon,
-  Trash2Icon
-} from 'lucide-react';
-import { Button } from '@/packages/ui/core-components/button';
+import { Button } from '@repo/ui/core-components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,7 +10,15 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger
-} from '@/packages/ui/core-components/dropdown-menu';
+} from '@repo/ui/core-components/dropdown-menu';
+import {
+  ChevronDownIcon,
+  CommandIcon,
+  CopyIcon,
+  DownloadIcon,
+  PencilIcon,
+  Trash2Icon
+} from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 export function A09Dropdown() {

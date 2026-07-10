@@ -1,12 +1,12 @@
 'use client';
 
+import { Input } from '@repo/ui/core-components/input';
+import { InputAutoComplete } from '@repo/ui/core-components/input-auto-complete';
+import { InputNumber } from '@repo/ui/core-components/input-number';
+import { InputPhoneNumber } from '@repo/ui/core-components/input-phone-number';
+import { InputTransparent } from '@repo/ui/core-components/input-transparent';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Input } from '@/packages/ui/core-components/input';
-import { InputAutoComplete } from '@/packages/ui/core-components/input-auto-complete';
-import { InputNumber } from '@/packages/ui/core-components/input-number';
-import { InputPhoneNumber } from '@/packages/ui/core-components/input-phone-number';
-import { InputTransparent } from '@/packages/ui/core-components/input-transparent';
 import { Section, SubSection } from '../_components/section';
 
 const SIZES = [

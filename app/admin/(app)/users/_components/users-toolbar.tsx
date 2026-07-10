@@ -1,10 +1,10 @@
 'use client';
 
+import { inputVariants } from '@repo/ui/core-components/input';
+import { cn } from '@repo/ui/utils';
 import { SearchIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '@/packages/plugins/i18n';
-import { inputVariants } from '@/packages/ui/core-components/input';
-import { cn } from '@/packages/ui/utils';
 
 interface UsersToolbarProps {
   search: string;

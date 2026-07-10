@@ -1,6 +1,5 @@
 'use client';
 
-import { ImageIcon, Trash2, UploadIcon } from 'lucide-react';
 import {
   FileUpload,
   FileUploadDropzone,
@@ -9,7 +8,8 @@ import {
   FileUploadItemMetadata,
   FileUploadItemPreview,
   FileUploadList
-} from '@/packages/ui/core-components/file-upload';
+} from '@repo/ui/core-components/file-upload';
+import { ImageIcon, Trash2, UploadIcon } from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 const SAMPLE_FILE = new File(

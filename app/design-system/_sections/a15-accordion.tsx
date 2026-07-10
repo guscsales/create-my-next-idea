@@ -3,8 +3,8 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger
-} from '@/packages/ui/core-components/accordion';
-import { Badge } from '@/packages/ui/core-components/badge';
+} from '@repo/ui/core-components/accordion';
+import { Badge } from '@repo/ui/core-components/badge';
 import { Section, SubSection } from '../_components/section';
 
 export function A15Accordion() {

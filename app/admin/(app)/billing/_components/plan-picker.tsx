@@ -1,11 +1,11 @@
 'use client';
 
+import { cn } from '@repo/ui/utils';
 import { CheckIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { PLAN_TIER_RANK, type PlanId } from '@/packages/factory/plans';
 import { useI18n } from '@/packages/plugins/i18n';
-import { cn } from '@/packages/ui/utils';
 
 export interface PlanCardData {
   id: PlanId;

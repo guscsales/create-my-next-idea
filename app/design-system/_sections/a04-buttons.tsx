@@ -1,3 +1,4 @@
+import { Button } from '@repo/ui/core-components/button';
 import {
   ArrowUpRightIcon,
   ChevronDownIcon,
@@ -5,7 +6,6 @@ import {
   PlusIcon,
   Trash2Icon
 } from 'lucide-react';
-import { Button } from '@/packages/ui/core-components/button';
 import { Section, SubSection } from '../_components/section';
 
 const VARIANTS = [

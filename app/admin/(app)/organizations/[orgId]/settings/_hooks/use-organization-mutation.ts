@@ -1,8 +1,8 @@
 'use client';
 
+import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useI18n } from '@/packages/plugins/i18n';
-import { toast } from '@/packages/ui/core-components/toaster';
 
 interface UpdateOrganizationData {
   name: string;

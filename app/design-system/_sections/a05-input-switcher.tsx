@@ -1,7 +1,7 @@
 'use client';
 
+import { InputSwitch } from '@repo/ui/core-components/input-switch';
 import { useForm } from 'react-hook-form';
-import { InputSwitch } from '@/packages/ui/core-components/input-switch';
 import { Section, SubSection } from '../_components/section';
 
 export function A05InputSwitcher() {

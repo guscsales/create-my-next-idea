@@ -1,6 +1,16 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@repo/ui/core-components/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from '@repo/ui/core-components/card';
+import { Input } from '@repo/ui/core-components/input';
+import { InputWrapper } from '@repo/ui/core-components/input-wrapper';
 import { MailCheckIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
@@ -8,16 +18,6 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { authClient } from '@/packages/plugins/auth/auth-client';
 import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '@/packages/ui/core-components/card';
-import { Input } from '@/packages/ui/core-components/input';
-import { InputWrapper } from '@/packages/ui/core-components/input-wrapper';
 
 const forgotPasswordSchema = z.object({
   email: z.string().email('auth_login_email_validation_invalid')

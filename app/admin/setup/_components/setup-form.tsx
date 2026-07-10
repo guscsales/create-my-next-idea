@@ -1,12 +1,12 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@repo/ui/core-components/button';
+import { Input } from '@repo/ui/core-components/input';
+import { InputWrapper } from '@repo/ui/core-components/input-wrapper';
 import { useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
-import { Input } from '@/packages/ui/core-components/input';
-import { InputWrapper } from '@/packages/ui/core-components/input-wrapper';
 import { useSetup } from '../_hooks/use-setup';
 import { type SetupSchema, setupSchema } from '../_validators/setup';
 

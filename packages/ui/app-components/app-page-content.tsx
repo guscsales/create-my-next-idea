@@ -1,4 +1,4 @@
-import { cn } from '@/packages/ui/utils';
+import { cn } from '../utils';
 
 interface AppPageContentProps extends React.ComponentProps<'div'> {
   paddingY?: boolean;

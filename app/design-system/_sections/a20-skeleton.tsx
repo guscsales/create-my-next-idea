@@ -1,4 +1,4 @@
-import { Skeleton } from '@/packages/ui/core-components/skeleton';
+import { Skeleton } from '@repo/ui/core-components/skeleton';
 import { Section, SubSection } from '../_components/section';
 
 export function A20Skeleton() {

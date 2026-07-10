@@ -3,7 +3,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger
-} from '@/packages/ui/core-components/tabs';
+} from '@repo/ui/core-components/tabs';
 import { Section, SubSection } from '../_components/section';
 
 function CountPill({

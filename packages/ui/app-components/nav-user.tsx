@@ -9,11 +9,7 @@ import {
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { authClient } from '@/packages/plugins/auth/auth-client';
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage
-} from '@/packages/ui/core-components/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '../core-components/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,13 +17,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/packages/ui/core-components/dropdown-menu';
+} from '../core-components/dropdown-menu';
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar
-} from '@/packages/ui/core-components/sidebar';
+} from '../core-components/sidebar';
 
 export type NavUserPlanStatus = 'active' | 'past_due' | 'canceled' | 'unpaid';
 

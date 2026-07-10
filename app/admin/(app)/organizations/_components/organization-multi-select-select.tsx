@@ -1,10 +1,10 @@
 'use client';
 
+import { FormGroupContent } from '@repo/ui/core-components/form-group';
+import { InputMultiSelect } from '@repo/ui/core-components/input-multi-select';
 import type { ReactNode } from 'react';
 import type { Control } from 'react-hook-form';
 import { useI18n } from '@/packages/plugins/i18n';
-import { FormGroupContent } from '@/packages/ui/core-components/form-group';
-import { InputMultiSelect } from '@/packages/ui/core-components/input-multi-select';
 
 interface OrganizationMultiSelectProps {
   name: string;

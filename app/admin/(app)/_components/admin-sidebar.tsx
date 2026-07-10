@@ -1,16 +1,16 @@
 'use client';
 
 import type { AppAction, AppSubject } from '@repo/contracts/authorization';
-import { SettingsIcon, UsersIcon } from 'lucide-react';
-import { usePathname } from 'next/navigation';
-import { useAbility } from '@/packages/plugins/authorization/ability-provider';
-import { useI18n } from '@/packages/plugins/i18n';
 import {
   AppSidebar,
   type NavItem,
   type NavOrganization
-} from '@/packages/ui/app-components/app-sidebar';
-import type { NavUserPlanInfo } from '@/packages/ui/app-components/nav-user';
+} from '@repo/ui/app-components/app-sidebar';
+import type { NavUserPlanInfo } from '@repo/ui/app-components/nav-user';
+import { SettingsIcon, UsersIcon } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { useAbility } from '@/packages/plugins/authorization/ability-provider';
+import { useI18n } from '@/packages/plugins/i18n';
 import { useOrganization } from '../organizations/_hooks/use-organization';
 
 interface AdminSidebarProps {

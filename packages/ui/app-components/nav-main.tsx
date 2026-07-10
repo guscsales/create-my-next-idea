@@ -7,7 +7,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from '@/packages/ui/core-components/collapsible';
+} from '../core-components/collapsible';
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -17,7 +17,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem
-} from '@/packages/ui/core-components/sidebar';
+} from '../core-components/sidebar';
 
 type NavMainItem = {
   title: string;

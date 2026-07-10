@@ -1,18 +1,14 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
-import { normalizeString } from '@/packages/factory/utils';
-import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
+import { Button } from '@repo/ui/core-components/button';
 import {
   FormGroup,
   FormGroupContent,
   FormGroupHeader,
   FormGroupTitle
-} from '@/packages/ui/core-components/form-group';
-import { Input } from '@/packages/ui/core-components/input';
+} from '@repo/ui/core-components/form-group';
+import { Input } from '@repo/ui/core-components/input';
 import {
   Sheet,
   SheetBody,
@@ -21,8 +17,12 @@ import {
   SheetForm,
   SheetHeader,
   SheetTitle
-} from '@/packages/ui/core-components/sheet';
-import { Textarea } from '@/packages/ui/core-components/textarea';
+} from '@repo/ui/core-components/sheet';
+import { Textarea } from '@repo/ui/core-components/textarea';
+import { useEffect, useTransition } from 'react';
+import { useForm } from 'react-hook-form';
+import { normalizeString } from '@/packages/factory/utils';
+import { useI18n } from '@/packages/plugins/i18n';
 import { useOrganization } from '../_hooks/use-organization';
 import {
   type CreateOrganizationFormData,

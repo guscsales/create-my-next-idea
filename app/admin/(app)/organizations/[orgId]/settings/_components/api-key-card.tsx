@@ -1,18 +1,18 @@
 'use client';
 
-import { Eye, EyeOff } from 'lucide-react';
-import Link from 'next/link';
-import { useState } from 'react';
-import { Button } from '@/packages/ui/core-components/button';
+import { Button } from '@repo/ui/core-components/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle
-} from '@/packages/ui/core-components/card';
-import { Clipboard } from '@/packages/ui/core-components/clipboard';
-import { Input } from '@/packages/ui/core-components/input';
+} from '@repo/ui/core-components/card';
+import { Clipboard } from '@repo/ui/core-components/clipboard';
+import { Input } from '@repo/ui/core-components/input';
+import { Eye, EyeOff } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
 
 interface ApiKeyCardProps {
   orgId: string;

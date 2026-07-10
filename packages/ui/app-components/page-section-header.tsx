@@ -1,4 +1,4 @@
-import { cn } from '@/packages/ui/utils';
+import { cn } from '../utils';
 
 interface PageSectionHeaderProps {
   eyebrow?: React.ReactNode;

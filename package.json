@@ -46,6 +46,7 @@
     "@repo/db": "workspace:*",
     "@repo/email": "workspace:*",
     "@repo/logger": "workspace:*",
+    "@repo/ui": "workspace:*",
     "@stripe/react-stripe-js": "^6.3.0",
     "@stripe/stripe-js": "^9.4.0",
     "@tailwindcss/typography": "^0.5.19",

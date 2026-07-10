@@ -4,6 +4,10 @@ import type {
   UserRole
 } from '@repo/contracts/authorization';
 import { defineAbilitiesFor } from '@repo/contracts/authorization';
+import {
+  SidebarInset,
+  SidebarProvider
+} from '@repo/ui/core-components/sidebar';
 import { BuildingIcon, UsersIcon } from 'lucide-react';
 import { cookies, headers } from 'next/headers';
 import { getI18n } from '@/app/admin/_i18n/server';
@@ -14,10 +18,6 @@ import {
   requireSession
 } from '@/packages/plugins/auth/auth-guard';
 import { AbilityProvider } from '@/packages/plugins/authorization/ability-provider';
-import {
-  SidebarInset,
-  SidebarProvider
-} from '@/packages/ui/core-components/sidebar';
 
 type NavItemWithAbility = {
   title: string;

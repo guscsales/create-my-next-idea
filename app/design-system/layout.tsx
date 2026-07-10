@@ -1,6 +1,6 @@
+import { TooltipProvider } from '@repo/ui/core-components/tooltip';
+import { fontHeading, fontMono, fontSans } from '@repo/ui/fonts';
 import type { Metadata } from 'next';
-import { TooltipProvider } from '@/packages/ui/core-components/tooltip';
-import { fontHeading, fontMono, fontSans } from '@/packages/ui/fonts';
 
 export const metadata: Metadata = {
   title: 'Design System · Create My Next Idea',

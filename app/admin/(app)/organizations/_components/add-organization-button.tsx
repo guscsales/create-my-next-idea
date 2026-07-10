@@ -1,9 +1,9 @@
 'use client';
 
+import { Button } from '@repo/ui/core-components/button';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
 import { OrganizationSheet } from './organization-sheet';
 
 export function AddOrganizationButton() {

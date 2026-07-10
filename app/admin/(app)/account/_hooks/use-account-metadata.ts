@@ -1,11 +1,11 @@
 'use client';
 
 import type { UserMetadata } from '@repo/contracts';
+import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import type { LanguageCode } from '@/packages/factory/languages';
 import { useI18n } from '@/packages/plugins/i18n';
-import { toast } from '@/packages/ui/core-components/toaster';
 
 async function _putAccountMetadata(
   body: { locale: LanguageCode },

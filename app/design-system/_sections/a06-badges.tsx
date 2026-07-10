@@ -1,4 +1,4 @@
-import { Badge } from '@/packages/ui/core-components/badge';
+import { Badge } from '@repo/ui/core-components/badge';
 import { Section, SubSection } from '../_components/section';
 
 const VARIANTS = [

@@ -1,11 +1,11 @@
 import type { OrganizationMetadata } from '@repo/contracts';
+import { AppPageContent } from '@repo/ui/app-components/app-page-content';
+import { AppPageHeader } from '@repo/ui/app-components/app-page-header';
+import { PageSectionHeader } from '@repo/ui/app-components/page-section-header';
 import type { Metadata } from 'next';
 import { getI18n } from '@/app/admin/_i18n/server';
 import { getMetadataByRelation } from '@/packages/factory/metadata/services/metadata-service';
 import { getOrganizationById } from '@/packages/factory/organizations/services/organization-service';
-import { AppPageContent } from '@/packages/ui/app-components/app-page-content';
-import { AppPageHeader } from '@/packages/ui/app-components/app-page-header';
-import { PageSectionHeader } from '@/packages/ui/app-components/page-section-header';
 import { ApiKeyCard } from './_components/api-key-card';
 import { DangerZoneCard } from './_components/danger-zone-card';
 import { GeneralSettingsForm } from './_components/general-settings-form';

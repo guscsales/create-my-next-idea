@@ -1,8 +1,8 @@
 'use client';
 
+import { DataTable } from '@repo/ui/app-components/data-table';
 import type { SortingState } from '@tanstack/react-table';
 import { useState } from 'react';
-import { DataTable } from '@/packages/ui/app-components/data-table';
 import { useUsers } from '../_hooks/use-users';
 import type { User } from './user-sheet';
 import { UserSheet } from './user-sheet';

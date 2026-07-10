@@ -1,5 +1,11 @@
 'use client';
 
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle
+} from '@repo/ui/core-components/alert';
 import { format, type Locale } from 'date-fns';
 import { AlertCircleIcon, ArrowRightIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -12,12 +18,6 @@ import type {
   DefaultPaymentMethod,
   LatestFailedInvoice
 } from '@/packages/plugins/stripe';
-import {
-  Alert,
-  AlertAction,
-  AlertDescription,
-  AlertTitle
-} from '@/packages/ui/core-components/alert';
 import { CancelSubscriptionDialog } from './cancel-subscription-dialog';
 
 interface BillingOverviewProps {

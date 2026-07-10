@@ -1,9 +1,9 @@
+import { AppPageContent } from '@repo/ui/app-components/app-page-content';
+import { AppPageHeader } from '@repo/ui/app-components/app-page-header';
+import { PageSectionHeader } from '@repo/ui/app-components/page-section-header';
 import type { Metadata } from 'next';
 import { getI18n } from '@/app/admin/_i18n/server';
 import { AddUserButton } from '@/app/admin/(app)/users/_components/add-user-button';
-import { AppPageContent } from '@/packages/ui/app-components/app-page-content';
-import { AppPageHeader } from '@/packages/ui/app-components/app-page-header';
-import { PageSectionHeader } from '@/packages/ui/app-components/page-section-header';
 import { OrgUsersDataTable } from './_components/org-users-data-table';
 
 export async function generateMetadata(): Promise<Metadata> {

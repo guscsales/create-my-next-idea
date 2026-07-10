@@ -1,10 +1,10 @@
-import { HelpCircleIcon, PanelLeftIcon, SearchIcon } from 'lucide-react';
 import {
   Tooltip,
   TooltipContent,
   TooltipShortcut,
   TooltipTrigger
-} from '@/packages/ui/core-components/tooltip';
+} from '@repo/ui/core-components/tooltip';
+import { HelpCircleIcon, PanelLeftIcon, SearchIcon } from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 function IconTriggerButton({

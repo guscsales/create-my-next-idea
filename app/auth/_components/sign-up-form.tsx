@@ -2,22 +2,22 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { cmniConfig } from '@repo/config';
-import { MailCheckIcon } from 'lucide-react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
-import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
+import { Button } from '@repo/ui/core-components/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle
-} from '@/packages/ui/core-components/card';
-import { Input } from '@/packages/ui/core-components/input';
-import { InputWrapper } from '@/packages/ui/core-components/input-wrapper';
+} from '@repo/ui/core-components/card';
+import { Input } from '@repo/ui/core-components/input';
+import { InputWrapper } from '@repo/ui/core-components/input-wrapper';
+import { MailCheckIcon } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useTransition } from 'react';
+import { useForm } from 'react-hook-form';
+import { useI18n } from '@/packages/plugins/i18n';
 import {
   type SignupSchema,
   signupSchema

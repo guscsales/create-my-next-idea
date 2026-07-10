@@ -2,7 +2,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage
-} from '@/packages/ui/core-components/avatar';
+} from '@repo/ui/core-components/avatar';
 import { Section, SubSection } from '../_components/section';
 
 const SIZES = [

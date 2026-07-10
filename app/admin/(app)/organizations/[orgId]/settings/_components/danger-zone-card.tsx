@@ -1,8 +1,5 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,16 +9,19 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle
-} from '@/packages/ui/core-components/alert-dialog';
-import { Button } from '@/packages/ui/core-components/button';
+} from '@repo/ui/core-components/alert-dialog';
+import { Button } from '@repo/ui/core-components/button';
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle
-} from '@/packages/ui/core-components/card';
-import { Separator } from '@/packages/ui/core-components/separator';
-import { toast } from '@/packages/ui/core-components/toaster';
+} from '@repo/ui/core-components/card';
+import { Separator } from '@repo/ui/core-components/separator';
+import { toast } from '@repo/ui/core-components/toaster';
+import { useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
 import { useApiKeyMutation } from '../_hooks/use-api-key-mutation';
 
 interface DangerZoneCardProps {

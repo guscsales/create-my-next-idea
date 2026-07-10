@@ -1,17 +1,17 @@
 'use client';
 
-import type { ColumnDef } from '@tanstack/react-table';
-import { MoreHorizontal, Pencil } from 'lucide-react';
-import { formatDate } from '@/packages/factory/utils';
-import { useI18n } from '@/packages/plugins/i18n';
-import { Badge } from '@/packages/ui/core-components/badge';
-import { Button } from '@/packages/ui/core-components/button';
+import { Badge } from '@repo/ui/core-components/badge';
+import { Button } from '@repo/ui/core-components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@/packages/ui/core-components/dropdown-menu';
+} from '@repo/ui/core-components/dropdown-menu';
+import type { ColumnDef } from '@tanstack/react-table';
+import { MoreHorizontal, Pencil } from 'lucide-react';
+import { formatDate } from '@/packages/factory/utils';
+import { useI18n } from '@/packages/plugins/i18n';
 import type { User } from './user-sheet';
 
 export function useUsersColumns(options: {

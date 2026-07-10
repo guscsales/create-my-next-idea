@@ -1,8 +1,8 @@
 'use client';
 
+import { DataTable } from '@repo/ui/app-components/data-table';
 import type { SortingState } from '@tanstack/react-table';
 import { useCallback } from 'react';
-import { DataTable } from '@/packages/ui/app-components/data-table';
 import { useOrganizations } from '../_hooks/use-organizations';
 import type { Organization } from './organization-sheet';
 import { useOrganizationsColumns } from './organizations-columns';

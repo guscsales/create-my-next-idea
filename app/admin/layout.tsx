@@ -1,11 +1,11 @@
 import { TooltipProvider } from '@radix-ui/react-tooltip';
+import { AppTelemetry } from '@repo/ui/app-components/app-telemetry';
+import { Toaster } from '@repo/ui/core-components/toaster';
+import { fontHeading, fontMono, fontSans } from '@repo/ui/fonts';
+import { QueryProvider } from '@repo/ui/providers/query-provider';
 import type { Metadata } from 'next';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { I18nProvider } from '@/packages/plugins/i18n';
-import { AppTelemetry } from '@/packages/ui/app-components/app-telemetry';
-import { Toaster } from '@/packages/ui/core-components/toaster';
-import { fontHeading, fontMono, fontSans } from '@/packages/ui/fonts';
-import { QueryProvider } from '@/packages/ui/providers/query-provider';
 import { getI18n } from './_i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {

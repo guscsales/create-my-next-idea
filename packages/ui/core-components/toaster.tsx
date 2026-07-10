@@ -2,7 +2,7 @@
 
 import { CheckIcon, InfoIcon, XIcon } from 'lucide-react';
 import { Toaster as Sonner, type ToasterProps, toast } from 'sonner';
-import { cn } from '@/packages/ui/utils';
+import { cn } from '../utils';
 
 const intentRingClass =
   'inline-flex items-center justify-center shrink-0 size-5 rounded-full';

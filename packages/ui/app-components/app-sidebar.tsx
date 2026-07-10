@@ -1,13 +1,6 @@
 'use client';
 
 import type React from 'react';
-import { NavMain } from '@/packages/ui/app-components/nav-main';
-import {
-  NavUser,
-  type NavUserLabels,
-  type NavUserPlanInfo
-} from '@/packages/ui/app-components/nav-user';
-import { TeamSwitcher } from '@/packages/ui/app-components/team-switcher';
 import {
   Sidebar,
   SidebarContent,
@@ -18,7 +11,10 @@ import {
   SidebarMenuItem,
   SidebarRail,
   SidebarSeparator
-} from '@/packages/ui/core-components/sidebar';
+} from '../core-components/sidebar';
+import { NavMain } from './nav-main';
+import { NavUser, type NavUserLabels, type NavUserPlanInfo } from './nav-user';
+import { TeamSwitcher } from './team-switcher';
 
 export type NavItem = {
   title: string;

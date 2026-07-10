@@ -2,6 +2,16 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { cmniConfig } from '@repo/config';
+import { Button } from '@repo/ui/core-components/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from '@repo/ui/core-components/card';
+import { Input } from '@repo/ui/core-components/input';
+import { InputWrapper } from '@repo/ui/core-components/input-wrapper';
 import { MailCheckIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -9,16 +19,6 @@ import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { authClient } from '@/packages/plugins/auth/auth-client';
 import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '@/packages/ui/core-components/card';
-import { Input } from '@/packages/ui/core-components/input';
-import { InputWrapper } from '@/packages/ui/core-components/input-wrapper';
 import { type LoginSchema, loginSchema } from '../_validators/login-validator';
 
 const isPasswordMode = cmniConfig.loginType === 'emailAndPassword';

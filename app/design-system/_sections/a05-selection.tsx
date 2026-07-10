@@ -1,12 +1,12 @@
 'use client';
 
-import type React from 'react';
-import { Checkbox } from '@/packages/ui/core-components/checkbox';
+import { Checkbox } from '@repo/ui/core-components/checkbox';
 import {
   RadioGroup,
   RadioGroupItem
-} from '@/packages/ui/core-components/radio-group';
-import { Switch } from '@/packages/ui/core-components/switch';
+} from '@repo/ui/core-components/radio-group';
+import { Switch } from '@repo/ui/core-components/switch';
+import type React from 'react';
 import { Section, SubSection } from '../_components/section';
 
 function CellLabel({ children }: { children: React.ReactNode }) {

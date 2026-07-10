@@ -2,7 +2,7 @@
 
 import type * as React from 'react';
 
-import { cn } from '@/packages/ui/utils';
+import { cn } from '../utils';
 
 function Table({
   className,

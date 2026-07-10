@@ -1,6 +1,6 @@
+import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useI18n } from '@/packages/plugins/i18n';
-import { toast } from '@/packages/ui/core-components/toaster';
 import type { UpdateOrganizationFormData } from '../_validators/organization';
 
 interface OrganizationRecord {

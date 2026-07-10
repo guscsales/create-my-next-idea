@@ -1,12 +1,12 @@
 'use client';
 
+import { DataTable } from '@repo/ui/app-components/data-table';
 import type { SortingState } from '@tanstack/react-table';
 import { useState } from 'react';
 import type { User } from '@/app/admin/(app)/users/_components/user-sheet';
 import { UserSheet } from '@/app/admin/(app)/users/_components/user-sheet';
 import { UsersToolbar } from '@/app/admin/(app)/users/_components/users-toolbar';
 import { useUsers } from '@/app/admin/(app)/users/_hooks/use-users';
-import { DataTable } from '@/packages/ui/app-components/data-table';
 import { useOrgUsersColumns } from './org-users-columns';
 
 interface OrgUsersDataTableProps {

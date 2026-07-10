@@ -1,13 +1,13 @@
 'use client';
 
-import { AlertTriangle } from 'lucide-react';
-import { useSearchParams } from 'next/navigation';
-import { useI18n } from '@/packages/plugins/i18n';
 import {
   Alert,
   AlertDescription,
   AlertTitle
-} from '@/packages/ui/core-components/alert';
+} from '@repo/ui/core-components/alert';
+import { AlertTriangle } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { useI18n } from '@/packages/plugins/i18n';
 
 const VALID_KEYS = ['contents_per_month', 'seats'] as const;
 type ValidKey = (typeof VALID_KEYS)[number];

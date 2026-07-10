@@ -1,9 +1,8 @@
 'use client';
 
-import { MoreHorizontalIcon, Trash2Icon } from 'lucide-react';
-import { Avatar } from '@/packages/ui/core-components/avatar';
-import { Button } from '@/packages/ui/core-components/button';
-import { Input } from '@/packages/ui/core-components/input';
+import { Avatar } from '@repo/ui/core-components/avatar';
+import { Button } from '@repo/ui/core-components/button';
+import { Input } from '@repo/ui/core-components/input';
 import {
   Sheet,
   SheetBody,
@@ -14,7 +13,8 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from '@/packages/ui/core-components/sheet';
+} from '@repo/ui/core-components/sheet';
+import { MoreHorizontalIcon, Trash2Icon } from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 export function A18Sheet() {

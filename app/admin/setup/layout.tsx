@@ -1,5 +1,5 @@
+import { Logo } from '@repo/ui/core-components/logo';
 import type React from 'react';
-import { Logo } from '@/packages/ui/core-components/logo';
 
 export default function SetupLayout({
   children

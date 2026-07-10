@@ -1,8 +1,6 @@
 'use client';
 
-import { ClockIcon, PlusIcon, XIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Button } from '@/packages/ui/core-components/button';
+import { Button } from '@repo/ui/core-components/button';
 import {
   CommandDialog,
   CommandGroup,
@@ -10,12 +8,14 @@ import {
   CommandItem,
   CommandList,
   CommandShortcut
-} from '@/packages/ui/core-components/command';
+} from '@repo/ui/core-components/command';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger
-} from '@/packages/ui/core-components/popover';
+} from '@repo/ui/core-components/popover';
+import { ClockIcon, PlusIcon, XIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Section, SubSection } from '../_components/section';
 
 function QuickSharePopover() {

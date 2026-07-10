@@ -10,13 +10,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger
-} from '@/packages/ui/core-components/dropdown-menu';
+} from '../core-components/dropdown-menu';
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar
-} from '@/packages/ui/core-components/sidebar';
+} from '../core-components/sidebar';
 
 export function TeamSwitcher({
   teams

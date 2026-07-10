@@ -4,24 +4,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
 import { Slot } from 'radix-ui';
 import * as React from 'react';
-import { Button } from '@/packages/ui/core-components/button';
-import { Input } from '@/packages/ui/core-components/input';
-import { Separator } from '@/packages/ui/core-components/separator';
+import { useIsMobile } from '../hooks/use-mobile';
+import { cn } from '../utils';
+import { Button } from './button';
+import { Input } from './input';
+import { Separator } from './separator';
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle
-} from '@/packages/ui/core-components/sheet';
-import { Skeleton } from '@/packages/ui/core-components/skeleton';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger
-} from '@/packages/ui/core-components/tooltip';
-import { useIsMobile } from '@/packages/ui/hooks/use-mobile';
-import { cn } from '@/packages/ui/utils';
+} from './sheet';
+import { Skeleton } from './skeleton';
+import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;

@@ -2,6 +2,48 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle
+} from '@repo/ui/core-components/alert-dialog';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage
+} from '@repo/ui/core-components/avatar';
+import { Badge } from '@repo/ui/core-components/badge';
+import { Button } from '@repo/ui/core-components/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@repo/ui/core-components/dropdown-menu';
+import {
+  FormGroup,
+  FormGroupContent,
+  FormGroupHeader,
+  FormGroupTitle
+} from '@repo/ui/core-components/form-group';
+import { Input } from '@repo/ui/core-components/input';
+import { InputSelect } from '@repo/ui/core-components/input-select';
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetForm,
+  SheetHeader,
+  SheetTitle
+} from '@repo/ui/core-components/sheet';
+import {
   BanIcon,
   EllipsisIcon,
   MailIcon,
@@ -12,48 +54,6 @@ import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { authClient } from '@/packages/plugins/auth/auth-client';
 import { useI18n } from '@/packages/plugins/i18n';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle
-} from '@/packages/ui/core-components/alert-dialog';
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage
-} from '@/packages/ui/core-components/avatar';
-import { Badge } from '@/packages/ui/core-components/badge';
-import { Button } from '@/packages/ui/core-components/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger
-} from '@/packages/ui/core-components/dropdown-menu';
-import {
-  FormGroup,
-  FormGroupContent,
-  FormGroupHeader,
-  FormGroupTitle
-} from '@/packages/ui/core-components/form-group';
-import { Input } from '@/packages/ui/core-components/input';
-import { InputSelect } from '@/packages/ui/core-components/input-select';
-import {
-  Sheet,
-  SheetBody,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetForm,
-  SheetHeader,
-  SheetTitle
-} from '@/packages/ui/core-components/sheet';
 import { OrganizationsMultiSelect } from '../../organizations/_components/organization-multi-select-select';
 import { useUser } from '../_hooks/use-user';
 import { type CreateUserFormData, createUserSchema } from '../_validators/user';

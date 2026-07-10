@@ -1,16 +1,16 @@
 'use client';
 
-import type React from 'react';
-import { useForm } from 'react-hook-form';
-import { InputMultiSelect } from '@/packages/ui/core-components/input-multi-select';
+import { InputMultiSelect } from '@repo/ui/core-components/input-multi-select';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue
-} from '@/packages/ui/core-components/select';
-import { Textarea } from '@/packages/ui/core-components/textarea';
+} from '@repo/ui/core-components/select';
+import { Textarea } from '@repo/ui/core-components/textarea';
+import type React from 'react';
+import { useForm } from 'react-hook-form';
 import { Section, SubSection } from '../_components/section';
 
 const ORG_OPTIONS = [

@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@/packages/ui/core-components/button';
-import { Toaster, toast } from '@/packages/ui/core-components/toaster';
+import { Button } from '@repo/ui/core-components/button';
+import { Toaster, toast } from '@repo/ui/core-components/toaster';
 import { Section, SubSection } from '../_components/section';
 
 export function A21Toaster() {

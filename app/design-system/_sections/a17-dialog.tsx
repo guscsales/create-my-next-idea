@@ -1,7 +1,6 @@
 'use client';
 
-import { AlertTriangleIcon } from 'lucide-react';
-import { Button } from '@/packages/ui/core-components/button';
+import { Button } from '@repo/ui/core-components/button';
 import {
   Dialog,
   DialogBody,
@@ -12,8 +11,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from '@/packages/ui/core-components/dialog';
-import { Input } from '@/packages/ui/core-components/input';
+} from '@repo/ui/core-components/dialog';
+import { Input } from '@repo/ui/core-components/input';
+import { AlertTriangleIcon } from 'lucide-react';
 import { Section, SubSection } from '../_components/section';
 
 export function A17Dialog() {

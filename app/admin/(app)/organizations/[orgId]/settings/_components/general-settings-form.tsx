@@ -3,11 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { OrganizationMetadata } from '@repo/contracts';
 import type { BusinessOffer } from '@repo/db/schemas';
-import { PlusIcon, Trash2 } from 'lucide-react';
-import { useTransition } from 'react';
-import { useFieldArray, useForm } from 'react-hook-form';
-import { useI18n } from '@/packages/plugins/i18n';
-import { Button } from '@/packages/ui/core-components/button';
+import { Button } from '@repo/ui/core-components/button';
 import {
   Card,
   CardContent,
@@ -15,13 +11,17 @@ import {
   CardFooter,
   CardHeader,
   CardTitle
-} from '@/packages/ui/core-components/card';
+} from '@repo/ui/core-components/card';
 import {
   FormGroup,
   FormGroupContent
-} from '@/packages/ui/core-components/form-group';
-import { Input } from '@/packages/ui/core-components/input';
-import { Textarea } from '@/packages/ui/core-components/textarea';
+} from '@repo/ui/core-components/form-group';
+import { Input } from '@repo/ui/core-components/input';
+import { Textarea } from '@repo/ui/core-components/textarea';
+import { PlusIcon, Trash2 } from 'lucide-react';
+import { useTransition } from 'react';
+import { useFieldArray, useForm } from 'react-hook-form';
+import { useI18n } from '@/packages/plugins/i18n';
 import { useOrganizationMutation } from '../_hooks/use-organization-mutation';
 import {
   type GeneralSettingsSchema,

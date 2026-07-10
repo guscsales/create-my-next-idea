@@ -1,10 +1,10 @@
 'use client';
 
+import { DataTable } from '@repo/ui/app-components/data-table';
+import { cn } from '@repo/ui/utils';
 import type { ColumnDef } from '@tanstack/react-table';
 import { SearchIcon } from 'lucide-react';
 import { useState } from 'react';
-import { DataTable } from '@/packages/ui/app-components/data-table';
-import { cn } from '@/packages/ui/utils';
 import { Section, SubSection } from '../_components/section';
 
 type SampleUser = {

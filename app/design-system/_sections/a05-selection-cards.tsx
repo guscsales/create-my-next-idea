@@ -3,7 +3,7 @@
 import {
   BoxedRadioGroupItem,
   RadioGroup
-} from '@/packages/ui/core-components/radio-group';
+} from '@repo/ui/core-components/radio-group';
 import { Section, SubSection } from '../_components/section';
 
 export function A05SelectionCards() {

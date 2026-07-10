@@ -7,9 +7,9 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator
-} from '@/packages/ui/core-components/breadcrumb';
-import { Separator } from '@/packages/ui/core-components/separator';
-import { SidebarTrigger } from '@/packages/ui/core-components/sidebar';
+} from '../core-components/breadcrumb';
+import { Separator } from '../core-components/separator';
+import { SidebarTrigger } from '../core-components/sidebar';
 
 interface AppPageHeaderProps {
   breadcrumbs: {

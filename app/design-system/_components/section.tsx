@@ -1,4 +1,4 @@
-import { cn } from '@/packages/ui/utils';
+import { cn } from '@repo/ui/utils';
 
 interface SectionProps extends React.ComponentProps<'section'> {
   artboard: string;

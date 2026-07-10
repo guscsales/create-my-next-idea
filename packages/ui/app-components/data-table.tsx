@@ -18,7 +18,7 @@ import {
   ChevronsUpDownIcon
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { Skeleton } from '@/packages/ui/core-components/skeleton';
+import { Skeleton } from '../core-components/skeleton';
 import {
   Table,
   TableBody,
@@ -26,8 +26,8 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/packages/ui/core-components/table';
-import { cn } from '@/packages/ui/utils';
+} from '../core-components/table';
+import { cn } from '../utils';
 
 interface DataTablePagination {
   page: number;

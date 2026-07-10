@@ -1,18 +1,18 @@
 'use client';
 
-import { useI18n } from '@/packages/plugins/i18n';
 import {
   Avatar,
   AvatarFallback,
   AvatarImage
-} from '@/packages/ui/core-components/avatar';
+} from '@repo/ui/core-components/avatar';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle
-} from '@/packages/ui/core-components/card';
+} from '@repo/ui/core-components/card';
+import { useI18n } from '@/packages/plugins/i18n';
 
 interface ProfileCardProps {
   name: string;
