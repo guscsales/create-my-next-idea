@@ -1,6 +1,6 @@
+import { createLoggerClient } from '@repo/logger';
 import type { ReactElement } from 'react';
 import { env } from '@/env';
-import { createLoggerClient } from '../logger/logger';
 import { getResendClient } from './client';
 
 const logger = createLoggerClient('email');

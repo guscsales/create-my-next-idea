@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { getCMSBasePath } from '@repo/config';
+import { createLoggerClient } from '@repo/logger';
 import matter from 'gray-matter';
 import { env } from '@/env';
-import { getCMSBasePath } from '../config';
-import { createLoggerClient } from '../logger/logger';
 
 const logger = createLoggerClient('ContentService');
 

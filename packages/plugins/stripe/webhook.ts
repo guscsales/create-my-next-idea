@@ -1,6 +1,6 @@
+import { createLoggerClient } from '@repo/logger';
 import type Stripe from 'stripe';
 import { env } from '@/env';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 import { getStripeClient } from './client';
 
 const logger = createLoggerClient('stripe.webhook');

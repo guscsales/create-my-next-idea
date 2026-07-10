@@ -127,7 +127,7 @@ describe('createCMSClient', () => {
 
   describe('getBasePath fallback', () => {
     it('uses getCMSBasePath when basePath is not provided', async () => {
-      vi.mock('@/packages/plugins/config', () => ({
+      vi.mock('@repo/config', () => ({
         getCMSBasePath: async () => path.join(__dirname, 'fixtures')
       }));
 

@@ -62,7 +62,9 @@ describe('POST /api/stripe/checkout', () => {
 
   it('returns 400 plan_not_purchasable for studio plan', async () => {
     mockRequireSession.mockResolvedValue(buildSession());
-    const response = await POST(buildRequest({ planId: 'enterprise' }) as never);
+    const response = await POST(
+      buildRequest({ planId: 'enterprise' }) as never
+    );
     expect(response.status).toBe(400);
     const body = await response.json();
     expect(body.error).toBe('plan_not_purchasable');

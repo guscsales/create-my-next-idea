@@ -22,6 +22,14 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => mockSearchParams
 }));
 
+// sign-up-form imports cmniConfig from @repo/config, whose barrel also
+// evaluates env.ts at import time. Mock it so Zod env validation doesn't run.
+vi.mock('@/env', () => ({
+  env: {
+    NEXT_PUBLIC_WEBSITE_URL: 'http://localhost:3000'
+  }
+}));
+
 const { SignUpForm } = await import('../sign-up-form');
 
 function I18nWrapper({ children }: { children: React.ReactNode }) {

@@ -1,5 +1,8 @@
 import path from 'node:path';
 import { env } from '@/env';
+import { cmniConfig } from './cmni-config';
+
+export { cmniConfig } from './cmni-config';
 
 export const site = {
   url: env.NEXT_PUBLIC_WEBSITE_URL.replace(/\/$/, ''),
@@ -13,4 +16,8 @@ export const canonical = (p: string) =>
 
 export function getCMSBasePath(): string {
   return path.join(process.cwd(), './.cms/database');
+}
+
+export function getAuthenticatedPaths(): string[] {
+  return cmniConfig.authenticatedPaths;
 }

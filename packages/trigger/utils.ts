@@ -1,10 +1,10 @@
+import { createLoggerClient } from '@repo/logger';
 import {
   type AnyTask,
   type TaskIdentifier,
   type TaskPayload,
   tasks
 } from '@trigger.dev/sdk/v3';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 
 const logger = createLoggerClient('trigger-dispatch');
 

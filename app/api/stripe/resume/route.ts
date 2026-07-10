@@ -1,7 +1,7 @@
+import { createLoggerClient } from '@repo/logger';
 import { NextResponse } from 'next/server';
 import { syncSubscriptionToOrg } from '@/packages/factory/billing/services/billing-state-service';
 import { requireSession } from '@/packages/plugins/auth/auth-guard';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 import {
   getStripeClient,
   getSubscriptionIdForUser

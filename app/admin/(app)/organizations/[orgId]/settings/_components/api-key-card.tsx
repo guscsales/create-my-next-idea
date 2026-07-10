@@ -88,8 +88,7 @@ export function ApiKeyCard({ orgId, initialApiKey }: ApiKeyCardProps) {
               <span className="text-muted-foreground">APP_API_KEY</span>=
               {displayedApiKey}
               {'\n'}
-              <span className="text-muted-foreground">APP_ORG_ID</span>=
-              {orgId}
+              <span className="text-muted-foreground">APP_ORG_ID</span>={orgId}
             </code>
           </pre>
         </div>

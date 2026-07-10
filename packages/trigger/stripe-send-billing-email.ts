@@ -1,3 +1,4 @@
+import { createLoggerClient } from '@repo/logger';
 import { logger, task } from '@trigger.dev/sdk/v3';
 import { format } from 'date-fns';
 import { enUS, ptBR } from 'date-fns/locale';
@@ -12,7 +13,6 @@ import SubscriptionPastDueEmail from '@/packages/plugins/email/templates/billing
 import TrialReminderEmail, {
   type TrialReminderStage
 } from '@/packages/plugins/email/templates/billing-templates/trial-reminder';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 
 const localLogger = createLoggerClient('stripe-send-billing-email');
 

@@ -1,6 +1,6 @@
+import { createLoggerClient } from '@repo/logger';
 import { isPaidPlan, type PlanId } from '@/packages/factory/plans';
 import { getStripePriceId } from '@/packages/factory/plans/stripe-prices';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 import { getStripeClient } from './client';
 import { getOrCreateStripeCustomer } from './customer';
 

@@ -1,5 +1,5 @@
+import { site } from '@repo/config';
 import type { MetadataRoute } from 'next';
-import { site } from '@/packages/plugins/config';
 
 export default function robots(): MetadataRoute.Robots {
   return {

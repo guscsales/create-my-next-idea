@@ -1,4 +1,4 @@
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
+import { createLoggerClient } from '@repo/logger';
 import { getStripeClient } from './client';
 import { getOrCreateStripeCustomer } from './customer';
 

@@ -1,6 +1,6 @@
+import { cmniConfig } from '@repo/config';
 import { headers } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
-import { cmniConfig } from '@/cmni-config';
 import { isSetupRequired } from '@/packages/factory/setup/services/setup-service';
 import { auth } from '@/packages/plugins/auth/auth';
 import { applyLocaleToResponse } from '@/packages/plugins/i18n/server';

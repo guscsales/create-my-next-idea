@@ -1,5 +1,5 @@
+import { cmniConfig } from '@repo/config';
 import { z } from 'zod';
-import { cmniConfig } from '@/cmni-config';
 
 const baseSchema = z.object({
   organizationName: z

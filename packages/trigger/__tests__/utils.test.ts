@@ -16,7 +16,7 @@ vi.mock('@trigger.dev/sdk/v3', () => ({
   }
 }));
 
-vi.mock('@/packages/plugins/logger/logger', () => ({
+vi.mock('@repo/logger', () => ({
   createLoggerClient: () => ({
     info: loggerInfo,
     warn: vi.fn(),

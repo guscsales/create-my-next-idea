@@ -1,3 +1,4 @@
+import { createLoggerClient } from '@repo/logger';
 import { eq } from 'drizzle-orm';
 import type Stripe from 'stripe';
 import type { PlanId, PlanStatus } from '@/packages/factory/plans';
@@ -11,7 +12,6 @@ import {
 import { db } from '@/packages/plugins/database/primary/client';
 import { stripeEvents } from '@/packages/plugins/database/primary/schemas/stripe-events';
 import { subscriptions } from '@/packages/plugins/database/primary/schemas/subscriptions';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 
 const logger = createLoggerClient('billing-state');
 

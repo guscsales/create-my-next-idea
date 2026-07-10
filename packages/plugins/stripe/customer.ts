@@ -1,3 +1,4 @@
+import { createLoggerClient } from '@repo/logger';
 import { eq } from 'drizzle-orm';
 import type Stripe from 'stripe';
 import {
@@ -9,7 +10,6 @@ import { db } from '@/packages/plugins/database/primary/client';
 import { organizations } from '@/packages/plugins/database/primary/schemas/organizations';
 import { subscriptions } from '@/packages/plugins/database/primary/schemas/subscriptions';
 import { users } from '@/packages/plugins/database/primary/schemas/users';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 import { getStripeClient } from './client';
 
 const logger = createLoggerClient('stripe.customer');

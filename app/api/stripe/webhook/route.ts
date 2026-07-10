@@ -1,3 +1,4 @@
+import { createLoggerClient } from '@repo/logger';
 import { type NextRequest, NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { dispatchBillingEmailsFromSync } from '@/packages/factory/billing/services/billing-email-dispatcher';
@@ -9,7 +10,6 @@ import {
   syncSubscriptionToOrg,
   wasEventProcessed
 } from '@/packages/factory/billing/services/billing-state-service';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 import {
   StripeSignatureVerificationError,
   verifyAndParse

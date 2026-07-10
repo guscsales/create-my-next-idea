@@ -1,5 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { signupSchema } from '../signup-validator';
+
+// signup-validator imports cmniConfig from @repo/config, whose barrel also
+// evaluates env.ts at import time. Mock it so Zod env validation doesn't run.
+vi.mock('@/env', () => ({
+  env: {
+    NEXT_PUBLIC_WEBSITE_URL: 'http://localhost:3000'
+  }
+}));
 
 const validInput = {
   organizationName: 'Acme Inc.',

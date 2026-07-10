@@ -1,12 +1,12 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { cmniConfig } from '@repo/config';
 import { MailCheckIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
-import { cmniConfig } from '@/cmni-config';
 import { authClient } from '@/packages/plugins/auth/auth-client';
 import { useI18n } from '@/packages/plugins/i18n';
 import { Button } from '@/packages/ui/core-components/button';

@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { match } from '@formatjs/intl-localematcher';
+import { createLoggerClient } from '@repo/logger';
 import Negotiator from 'negotiator';
 import { cookies, headers } from 'next/headers';
 import type { NextRequest, NextResponse } from 'next/server';
@@ -9,7 +10,6 @@ import {
   LANGUAGE_CODES,
   LANGUAGES
 } from '@/packages/factory/languages';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 import {
   DEFAULT_I18N_SCOPE,
   formatCookieValue,

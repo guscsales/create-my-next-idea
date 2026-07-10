@@ -1,6 +1,6 @@
+import { createLoggerClient } from '@repo/logger';
 import { toNextJsHandler } from 'better-auth/next-js';
 import { auth } from '@/packages/plugins/auth/auth';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 
 const logger = createLoggerClient('auth');
 const { GET: baseGET, POST: basePOST } = toNextJsHandler(auth);

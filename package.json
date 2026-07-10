@@ -41,6 +41,8 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@radix-ui/react-visually-hidden": "^1.2.4",
     "@react-email/components": "^1.0.10",
+    "@repo/config": "workspace:*",
+    "@repo/logger": "workspace:*",
     "@stripe/react-stripe-js": "^6.3.0",
     "@stripe/stripe-js": "^9.4.0",
     "@tailwindcss/typography": "^0.5.19",

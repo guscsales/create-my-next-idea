@@ -294,8 +294,8 @@ export function DesignSystemSidebar() {
           </span>
         </div>
         <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-          Live reference of every Paper artboard rendered with real Create My Next Idea
-          components.
+          Live reference of every Paper artboard rendered with real Create My
+          Next Idea components.
         </p>
       </div>
 
@@ -424,8 +424,8 @@ export function DesignSystemMobileBar() {
                 </span>
               </div>
               <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Live reference of every Paper artboard rendered with real
-                Create My Next Idea components.
+                Live reference of every Paper artboard rendered with real Create
+                My Next Idea components.
               </p>
               <SheetClose
                 aria-label="Close navigation"
@@ -493,7 +493,8 @@ export function DesignSystemMobileBar() {
           </SheetContent>
         </Sheet>
         <span className="font-heading text-lg tracking-tight">
-          Create My Next Idea <span className="text-muted-foreground">· DS</span>
+          Create My Next Idea{' '}
+          <span className="text-muted-foreground">· DS</span>
         </span>
       </div>
       <button

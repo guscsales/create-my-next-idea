@@ -1,3 +1,4 @@
+import { createLoggerClient } from '@repo/logger';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { nextCookies } from 'better-auth/next-js';
@@ -23,7 +24,6 @@ import {
   getLocaleCookieKey,
   i18nConfig
 } from '@/packages/plugins/i18n';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 
 const authLogger = createLoggerClient('auth');
 

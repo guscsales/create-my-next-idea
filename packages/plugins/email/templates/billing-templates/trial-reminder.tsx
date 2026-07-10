@@ -34,7 +34,8 @@ const COPY = {
     ended: {
       title: 'Your Create My Next Idea trial has ended',
       preview: 'Your trial has ended.',
-      intro: 'Your 14-day trial has ended. Subscribe to keep using Create My Next Idea.',
+      intro:
+        'Your 14-day trial has ended. Subscribe to keep using Create My Next Idea.',
       cta: 'Subscribe now',
       fineprint:
         'Your data is preserved. Pick up where you left off as soon as you subscribe.'

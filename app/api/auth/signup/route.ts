@@ -1,7 +1,7 @@
+import { cmniConfig } from '@repo/config';
 import { eq } from 'drizzle-orm';
 import { type NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { cmniConfig } from '@/cmni-config';
 import { captureSignupIntent } from '@/packages/factory/auth/signup-intent-service';
 import { auth } from '@/packages/plugins/auth/auth';
 import { db } from '@/packages/plugins/database/primary/client';

@@ -1,3 +1,4 @@
+import { createLoggerClient } from '@repo/logger';
 import { type NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { env } from '@/env';
@@ -7,7 +8,6 @@ import {
   type PurchasablePlanId
 } from '@/packages/factory/plans';
 import { requireSession } from '@/packages/plugins/auth/auth-guard';
-import { createLoggerClient } from '@/packages/plugins/logger/logger';
 import { createHostedCheckoutSession } from '@/packages/plugins/stripe';
 
 const logger = createLoggerClient('stripe-checkout-route');
