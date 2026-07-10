@@ -2,6 +2,10 @@
   "name": "create-my-next-idea",
   "version": "0.0.1",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "next dev --port 7879",
     "build": "next build",
@@ -106,6 +110,7 @@
     "react-email": "^5.2.10",
     "tailwindcss": "^4",
     "trigger.dev": "^4.4.3",
+    "turbo": "^2",
     "typescript": "^5",
     "vitest": "^4.0.18"
   },

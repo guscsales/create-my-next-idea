@@ -23,6 +23,9 @@
 # worktrees
 .claude/worktrees/
 
+# turbo
+.turbo/
+
 # misc
 .DS_Store
 *.pem
