@@ -1,10 +1,16 @@
 import path from 'node:path';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 const here = new URL('.', import.meta.url).pathname;
 const testGlob = '/**/__tests__/**/*.{test,spec}.?(c|m)[jt]s?(x)';
 
 export default defineConfig({
+  // The auth module imports `@repo/email`'s React email templates (`.tsx`).
+  // The base tsconfig sets `jsx: preserve`, which Vite/esbuild rejects, so the
+  // react plugin owns the JSX transform (same setup as the email + web-app
+  // suites).
+  plugins: [react()],
   resolve: {
     alias: {
       '@': path.resolve(here, './')

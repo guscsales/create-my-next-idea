@@ -1,10 +1,14 @@
 import path from 'node:path';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 const here = new URL('.', import.meta.url).pathname;
 const appRoot = path.resolve(here, './');
 
 export default defineConfig({
+  // The auth module imports `@repo/email`'s React email templates (`.tsx`); the
+  // react plugin owns the JSX transform (mirrors the unit config).
+  plugins: [react()],
   resolve: {
     alias: {
       '@': appRoot

@@ -37,10 +37,11 @@ docker run --name "$CONTAINER_NAME" \
   -d postgres:17
 
 # Wait for PostgreSQL to be ready (inlined so the harness stays self-contained
-# and bound to this suite's port)
+# and bound to this suite's port). Run pg_isready INSIDE the container via
+# `docker exec` so the host does not need the postgres client tools installed.
 MAX_RETRIES=30
 for i in $(seq 1 $MAX_RETRIES); do
-  if pg_isready -h localhost -p "$DB_PORT" -U testuser >/dev/null 2>&1; then
+  if docker exec "$CONTAINER_NAME" pg_isready -U testuser >/dev/null 2>&1; then
     echo "PostgreSQL is ready"
     break
   fi

@@ -1,3 +1,7 @@
+// LEGACY: superseded by apps/backend/src/modules/auth/auth.ts — deleted in T16.
+// Kept in place (copied, not moved) because the web-app still imports it via
+// @legacy (proxy.ts, app/api/auth/*, auth-service.ts, auth-guard.ts, etc.)
+// until the Eden client cutover (T15) and legacy deletion (T16).
 import { consumeSignupIntent } from '@legacy/factory/auth/signup-intent-service';
 import { getUserLocale } from '@legacy/factory/metadata/services/user-metadata-service';
 import { createTenantForUser } from '@legacy/factory/organizations/services/auto-tenant-service';

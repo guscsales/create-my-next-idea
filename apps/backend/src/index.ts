@@ -3,12 +3,14 @@ import { createLoggerClient } from '@repo/logger';
 import { Elysia } from 'elysia';
 import { env } from '../env';
 import { errorHandler } from './lib/error-handler';
+import { authModule } from './modules/auth';
 
 const logger = createLoggerClient('backend');
 
 export const app = new Elysia()
   .use(cors({ origin: env.WEBSITE_URL, credentials: true }))
   .use(errorHandler)
+  .use(authModule)
   .get('/health', () => ({ status: 'ok' }));
 
 export type App = typeof app;
