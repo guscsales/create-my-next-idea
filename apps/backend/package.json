@@ -1,0 +1,31 @@
+{
+  "name": "@repo/backend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "build": "bun build src/index.ts --target bun --outdir dist",
+    "test:unit": "vitest run --coverage",
+    "test:integration": "bash scripts/run-integration-tests.sh",
+    "trigger:dev": "trigger dev",
+    "trigger:deploy": "trigger deploy"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.2",
+    "@repo/config": "workspace:*",
+    "@repo/contracts": "workspace:*",
+    "@repo/db": "workspace:*",
+    "@repo/email": "workspace:*",
+    "@repo/logger": "workspace:*",
+    "@trigger.dev/sdk": "4.4.3",
+    "better-auth": "1.6.5",
+    "elysia": "^1.4.29",
+    "resend": "^6.9.4",
+    "stripe": "^22.1.1",
+    "zod": "^4.3.6"
+  }
+}
