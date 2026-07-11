@@ -12,15 +12,15 @@ import { env } from '../../../env';
 /**
  * Cookie prefix.
  *
- * The legacy web-app auth (`packages/plugins/auth/auth.ts`) derives this from
- * its package name (`@/package.json` → `@repo/web-app`). We hardcode the SAME
- * value here so the session/CSRF cookie names the backend mints are identical
- * to the ones the still-running web-app auth issues. That keeps browser
- * sessions valid across the T15 cutover (when the web-app stops hosting Better
- * Auth and starts calling this backend). Do NOT change this to `@repo/backend`
- * or every existing session silently invalidates.
+ * Pinned to the pre-migration ROOT package name (`create-my-next-idea`) so
+ * production session cookies survive the migration. Do NOT derive this from
+ * `package.json` — the backend package is `@repo/backend`, and the legacy
+ * web-app package is `@repo/web-app`; neither matches what real production
+ * cookies were minted with before this migration. Changing this value
+ * silently invalidates every existing session (and `@`/`/` chars are not
+ * valid in cookie names anyway).
  */
-const COOKIE_PREFIX = '@repo/web-app';
+const COOKIE_PREFIX = 'create-my-next-idea';
 
 /**
  * Cross-subdomain cookie config. When `COOKIE_DOMAIN` is set (e.g.
@@ -41,7 +41,9 @@ export const auth = betterAuth({
   basePath: '/api/auth',
   baseURL: env.BETTER_AUTH_URL,
   secret: env.BETTER_AUTH_SECRET,
-  trustedOrigins: env.BETTER_AUTH_ALLOWED_ORIGINS.split(','),
+  trustedOrigins: env.BETTER_AUTH_ALLOWED_ORIGINS.split(',').map((s) =>
+    s.trim()
+  ),
   database: drizzleAdapter(db, {
     provider: 'pg',
     schema,

@@ -21,11 +21,21 @@ import { eq } from 'drizzle-orm';
 import { cookies, headers } from 'next/headers';
 import { env } from '@/env';
 import { formatCookieValue, getLocaleCookieKey, i18nConfig } from '@/lib/i18n';
-import { name as packageName } from '@/package.json';
 
 const authLogger = createLoggerClient('auth');
 
-const COOKIE_PREFIX = packageName;
+/**
+ * Cookie prefix.
+ *
+ * Pinned to the pre-migration ROOT package name (`create-my-next-idea`)
+ * instead of derived from `@/package.json`. Post-T7 (`refactor: move Next.js
+ * app to apps/web-app`), `@/package.json` here resolves to
+ * `apps/web-app/package.json` (name `@repo/web-app`), which would silently
+ * change cookie names vs. what real production sessions were minted with
+ * before that move. Pinning keeps these legacy web-app cookies aligned with
+ * `apps/backend/src/modules/auth/auth.ts` until T16 deletes this file.
+ */
+const COOKIE_PREFIX = 'create-my-next-idea';
 
 export const auth = betterAuth({
   basePath: '/api/auth',
