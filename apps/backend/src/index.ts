@@ -3,7 +3,9 @@ import { createLoggerClient } from '@repo/logger';
 import { Elysia } from 'elysia';
 import { env } from '../env';
 import { errorHandler } from './lib/error-handler';
+import { adminModule } from './modules/admin';
 import { authModule } from './modules/auth';
+import { metadataModule } from './modules/metadata';
 import { organizationsModule } from './modules/organizations';
 import { usersModule } from './modules/users';
 
@@ -15,6 +17,8 @@ export const app = new Elysia()
   .use(authModule)
   .use(usersModule)
   .use(organizationsModule)
+  .use(metadataModule)
+  .use(adminModule)
   .get('/health', () => ({ status: 'ok' }));
 
 export type App = typeof app;

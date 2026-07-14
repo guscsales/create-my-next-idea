@@ -1,3 +1,7 @@
+// LEGACY: superseded by apps/backend/src/modules/admin (SetupService +
+// SetupRepository) — deleted in T16. Kept in place (copied, not moved) because
+// the web-app still imports these helpers via @legacy until the Eden client
+// cutover (T15).
 import { db, schema } from '@repo/db';
 import { count } from 'drizzle-orm';
 

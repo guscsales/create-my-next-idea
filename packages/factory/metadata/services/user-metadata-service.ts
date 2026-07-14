@@ -1,3 +1,7 @@
+// LEGACY: superseded by apps/backend/src/modules/metadata (AccountService +
+// MetadataRepository) — deleted in T16. Kept in place (copied, not moved)
+// because the web-app still imports these helpers via @legacy until the Eden
+// client cutover (T15).
 import type { UserMetadata } from '@repo/contracts';
 import {
   DEFAULT_LANGUAGE_CODE,
