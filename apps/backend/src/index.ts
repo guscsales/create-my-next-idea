@@ -4,6 +4,7 @@ import { Elysia } from 'elysia';
 import { env } from '../env';
 import { errorHandler } from './lib/error-handler';
 import { authModule } from './modules/auth';
+import { organizationsModule } from './modules/organizations';
 import { usersModule } from './modules/users';
 
 const logger = createLoggerClient('backend');
@@ -13,6 +14,7 @@ export const app = new Elysia()
   .use(errorHandler)
   .use(authModule)
   .use(usersModule)
+  .use(organizationsModule)
   .get('/health', () => ({ status: 'ok' }));
 
 export type App = typeof app;

@@ -1,3 +1,6 @@
+// LEGACY: superseded by apps/backend/src/modules/organizations — deleted in T16.
+// Kept in place (copied, not moved) because the web-app still imports it via
+// @legacy until the Eden client cutover (T15) and legacy deletion (T16).
 import { db, schema } from '@repo/db';
 import type { BusinessOffer } from '@repo/db/schemas';
 import { asc, count, desc, eq, ilike, or } from 'drizzle-orm';

@@ -1,4 +1,4 @@
-import { db, schema } from '@repo/db';
+import { db, schema, subscriptions } from '@repo/db';
 import { eq } from 'drizzle-orm';
 import {
   afterAll,
@@ -47,6 +47,7 @@ beforeAll(async () => {
 async function resetDb() {
   await db.delete(schema.metadata).catch(() => {});
   await db.delete(schema.members).catch(() => {});
+  await db.delete(subscriptions).catch(() => {});
   await db.delete(schema.organizations).catch(() => {});
   await db.delete(schema.sessions).catch(() => {});
   await db.delete(schema.accounts).catch(() => {});
@@ -146,13 +147,39 @@ describe('POST /api/auth/signup (custom form route)', () => {
       .where(eq(schema.users.email, email));
     expect(user).toBeDefined();
 
-    // The intent is captured. Consumption happens in the tenant-creation hook,
-    // which is deferred to T11, so the row lingers for now.
+    // T11 landed: the `user.create.after` hook now CONSUMES the captured intent
+    // and provisions a tenant named after the intent's organization name.
     const [intent] = await db
       .select()
       .from(schema.signupIntents)
       .where(eq(schema.signupIntents.email, email));
-    expect(intent?.organizationName).toBe('Acme Inc');
+    expect(intent).toBeUndefined();
+
+    const [org] = await db
+      .select()
+      .from(schema.organizations)
+      .where(eq(schema.organizations.name, 'Acme Inc'));
+    expect(org).toBeDefined();
+
+    const [member] = await db
+      .select()
+      .from(schema.members)
+      .where(eq(schema.members.userId, user.id));
+    expect(member?.role).toBe('owner');
+    expect(member?.organizationId).toBe(org.id);
+
+    const [sub] = await db
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.userId, user.id));
+    expect(sub?.plan).toBe('trial');
+    expect(sub?.planStatus).toBe('active');
+
+    const [refreshedUser] = await db
+      .select()
+      .from(schema.users)
+      .where(eq(schema.users.id, user.id));
+    expect(refreshedUser.activeOrganizationId).toBe(org.id);
   });
 
   it('returns 409 { error: { code: "email_already_in_use" } } for a duplicate email and creates no new user', async () => {

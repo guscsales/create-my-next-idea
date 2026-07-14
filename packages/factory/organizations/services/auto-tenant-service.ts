@@ -1,3 +1,6 @@
+// LEGACY: superseded by apps/backend/src/modules/organizations — deleted in T16.
+// Kept in place (copied, not moved); the web-app auth config still imports
+// `createTenantForUser` from here until the Eden client cutover (T15).
 import { getTrialEndDate } from '@legacy/factory/plans';
 import { db, schema } from '@repo/db';
 import { subscriptions } from '@repo/db/schemas';

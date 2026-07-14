@@ -1,3 +1,8 @@
+// LEGACY: superseded by apps/backend/src/lib/encryption.ts — deleted in T16.
+// Kept in place (copied, not moved) because the web-app metadata-service still
+// imports `encrypt` from here via @legacy until the Eden client cutover (T15)
+// and legacy deletion (T16). The `ev:` semantics MUST stay identical to the
+// backend copy — both decrypt the same production credentials.
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import { env } from '@/env';
 

@@ -1,3 +1,8 @@
+// LEGACY: the organization metadata logic here is superseded by
+// apps/backend/src/modules/organizations (T11); the user-metadata logic will be
+// superseded in T12. Kept in place (copied, not moved) because the web-app still
+// imports these helpers via @legacy until the Eden client cutover (T15) and
+// legacy deletion (T16).
 import { encrypt } from '@legacy/factory/encryption';
 import { db, schema } from '@repo/db';
 import { createLoggerClient } from '@repo/logger';
