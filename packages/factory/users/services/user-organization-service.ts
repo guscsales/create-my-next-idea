@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/users — deleted in T16
 import { db, schema } from '@repo/db';
 import { and, eq, inArray } from 'drizzle-orm';
 
