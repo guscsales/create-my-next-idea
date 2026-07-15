@@ -1,6 +1,5 @@
 'use client';
 
-import { formatDate } from '@legacy/factory/utils';
 import { Badge } from '@repo/ui/core-components/badge';
 import { Button } from '@repo/ui/core-components/button';
 import {
@@ -9,6 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@repo/ui/core-components/dropdown-menu';
+import { formatDate } from '@repo/ui/utils';
 import type { ColumnDef } from '@tanstack/react-table';
 import { MoreHorizontal, Pencil } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';

@@ -1,11 +1,11 @@
-import { PLANS } from '@legacy/factory/plans';
-import { AbilityProvider } from '@legacy/plugins/authorization/ability-provider';
 import type {
   AppAction,
   AppSubject,
   UserRole
 } from '@repo/contracts/authorization';
 import { defineAbilitiesFor } from '@repo/contracts/authorization';
+import { PLANS } from '@repo/contracts/plans';
+import { AbilityProvider } from '@repo/ui/app-components/ability-provider';
 import {
   SidebarInset,
   SidebarProvider

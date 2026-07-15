@@ -52,6 +52,7 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   billingHref?: string;
   navUserPlanInfo?: NavUserPlanInfo;
   navUserLabels?: NavUserLabels;
+  onLogout?: () => void | Promise<void>;
 }
 
 function DefaultTeamHeader() {
@@ -82,6 +83,7 @@ export function AppSidebar({
   billingHref,
   navUserPlanInfo,
   navUserLabels,
+  onLogout,
   ...props
 }: AppSidebarProps) {
   return (
@@ -115,6 +117,7 @@ export function AppSidebar({
           billingHref={billingHref}
           planInfo={navUserPlanInfo}
           labels={navUserLabels}
+          onLogout={onLogout}
         />
       </SidebarFooter>
       <SidebarRail />

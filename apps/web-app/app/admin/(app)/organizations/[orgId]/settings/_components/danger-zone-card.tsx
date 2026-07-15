@@ -22,6 +22,7 @@ import { toast } from '@repo/ui/core-components/toaster';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
+import { api, edenErrorMessage } from '@/lib/api';
 import { useApiKeyMutation } from '../_hooks/use-api-key-mutation';
 
 interface DangerZoneCardProps {
@@ -49,13 +50,12 @@ export function DangerZoneCard({
   function handleDelete() {
     startTransition(async () => {
       try {
-        const response = await fetch(`/api/organizations/${orgId}`, {
-          method: 'DELETE'
-        });
+        const { error } = await api.api.organizations({ id: orgId }).delete();
 
-        if (!response.ok) {
-          const error = await response.json();
-          throw new Error(error.error ?? 'Failed to delete organization');
+        if (error) {
+          throw new Error(
+            edenErrorMessage(error, 'Failed to delete organization')
+          );
         }
 
         toast.success('Organization deleted successfully');

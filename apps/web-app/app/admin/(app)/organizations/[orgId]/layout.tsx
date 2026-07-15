@@ -1,8 +1,10 @@
-import { getOrganizationById } from '@legacy/factory/organizations/services/organization-service';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { backendGetJson } from '@/lib/server-api';
 
 type Params = Promise<{ orgId: string }>;
+
+type OrganizationSummary = { name: string };
 
 export async function generateMetadata({
   params
@@ -10,7 +12,9 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { orgId } = await params;
-  const organization = await getOrganizationById(orgId);
+  const organization = await backendGetJson<OrganizationSummary>(
+    `/api/organizations/${orgId}`
+  );
 
   if (!organization) {
     return {};
@@ -37,7 +41,9 @@ export default async function OrganizationNestedLayout({
   params: Params;
 }) {
   const { orgId } = await params;
-  const organization = await getOrganizationById(orgId);
+  const organization = await backendGetJson<OrganizationSummary>(
+    `/api/organizations/${orgId}`
+  );
 
   if (!organization) {
     notFound();

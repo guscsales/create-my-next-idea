@@ -1,10 +1,11 @@
 'use client';
 
-import { PLAN_TIER_RANK, type PlanId } from '@legacy/factory/plans';
+import { PLAN_TIER_RANK, type PlanId } from '@repo/contracts/plans';
 import { cn } from '@repo/ui/utils';
 import { CheckIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 
 export interface PlanCardData {
@@ -68,28 +69,20 @@ export function PlanPicker({
     setPendingPlanId(planId);
     try {
       if (hasActiveSubscription) {
-        const response = await fetch('/api/stripe/subscription', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ planId })
-        });
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+        const { error } = await api.api.stripe.subscription.post({ planId });
+        if (error) {
+          throw new Error(`HTTP ${error.status}`);
         }
         router.refresh();
         setPendingPlanId(null);
         return;
       }
 
-      const response = await fetch('/api/stripe/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId })
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      const { data, error } = await api.api.stripe.checkout.post({ planId });
+      if (error || !data) {
+        throw new Error(`HTTP ${error?.status ?? 500}`);
       }
-      const { url } = (await response.json()) as { url: string };
+      const { url } = data as { url: string };
       window.location.href = url;
     } catch (err) {
       setPendingPlanId(null);

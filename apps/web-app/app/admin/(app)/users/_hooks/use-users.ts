@@ -1,7 +1,4 @@
-import type {
-  PaginatedResult,
-  UserSortField
-} from '@legacy/factory/users/services/user-service';
+import type { PaginatedResult, UserSortField } from '@repo/contracts';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import {
   parseAsInteger,

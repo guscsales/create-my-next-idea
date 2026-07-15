@@ -1,14 +1,21 @@
-import { getMetadataByRelation } from '@legacy/factory/metadata/services/metadata-service';
-import { getOrganizationById } from '@legacy/factory/organizations/services/organization-service';
 import type { OrganizationMetadata } from '@repo/contracts';
+import type { BusinessOffer } from '@repo/db/schemas';
 import { AppPageContent } from '@repo/ui/app-components/app-page-content';
 import { AppPageHeader } from '@repo/ui/app-components/app-page-header';
 import { PageSectionHeader } from '@repo/ui/app-components/page-section-header';
 import type { Metadata } from 'next';
 import { getI18n } from '@/app/admin/_i18n/server';
+import { backendGetJson } from '@/lib/server-api';
 import { ApiKeyCard } from './_components/api-key-card';
 import { DangerZoneCard } from './_components/danger-zone-card';
 import { GeneralSettingsForm } from './_components/general-settings-form';
+
+type OrganizationWithMetadata = {
+  name: string;
+  businessDescription: string | null;
+  businessOffers?: BusinessOffer[] | null;
+  metadata: OrganizationMetadata;
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -23,13 +30,11 @@ export default async function OrganizationSettingsPage({
   const { orgId } = await params;
   const { t } = await getI18n();
 
-  const [organization, orgMetadata] = await Promise.all([
-    getOrganizationById(orgId),
-    getMetadataByRelation(
-      orgId,
-      'organization'
-    ) as Promise<OrganizationMetadata>
+  const [organization, apiKeyData] = await Promise.all([
+    backendGetJson<OrganizationWithMetadata>(`/api/organizations/${orgId}`),
+    backendGetJson<{ apiKey: string }>(`/api/organizations/${orgId}/public-key`)
   ]);
+  const orgMetadata = (organization?.metadata ?? {}) as OrganizationMetadata;
 
   return (
     <>
@@ -48,10 +53,7 @@ export default async function OrganizationSettingsPage({
             initialOrganization={organization}
             initialMetadata={orgMetadata}
           />
-          <ApiKeyCard
-            orgId={orgId}
-            initialApiKey={organization?.apiKey ?? ''}
-          />
+          <ApiKeyCard orgId={orgId} initialApiKey={apiKeyData?.apiKey ?? ''} />
           <DangerZoneCard orgId={orgId} organizationName={organization?.name} />
         </div>
       </AppPageContent>

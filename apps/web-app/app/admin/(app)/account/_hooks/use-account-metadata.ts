@@ -1,7 +1,7 @@
 'use client';
 
-import type { LanguageCode } from '@legacy/factory/languages';
 import type { UserMetadata } from '@repo/contracts';
+import type { LanguageCode } from '@repo/contracts/languages';
 import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';

@@ -1,6 +1,6 @@
 'use client';
 
-import type { PlanLimits } from '@legacy/factory/plans';
+import type { PlanLimits } from '@repo/contracts/plans';
 import { format, type Locale, subMonths } from 'date-fns';
 import { useDateLocale } from '@/app/admin/_i18n/use-date-locale';
 import { useI18n } from '@/lib/i18n';

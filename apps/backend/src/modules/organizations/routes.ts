@@ -114,6 +114,16 @@ export const organizationsRoutes = new Elysia()
     await _requireOrgAuth(request, params.id);
     return {};
   })
+  .get('/api/organizations/:id/public-key', async ({ params, request }) => {
+    await requireSession(request.headers);
+    const organization = await getOrganizationService().getOrganizationById(
+      params.id
+    );
+    if (!organization) {
+      throw new NotFoundError('Organization not found');
+    }
+    return { apiKey: organization.apiKey ?? '' };
+  })
   .post('/api/organizations/:id/public-key', async ({ params, request }) => {
     await requireSession(request.headers);
     return getOrganizationService().regenerateApiKey(params.id);

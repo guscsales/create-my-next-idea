@@ -1,4 +1,4 @@
-import type { Language, LanguageCode } from '@legacy/factory/languages';
+import type { Language, LanguageCode } from '@repo/contracts/languages';
 
 export type I18nLanguage = LanguageCode;
 export type I18nLanguageDescriptor = Language;

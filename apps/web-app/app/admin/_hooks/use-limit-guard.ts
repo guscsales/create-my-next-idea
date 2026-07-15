@@ -1,6 +1,6 @@
 'use client';
 
-import type { PlanLimitKey } from '@legacy/factory/plans';
+import type { PlanLimitKey } from '@repo/contracts/plans';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';

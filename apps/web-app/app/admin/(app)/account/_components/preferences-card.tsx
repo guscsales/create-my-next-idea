@@ -6,7 +6,7 @@ import {
   LANGUAGE_CODES,
   LANGUAGES,
   type LanguageCode
-} from '@legacy/factory/languages';
+} from '@repo/contracts/languages';
 import { Button } from '@repo/ui/core-components/button';
 import {
   Card,

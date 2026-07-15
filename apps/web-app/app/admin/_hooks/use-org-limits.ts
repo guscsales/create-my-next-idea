@@ -1,6 +1,6 @@
 'use client';
 
-import type { PlanId, PlanLimitKey } from '@legacy/factory/plans';
+import type { PlanId, PlanLimitKey } from '@repo/contracts/plans';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 

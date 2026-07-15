@@ -14,6 +14,7 @@ import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { toast } from 'sonner';
+import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 
 interface CancelSubscriptionDialogProps {
@@ -39,8 +40,8 @@ export function CancelSubscriptionDialog({
   function handleConfirm() {
     setErrored(false);
     startTransition(async () => {
-      const response = await fetch('/api/stripe/cancel', { method: 'POST' });
-      if (!response.ok) {
+      const { error } = await api.api.stripe.cancel.post();
+      if (error) {
         setErrored(true);
         toast.error(t('admin_toast_subscription_cancel_failed'));
         return;

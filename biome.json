@@ -10,7 +10,7 @@
       "!**/dist",
       "!**/.next",
       "!**/.claude",
-      "!next-env.d.ts"
+      "!**/next-env.d.ts"
     ]
   },
   "linter": {

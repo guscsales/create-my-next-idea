@@ -1,4 +1,3 @@
-import { isSetupRequired } from '@legacy/factory/setup/services/setup-service';
 import {
   Card,
   CardContent,
@@ -7,10 +6,14 @@ import {
   CardTitle
 } from '@repo/ui/core-components/card';
 import { redirect } from 'next/navigation';
+import { backendGetJson } from '@/lib/server-api';
 import { SetupForm } from './_components/setup-form';
 
 export default async function SetupPage() {
-  const required = await isSetupRequired();
+  const setup = await backendGetJson<{ setupRequired: boolean }>(
+    '/api/admin/setup'
+  );
+  const required = setup?.setupRequired ?? false;
 
   if (!required) {
     redirect('/admin');

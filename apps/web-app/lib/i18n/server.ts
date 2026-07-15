@@ -5,7 +5,7 @@ import {
   DEFAULT_LANGUAGE_CODE,
   LANGUAGE_CODES,
   LANGUAGES
-} from '@legacy/factory/languages';
+} from '@repo/contracts/languages';
 import { createLoggerClient } from '@repo/logger';
 import Negotiator from 'negotiator';
 import { cookies, headers } from 'next/headers';

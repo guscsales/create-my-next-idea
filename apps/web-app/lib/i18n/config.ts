@@ -2,7 +2,7 @@ import {
   DEFAULT_LANGUAGE_CODE,
   LANGUAGE_CODES,
   LANGUAGES
-} from '@legacy/factory/languages';
+} from '@repo/contracts/languages';
 import { name as packageName } from '@/package.json';
 import type {
   I18nCookieSource,

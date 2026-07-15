@@ -1,4 +1,4 @@
-import { LANGUAGES } from '@legacy/factory/languages';
+import { LANGUAGES } from '@repo/contracts/languages';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';

@@ -1,5 +1,8 @@
 import {
+  type Currency,
   PLAN_IDS,
+  type PlanId,
+  PUBLIC_PLAN_IDS,
   PURCHASABLE_PLAN_IDS,
   type PurchasablePlanId
 } from '@repo/contracts/plans';
@@ -11,8 +14,14 @@ import { env } from '../../../env';
 import { requireAbility, requireSession } from '../../lib/guards';
 import { getBillingService, getSubscriptionService } from './factory';
 import {
+  type FormattedPrice,
+  fetchPlanPrice
+} from './plans/stripe-price-fetcher';
+import {
   createBillingPortalSession,
   createHostedCheckoutSession,
+  getDefaultPaymentMethod,
+  getLatestFailedInvoice,
   getStripeClient,
   getSubscriptionIdForUser,
   StripeSignatureVerificationError,
@@ -310,4 +319,34 @@ export const billingRoutes = new Elysia()
   .get('/api/organizations/:id/billing-state', async ({ params, request }) => {
     await requireSession(request.headers);
     return getBillingService().getBillingState(params.id);
+  })
+  // --- GET /api/billing/overview -------------------------------------------
+  // Composes the Stripe-backed reads the billing page needs (plan prices,
+  // default payment method, latest failed invoice) so the frontend-only
+  // web-app never runs the server Stripe SDK. The display currency is resolved
+  // web-app-side from the request geo header and passed in as `currency`.
+  .get('/api/billing/overview', async ({ query, request }) => {
+    const session = await requireSession(request.headers);
+
+    const displayCurrency = (query.currency ?? 'usd') as Currency;
+    const currentCurrency = (query.currentCurrency ??
+      displayCurrency) as Currency;
+    const currentPlan = (query.currentPlan ?? 'starter') as PlanId;
+
+    const [paymentMethod, failedInvoice, currentPlanPrice, ...publicPrices] =
+      await Promise.all([
+        getDefaultPaymentMethod(session.user.id),
+        query.planStatus === 'past_due'
+          ? getLatestFailedInvoice(session.user.id)
+          : Promise.resolve(null),
+        fetchPlanPrice(currentPlan, currentCurrency),
+        ...PUBLIC_PLAN_IDS.map((id) => fetchPlanPrice(id, displayCurrency))
+      ]);
+
+    const prices: Record<string, FormattedPrice | null> = {};
+    PUBLIC_PLAN_IDS.forEach((id, index) => {
+      prices[id] = publicPrices[index] ?? null;
+    });
+
+    return { paymentMethod, failedInvoice, currentPlanPrice, prices };
   });

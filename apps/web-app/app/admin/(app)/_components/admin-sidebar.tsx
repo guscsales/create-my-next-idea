@@ -1,7 +1,7 @@
 'use client';
 
-import { useAbility } from '@legacy/plugins/authorization/ability-provider';
 import type { AppAction, AppSubject } from '@repo/contracts/authorization';
+import { useAbility } from '@repo/ui/app-components/ability-provider';
 import {
   AppSidebar,
   type NavItem,
@@ -10,6 +10,7 @@ import {
 import type { NavUserPlanInfo } from '@repo/ui/app-components/nav-user';
 import { SettingsIcon, UsersIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { authClient } from '@/lib/auth-client';
 import { useI18n } from '@/lib/i18n';
 import { useOrganization } from '../organizations/_hooks/use-organization';
 
@@ -109,6 +110,7 @@ export function AdminSidebar({
         pillCanceled: t('admin_nav_user_pill_canceled'),
         pillUnpaid: t('admin_nav_user_pill_unpaid')
       }}
+      onLogout={() => authClient.signOut()}
     />
   );
 }

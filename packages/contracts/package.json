@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./authorization": "./src/authorization/index.ts",
+    "./languages": "./src/languages.ts",
     "./plans": "./src/plans.ts"
   },
   "scripts": {

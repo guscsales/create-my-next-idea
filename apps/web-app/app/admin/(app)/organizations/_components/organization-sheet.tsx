@@ -1,7 +1,6 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { normalizeString } from '@legacy/factory/utils';
 import { Button } from '@repo/ui/core-components/button';
 import {
   FormGroup,
@@ -20,8 +19,10 @@ import {
   SheetTitle
 } from '@repo/ui/core-components/sheet';
 import { Textarea } from '@repo/ui/core-components/textarea';
+import { normalizeString } from '@repo/ui/utils';
 import { useEffect, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
+import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { useOrganization } from '../_hooks/use-organization';
 import {
@@ -100,26 +101,18 @@ export function OrganizationSheet({
 
         if (org?.id) {
           // Create owner user
-          const userResponse = await fetch('/api/users', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: data.ownerName,
-              email: data.ownerEmail
-            })
+          const { data: newUser, error: userError } = await api.api.users.post({
+            name: data.ownerName,
+            email: data.ownerEmail
           });
 
-          if (userResponse.ok) {
-            const newUser = await userResponse.json();
-
+          if (!userError && newUser) {
             // Sync user to organization
-            await fetch(`/api/users/${newUser.id}/organizations`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
+            await api.api
+              .users({ id: (newUser as { id: string }).id })
+              .organizations.put({
                 organizationIds: [org.id]
-              })
-            });
+              });
           }
         }
 

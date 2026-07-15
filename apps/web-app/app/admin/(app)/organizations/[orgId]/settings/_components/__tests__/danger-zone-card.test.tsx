@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement, type ReactNode } from 'react';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,11 +18,11 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush, refresh: mockRefresh })
 }));
 
-// The api-key regeneration flows through the Eden-backed `useApiKeyMutation`
-// hook. (The delete flow uses an inline component `fetch` to the still-present
-// legacy route, so it keeps its fetch mock below.)
+// Both the delete flow (`api.api.organizations({ id }).delete()`) and the
+// api-key regeneration flow (via the Eden-backed `useApiKeyMutation` hook) go
+// through the Eden client, so mock `@/lib/api`.
 const { apiMock, orgById } = vi.hoisted(() => {
-  const byId = { 'public-key': { post: vi.fn() } };
+  const byId = { 'public-key': { post: vi.fn() }, delete: vi.fn() };
   const organizations = vi.fn(() => byId);
   return { apiMock: { api: { organizations } }, orgById: byId };
 });
@@ -58,7 +58,7 @@ function createWrapper() {
 
 const { DangerZoneCard } = await import('../danger-zone-card');
 
-import { LANGUAGES } from '@legacy/factory/languages';
+import { LANGUAGES } from '@repo/contracts/languages';
 import enDictionary from '@/app/admin/_i18n/dictionaries/en.json';
 import { I18nProvider } from '@/lib/i18n';
 
@@ -107,7 +107,7 @@ describe('DangerZoneCard', () => {
 
   it('should call delete API and redirect on confirm', async () => {
     const user = userEvent.setup();
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+    orgById.delete.mockResolvedValue({ data: { success: true }, error: null });
 
     render(<DangerZoneCard orgId="org-1" organizationName="Acme Corp" />, {
       wrapper: createWrapper()
@@ -124,11 +124,11 @@ describe('DangerZoneCard', () => {
     const dialogConfirm = confirmButtons[confirmButtons.length - 1];
     await user.click(dialogConfirm);
 
-    expect(fetch).toHaveBeenCalledWith('/api/organizations/org-1', {
-      method: 'DELETE'
+    await waitFor(() => {
+      expect(apiMock.api.organizations).toHaveBeenCalledWith({ id: 'org-1' });
     });
-
-    vi.unstubAllGlobals();
+    expect(orgById.delete).toHaveBeenCalled();
+    expect(mockPush).toHaveBeenCalledWith('/admin/organizations');
   });
 
   it('should show confirmation dialog when generate new api key is clicked', async () => {

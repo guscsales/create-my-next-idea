@@ -1,4 +1,4 @@
-import { LANGUAGES } from '@legacy/factory/languages';
+import { LANGUAGES } from '@repo/contracts/languages';
 import {
   type RenderOptions,
   type RenderResult,
@@ -11,6 +11,11 @@ import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '@/lib/i18n';
 import enDictionary from '../../../admin/_i18n/dictionaries/en.json';
+
+// sign-up-form POSTs to the Elysia backend via `NEXT_PUBLIC_API_URL`; set it
+// before importing the component so the built URL is deterministic.
+process.env.NEXT_PUBLIC_API_URL = 'http://backend.test';
+const SIGNUP_URL = 'http://backend.test/api/auth/signup';
 
 const mockFetch = vi.fn();
 vi.stubGlobal('fetch', mockFetch);
@@ -131,7 +136,7 @@ describe('SignUpForm', () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
-  it('posts to /api/auth/signup with organizationName trimmed', async () => {
+  it('posts to the backend /api/auth/signup with organizationName trimmed', async () => {
     const user = userEvent.setup();
     renderForm();
 
@@ -146,8 +151,9 @@ describe('SignUpForm', () => {
       expect(mockFetch).toHaveBeenCalledTimes(1);
     });
     const [url, init] = mockFetch.mock.calls[0];
-    expect(url).toBe('/api/auth/signup');
+    expect(url).toBe(SIGNUP_URL);
     expect((init as RequestInit).method).toBe('POST');
+    expect((init as RequestInit).credentials).toBe('include');
     const body = JSON.parse((init as RequestInit).body as string);
     expect(body).toEqual({
       email: 'test@example.com',

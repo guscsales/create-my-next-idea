@@ -1,13 +1,11 @@
-import {
-  getUserMetadata,
-  resolveUserLocale
-} from '@legacy/factory/metadata/services/user-metadata-service';
+import type { LanguageCode } from '@repo/contracts/languages';
 import { AppPageContent } from '@repo/ui/app-components/app-page-content';
 import { AppPageHeader } from '@repo/ui/app-components/app-page-header';
 import { PageSectionHeader } from '@repo/ui/app-components/page-section-header';
 import type { Metadata } from 'next';
 import { getI18n } from '@/app/admin/_i18n/server';
 import { requireSession } from '@/lib/auth-guards';
+import { backendGetJson } from '@/lib/server-api';
 import { PreferencesCard } from './_components/preferences-card';
 import { ProfileCard } from './_components/profile-card';
 
@@ -20,8 +18,10 @@ export default async function AccountPage() {
   const session = await requireSession('/admin/account');
   const { t, locale } = await getI18n();
 
-  const metadata = await getUserMetadata(session!.user.id);
-  const initialLocale = resolveUserLocale(metadata) ?? locale;
+  const metadata = await backendGetJson<{ locale?: LanguageCode }>(
+    '/api/account/metadata'
+  );
+  const initialLocale = metadata?.locale ?? locale;
 
   return (
     <>

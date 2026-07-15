@@ -1,4 +1,4 @@
-import { LANGUAGES } from '@legacy/factory/languages';
+import { LANGUAGES } from '@repo/contracts/languages';
 import {
   type RenderHookOptions,
   type RenderHookResult,

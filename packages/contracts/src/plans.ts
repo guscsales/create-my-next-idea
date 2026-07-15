@@ -20,6 +20,12 @@ export type Currency = (typeof SUPPORTED_CURRENCIES)[number];
 
 export const TRIAL_DURATION_DAYS = 14;
 
+/** Maps a two-letter country code to the billing currency (pure helper). */
+export function getCurrencyFromCountry(country: string | null): Currency {
+  if (!country) return 'usd';
+  return country.toUpperCase() === 'BR' ? 'brl' : 'usd';
+}
+
 export const PLAN_TIER_RANK: Record<PlanId, number> = {
   trial: 0,
   starter: 1,

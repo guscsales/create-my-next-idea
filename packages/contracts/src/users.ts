@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+export type UserSortField = 'name' | 'email' | 'createdAt';
+
 export const createUserBodySchema = z.object({
   name: z.string().min(1).max(100),
   email: z.string().email(),

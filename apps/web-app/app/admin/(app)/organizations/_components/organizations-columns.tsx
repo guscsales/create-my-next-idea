@@ -1,6 +1,6 @@
 'use client';
 
-import { formatDate } from '@legacy/factory/utils';
+import { formatDate } from '@repo/ui/utils';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useI18n } from '@/lib/i18n';
 import type { Organization } from './organization-sheet';

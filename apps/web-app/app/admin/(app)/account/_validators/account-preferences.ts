@@ -1,4 +1,4 @@
-import { LANGUAGE_CODES } from '@legacy/factory/languages';
+import { LANGUAGE_CODES } from '@repo/contracts/languages';
 import { z } from 'zod';
 
 export const accountPreferencesSchema = z.object({

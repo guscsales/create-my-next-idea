@@ -45,18 +45,24 @@ export function SignUpForm() {
 
   function onSubmit(data: SignupSchema) {
     startTransition(async () => {
-      const response = await fetch('/api/auth/signup', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          email: data.email,
-          name: data.name,
-          organizationName: data.organizationName.trim(),
-          locale,
-          callbackURL: redirectTo,
-          ...(isPasswordMode && { password: data.password })
-        })
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/auth/signup`,
+        {
+          method: 'POST',
+          // Send/receive the cross-subdomain session cookie so the backend's
+          // auto-login `Set-Cookie` (email/password mode) lands in the browser.
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            email: data.email,
+            name: data.name,
+            organizationName: data.organizationName.trim(),
+            locale,
+            callbackURL: redirectTo,
+            ...(isPasswordMode && { password: data.password })
+          })
+        }
+      );
 
       if (response.status === 409) {
         setError('email', {

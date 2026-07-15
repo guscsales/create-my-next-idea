@@ -11,9 +11,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(here, './'),
-      // Transitional alias for code not yet relocated into apps/backend
-      // (auth, stripe, factory, trigger). Removed in the root-cleanup task.
-      '@legacy': packages,
       'server-only': path.resolve(here, './vitest.server-only.stub.ts')
     }
   },
@@ -22,18 +19,13 @@ export default defineConfig({
     environment: 'happy-dom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
-    // Local app/lib tests plus the legacy packages that have no test runner of
-    // their own (ui, factory, plugins/{auth,stripe,authorization}, trigger).
-    // The extracted @repo packages (db, contracts, email, logger, config) run
-    // their own `test:unit` via turbo and are intentionally excluded here.
+    // Local app/lib tests plus `@repo/ui`, which has no test runner of its own
+    // and is exercised here. The other extracted @repo packages (db, contracts,
+    // email, logger, config) run their own `test:unit` via turbo and are
+    // intentionally excluded.
     include: [
       `**/__tests__/**/*.{test,spec}.?(c|m)[jt]s?(x)`,
-      `${packages}/ui${testGlob}`,
-      `${packages}/factory${testGlob}`,
-      `${packages}/plugins/auth${testGlob}`,
-      `${packages}/plugins/stripe${testGlob}`,
-      `${packages}/plugins/authorization${testGlob}`,
-      `${packages}/trigger${testGlob}`
+      `${packages}/ui${testGlob}`
     ],
     exclude: [
       '**/*.integration.test.ts',

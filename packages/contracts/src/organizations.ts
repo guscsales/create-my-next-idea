@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+export type OrganizationSortField = 'name' | 'slug' | 'createdAt';
+
 export const businessOfferSchema = z.object({
   name: z.string().min(1, 'Offer name is required'),
   description: z.string().min(1, 'Offer description is required'),

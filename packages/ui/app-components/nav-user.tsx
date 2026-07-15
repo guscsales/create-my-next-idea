@@ -1,6 +1,5 @@
 'use client';
 
-import { authClient } from '@legacy/plugins/auth/auth-client';
 import {
   ChevronsUpDownIcon,
   CreditCardIcon,
@@ -69,7 +68,8 @@ export function NavUser({
   settingsHref,
   billingHref,
   planInfo,
-  labels = DEFAULT_LABELS
+  labels = DEFAULT_LABELS,
+  onLogout
 }: {
   user: {
     name: string;
@@ -81,13 +81,14 @@ export function NavUser({
   billingHref?: string;
   planInfo?: NavUserPlanInfo;
   labels?: NavUserLabels;
+  onLogout?: () => void | Promise<void>;
 }) {
   const { isMobile } = useSidebar();
   const router = useRouter();
   const pathname = usePathname();
 
   async function handleLogout() {
-    await authClient.signOut();
+    await onLogout?.();
     router.push('/auth/login');
     router.refresh();
   }

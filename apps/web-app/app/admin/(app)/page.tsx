@@ -1,7 +1,9 @@
-import { listUserOrganizations } from '@legacy/factory/users/services/user-organization-service';
 import type { UserRole } from '@repo/contracts/authorization';
 import { redirect } from 'next/navigation';
 import { requireSession } from '@/lib/auth-guards';
+import { backendGetJson } from '@/lib/server-api';
+
+type UserOrganization = { organizationId: string };
 
 export default async function AdminPage() {
   const session = await requireSession('/admin');
@@ -11,7 +13,10 @@ export default async function AdminPage() {
     redirect('/admin/organizations');
   }
 
-  const orgs = await listUserOrganizations(session!.user.id);
+  const orgs =
+    (await backendGetJson<UserOrganization[]>(
+      `/api/users/${session!.user.id}/organizations`
+    )) ?? [];
   if (orgs.length > 0) {
     redirect(`/admin/organizations/${orgs[0].organizationId}/contents`);
   }

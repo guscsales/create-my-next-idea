@@ -1,9 +1,5 @@
 'use client';
 
-import type {
-  DefaultPaymentMethod,
-  LatestFailedInvoice
-} from '@legacy/plugins/stripe';
 import {
   Alert,
   AlertAction,
@@ -16,7 +12,9 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { useDateLocale } from '@/app/admin/_i18n/use-date-locale';
+import { api } from '@/lib/api';
 import type { SessionOrganizationBilling } from '@/lib/auth-guards';
+import type { DefaultPaymentMethod, LatestFailedInvoice } from '@/lib/billing';
 import { useI18n } from '@/lib/i18n';
 import { CancelSubscriptionDialog } from './cancel-subscription-dialog';
 
@@ -66,8 +64,8 @@ function SubscriptionCard({
 
   function handleResume() {
     startResumeTransition(async () => {
-      const response = await fetch('/api/stripe/resume', { method: 'POST' });
-      if (!response.ok) {
+      const { error } = await api.api.stripe.resume.post();
+      if (error) {
         toast.error(t('admin_toast_subscription_resume_failed'));
         return;
       }
@@ -88,13 +86,11 @@ function SubscriptionCard({
 
   function handleManage() {
     startManageTransition(async () => {
-      const response = await fetch('/api/stripe/portal', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ returnUrl: window.location.href })
+      const { data, error } = await api.api.stripe.portal.post({
+        returnUrl: window.location.href
       });
-      if (!response.ok) return;
-      const { url } = (await response.json()) as { url: string };
+      if (error || !data) return;
+      const { url } = data as { url: string };
       window.location.href = url;
     });
   }
