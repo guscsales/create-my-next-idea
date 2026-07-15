@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+.git
+.next
+**/.next
+coverage
+**/coverage
+.database
+.turbo
+**/.turbo
+docs
+.superpowers
+**/*.test.ts
+**/__tests__
+.env
+.env.*

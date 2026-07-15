@@ -11,3 +11,26 @@ services:
     volumes:
       - ./.database/pg-main:/var/lib/postgresql/data
     restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.vercel
+    container_name: cmni-api
+    # bun --watch restarts the server whenever a mounted source file changes
+    command: bun --watch apps/backend/src/index.ts
+    ports:
+      - "2610:80"
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@pg_main:5432/create_my_next_idea
+      - PORT=80
+    env_file:
+      - path: apps/backend/.env.local
+        required: false
+    volumes:
+      # live-mount source so host edits reflect inside the container
+      - .:/app
+      # keep the image's installed deps (don't let host shadow them)
+      - /app/node_modules
+    depends_on:
+      - pg_main

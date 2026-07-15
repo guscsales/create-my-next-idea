@@ -1,0 +1,26 @@
+FROM oven/bun:1-alpine
+WORKDIR /app
+
+# Copy every workspace manifest before install. The root workspaces glob is
+# ["apps/*","packages/*"], so `bun install --frozen-lockfile` resolves the WHOLE
+# graph against bun.lock — a partial manifest set fails frozen install.
+COPY package.json bun.lock turbo.json ./
+COPY apps/backend/package.json apps/backend/
+COPY apps/web-app/package.json apps/web-app/
+COPY packages/config/package.json packages/config/
+COPY packages/contracts/package.json packages/contracts/
+COPY packages/db/package.json packages/db/
+COPY packages/email/package.json packages/email/
+COPY packages/logger/package.json packages/logger/
+COPY packages/ui/package.json packages/ui/
+
+RUN bun install --frozen-lockfile
+
+# Backend + shared packages source (web-app source is not needed at runtime).
+COPY apps/backend apps/backend
+COPY packages packages
+
+# Vercel Container Images serve on port 80; the backend binds 0.0.0.0:${PORT}
+# with PORT default 80. Bun runs the .ts entrypoint directly — no build step.
+EXPOSE 80
+CMD ["bun", "run", "apps/backend/src/index.ts"]
