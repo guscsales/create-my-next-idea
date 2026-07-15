@@ -1,7 +1,6 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { authClient } from '@legacy/plugins/auth/auth-client';
 import { Button } from '@repo/ui/core-components/button';
 import {
   Card,
@@ -18,6 +17,7 @@ import { useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { authClient } from '@/lib/auth-client';
 import { useI18n } from '@/lib/i18n';
 
 const resetPasswordSchema = z

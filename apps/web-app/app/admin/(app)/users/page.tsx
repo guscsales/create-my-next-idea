@@ -1,9 +1,9 @@
-import { requireAbility } from '@legacy/plugins/auth/auth-guard';
 import { AppPageContent } from '@repo/ui/app-components/app-page-content';
 import { AppPageHeader } from '@repo/ui/app-components/app-page-header';
 import { PageSectionHeader } from '@repo/ui/app-components/page-section-header';
 import type { Metadata } from 'next';
 import { getI18n } from '@/app/admin/_i18n/server';
+import { requireAbility } from '@/lib/auth-guards';
 import { AddUserButton } from './_components/add-user-button';
 import { UsersDataTable } from './_components/users-data-table';
 

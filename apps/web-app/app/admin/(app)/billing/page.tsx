@@ -7,7 +7,6 @@ import {
 } from '@legacy/factory/plans';
 import { getCurrencyFromRequest } from '@legacy/factory/plans/geo-currency-server';
 import { fetchPlanPrice } from '@legacy/factory/plans/stripe-price-fetcher';
-import { requireSession } from '@legacy/plugins/auth/auth-guard';
 import {
   getDefaultPaymentMethod,
   getLatestFailedInvoice
@@ -19,6 +18,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { getI18n } from '@/app/admin/_i18n/server';
+import { requireSession } from '@/lib/auth-guards';
 import { BillingOverview } from './_components/billing-overview';
 import { LimitReachedAlert } from './_components/limit-reached-alert';
 import { type PlanCardData, PlanPicker } from './_components/plan-picker';

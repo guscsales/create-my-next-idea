@@ -1,27 +1,31 @@
 import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, edenErrorMessage } from '@/lib/api';
 import type {
   CreateUserFormData,
   UpdateUserFormData
 } from '../_validators/user';
 
-async function _extractLimitOrError(
-  response: Response,
+/**
+ * Preserves the legacy limit-reached handling: a `{ code: 'limit_reached' }`
+ * body maps to the generic upsell toast key, a string error is surfaced
+ * verbatim, everything else falls back. Adapted to read the Eden error body
+ * (`error.value`) instead of a raw `Response`.
+ */
+function _extractLimitOrError(
+  error: { value?: unknown } | null | undefined,
   fallback: string
-): Promise<string> {
-  try {
-    const body = await response.json();
-    if (
-      body?.error &&
-      typeof body.error === 'object' &&
-      body.error.code === 'limit_reached'
-    ) {
-      return 'admin_toast_limit_reached_generic';
-    }
-    if (typeof body?.error === 'string') return body.error;
-  } catch {
-    // empty body
+): string {
+  const body = error?.value as { error?: unknown } | undefined;
+  const e = body?.error;
+  if (
+    e &&
+    typeof e === 'object' &&
+    (e as { code?: string }).code === 'limit_reached'
+  ) {
+    return 'admin_toast_limit_reached_generic';
   }
+  if (typeof e === 'string') return e;
   return fallback;
 }
 
@@ -40,96 +44,86 @@ type Organization = {
 };
 
 async function postUser(data: Omit<CreateUserFormData, 'organizations'>) {
-  const response = await fetch('/api/users', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
+  const { data: created, error } = await api.api.users.post(data);
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to create user');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'Failed to create user'));
   }
 
-  return response.json();
+  return created;
 }
 
 async function putUser({ id, data }: { id: string; data: UpdateUserFormData }) {
-  const response = await fetch(`/api/users/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
+  const { data: updated, error } = await api.api.users({ id }).put(data);
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to update user');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'Failed to update user'));
   }
 
-  return response.json();
+  return updated;
 }
 
 async function removeUser(id: string) {
-  const response = await fetch(`/api/users/${id}`, {
-    method: 'DELETE'
-  });
+  const { error } = await api.api.users({ id }).delete();
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to delete user');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'Failed to delete user'));
   }
 }
 
 async function putUserActive({ id, active }: { id: string; active: boolean }) {
-  const response = await fetch(`/api/users/${id}/active`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ active })
-  });
+  const { data, error } = await api.api.users({ id }).active.put({ active });
 
-  if (!response.ok) {
-    const error = await response.json();
+  if (error) {
     throw new Error(
-      error.error ?? `Failed to ${active ? 'activate' : 'deactivate'} user`
+      edenErrorMessage(
+        error,
+        `Failed to ${active ? 'activate' : 'deactivate'} user`
+      )
     );
   }
 
-  return response.json();
+  return data;
 }
 
 async function postResendVerification(id: string) {
-  const response = await fetch(`/api/users/${id}/resend-verification`, {
-    method: 'POST'
-  });
+  const { data, error } = await api.api
+    .users({ id })
+    ['resend-verification'].post();
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to resend verification email');
+  if (error) {
+    throw new Error(
+      edenErrorMessage(error, 'Failed to resend verification email')
+    );
   }
 
-  return response.json();
+  return data;
 }
 
 async function fetchUserOrganizations(userId: string): Promise<Membership[]> {
-  const response = await fetch(`/api/users/${userId}/organizations`);
+  const { data, error } = await api.api
+    .users({ id: userId })
+    .organizations.get();
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to fetch user organizations');
+  if (error) {
+    throw new Error(
+      edenErrorMessage(error, 'Failed to fetch user organizations')
+    );
   }
 
-  return response.json();
+  return data as unknown as Membership[];
 }
 
 async function fetchAllOrganizations(): Promise<Organization[]> {
-  const response = await fetch('/api/organizations?all=true');
+  const { data, error } = await api.api.organizations.get({
+    query: { all: 'true' }
+  });
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to fetch organizations');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'Failed to fetch organizations'));
   }
 
-  return response.json();
+  return data as unknown as Organization[];
 }
 
 async function putUserOrganizations({
@@ -139,22 +133,17 @@ async function putUserOrganizations({
   userId: string;
   organizationIds: string[];
 }): Promise<Membership[]> {
-  const response = await fetch(`/api/users/${userId}/organizations`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ organizationIds })
-  });
+  const { data, error } = await api.api
+    .users({ id: userId })
+    .organizations.put({ organizationIds });
 
-  if (!response.ok) {
+  if (error) {
     throw new Error(
-      await _extractLimitOrError(
-        response,
-        'Failed to update user organizations'
-      )
+      _extractLimitOrError(error, 'Failed to update user organizations')
     );
   }
 
-  return response.json();
+  return data as unknown as Membership[];
 }
 
 async function putUserActiveOrganization({
@@ -164,15 +153,14 @@ async function putUserActiveOrganization({
   userId: string;
   organizationId: string | null;
 }): Promise<void> {
-  const response = await fetch(`/api/users/${userId}/active-organization`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ organizationId })
-  });
+  const { error } = await api.api
+    .users({ id: userId })
+    ['active-organization'].put({ organizationId });
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to update active organization');
+  if (error) {
+    throw new Error(
+      edenErrorMessage(error, 'Failed to update active organization')
+    );
   }
 }
 

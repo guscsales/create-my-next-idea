@@ -1,7 +1,6 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { authClient } from '@legacy/plugins/auth/auth-client';
 import { cmniConfig } from '@repo/config';
 import { Button } from '@repo/ui/core-components/button';
 import {
@@ -18,13 +17,35 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
-import { useI18n } from '@/lib/i18n';
+import { api } from '@/lib/api';
+import { authClient } from '@/lib/auth-client';
+import { type I18nLanguage, setLocaleCookieClient, useI18n } from '@/lib/i18n';
 import { type LoginSchema, loginSchema } from '../_validators/login-validator';
 
 const isPasswordMode = cmniConfig.loginType === 'emailAndPassword';
 
 function encodeOAuthQuery(query: string) {
   return btoa(query).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/**
+ * Locale carry-forward on login (deferred from the backend): the legacy Better
+ * Auth `session.create.after` hook synced the user's stored locale into the
+ * admin + www cookies. That side effect can't live on the frontend-only backend
+ * anymore, so after a successful password sign-in we read the resolved locale
+ * from the backend and write the cookies web-app-side. Best-effort — on failure
+ * `getLocale` still falls back to Accept-Language negotiation.
+ */
+async function _syncLocaleCookieOnLogin() {
+  try {
+    const { data } = await api.api.account.metadata.get();
+    const locale = (data as { locale?: I18nLanguage } | null)?.locale;
+    if (locale) {
+      setLocaleCookieClient(locale, ['admin', 'www']);
+    }
+  } catch {
+    // best-effort
+  }
 }
 
 export function SignInForm() {
@@ -64,6 +85,7 @@ export function SignInForm() {
           return;
         }
 
+        await _syncLocaleCookieOnLogin();
         router.push(redirectTo);
         return;
       }

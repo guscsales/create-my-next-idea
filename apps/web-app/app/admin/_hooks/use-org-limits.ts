@@ -2,6 +2,7 @@
 
 import type { PlanId, PlanLimitKey } from '@legacy/factory/plans';
 import { useQuery } from '@tanstack/react-query';
+import { api } from '@/lib/api';
 
 export interface OrgLimitsResponse {
   planId: PlanId;
@@ -15,9 +16,11 @@ export function orgLimitsQueryOptions(orgId: string) {
   return {
     queryKey: ['org-limits', orgId] as const,
     queryFn: async (): Promise<OrgLimitsResponse> => {
-      const r = await fetch(`/api/organizations/${orgId}/limits`);
-      if (!r.ok) throw new Error('Failed to load limits');
-      return r.json();
+      const { data, error } = await api.api
+        .organizations({ id: orgId })
+        .limits.get();
+      if (error) throw new Error('Failed to load limits');
+      return data as unknown as OrgLimitsResponse;
     },
     staleTime: 30_000
   };

@@ -1,9 +1,31 @@
 // @vitest-environment jsdom
 
+import { LANGUAGES } from '@legacy/factory/languages';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import enDictionary from '@/app/admin/_i18n/dictionaries/en.json';
+import { I18nProvider } from '@/lib/i18n';
+
+// Mock the Eden client — the hook calls
+// `api.api.organizations({ id }).metadata.put`.
+const { apiMock, orgById } = vi.hoisted(() => {
+  const byId = { metadata: { put: vi.fn() } };
+  const organizations = vi.fn(() => byId);
+  return { apiMock: { api: { organizations } }, orgById: byId };
+});
+
+vi.mock('@/lib/api', () => ({
+  api: apiMock,
+  edenErrorMessage: (
+    error: { value?: { error?: unknown } } | null,
+    fallback: string
+  ) => {
+    const message = error?.value?.error;
+    return typeof message === 'string' ? message : fallback;
+  }
+}));
 
 function createWrapper() {
   const queryClient = new QueryClient({
@@ -23,19 +45,14 @@ function createWrapper() {
   };
 }
 
-import { LANGUAGES } from '@legacy/factory/languages';
-import enDictionary from '@/app/admin/_i18n/dictionaries/en.json';
-import { I18nProvider } from '@/lib/i18n';
-
 describe('useOrgMetadataMutation', () => {
   beforeEach(() => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: () => Promise.resolve({ niche: 'technology_saas' })
-      })
-    );
+    apiMock.api.organizations.mockClear();
+    orgById.metadata.put.mockReset();
+    orgById.metadata.put.mockResolvedValue({
+      data: { niche: 'technology_saas' },
+      error: null
+    });
   });
 
   it('should update metadata via PUT with entries', async () => {
@@ -54,10 +71,8 @@ describe('useOrgMetadataMutation', () => {
       });
     });
 
-    const [url, options] = vi.mocked(fetch).mock.calls[0];
-    expect(url).toBe('/api/organizations/org-1/metadata');
-    expect(options?.method).toBe('PUT');
-    expect(JSON.parse(options?.body as string)).toEqual({
+    expect(apiMock.api.organizations).toHaveBeenCalledWith({ id: 'org-1' });
+    expect(orgById.metadata.put).toHaveBeenCalledWith({
       entries: {
         niche: 'technology_saas',
         recraftStyle: 'Photorealism'
@@ -66,13 +81,10 @@ describe('useOrgMetadataMutation', () => {
   });
 
   it('should handle metadata update error', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: () => Promise.resolve({ error: 'Invalid metadata' })
-      })
-    );
+    orgById.metadata.put.mockResolvedValue({
+      data: null,
+      error: { value: { error: 'Invalid metadata' } }
+    });
 
     const { useOrgMetadataMutation } = await import(
       '../use-org-metadata-mutation'

@@ -1,5 +1,6 @@
 import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, edenErrorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import type { UpdateOrganizationFormData } from '../_validators/organization';
 
@@ -11,12 +12,11 @@ interface OrganizationRecord {
 }
 
 async function fetchOrganization(id: string): Promise<OrganizationRecord> {
-  const response = await fetch(`/api/organizations/${id}`);
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
-    throw new Error(body?.error ?? 'admin_orgs_toast_error_load');
+  const { data, error } = await api.api.organizations({ id }).get();
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'admin_orgs_toast_error_load'));
   }
-  return response.json();
+  return data as unknown as OrganizationRecord;
 }
 
 interface CreateOrganizationPayload {
@@ -26,18 +26,13 @@ interface CreateOrganizationPayload {
 }
 
 async function postOrganization(data: CreateOrganizationPayload) {
-  const response = await fetch('/api/organizations', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
+  const { data: created, error } = await api.api.organizations.post(data);
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'admin_orgs_toast_error_create');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'admin_orgs_toast_error_create'));
   }
 
-  return response.json();
+  return created;
 }
 
 async function putOrganization({
@@ -47,28 +42,22 @@ async function putOrganization({
   id: string;
   data: UpdateOrganizationFormData;
 }) {
-  const response = await fetch(`/api/organizations/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
+  const { data: updated, error } = await api.api
+    .organizations({ id })
+    .put(data);
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'admin_orgs_toast_error_update');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'admin_orgs_toast_error_update'));
   }
 
-  return response.json();
+  return updated;
 }
 
 async function removeOrganization(id: string) {
-  const response = await fetch(`/api/organizations/${id}`, {
-    method: 'DELETE'
-  });
+  const { error } = await api.api.organizations({ id }).delete();
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'admin_orgs_toast_error_delete');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'admin_orgs_toast_error_delete'));
   }
 }
 

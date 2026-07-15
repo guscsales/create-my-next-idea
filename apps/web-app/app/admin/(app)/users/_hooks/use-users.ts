@@ -9,7 +9,7 @@ import {
   parseAsStringLiteral,
   useQueryStates
 } from 'nuqs';
-import qs from 'qs';
+import { api, edenErrorMessage } from '@/lib/api';
 
 type User = {
   id: string;
@@ -47,8 +47,8 @@ async function fetchUsers(params: {
   search: string;
   organizationId?: string;
 }): Promise<PaginatedResult<User>> {
-  const query = qs.stringify(
-    {
+  const { data, error } = await api.api.users.get({
+    query: {
       page: params.page,
       pageSize: params.pageSize,
       sortBy: params.sortBy,
@@ -57,18 +57,14 @@ async function fetchUsers(params: {
       ...(params.organizationId
         ? { organizationId: params.organizationId }
         : {})
-    },
-    { skipNulls: true }
-  );
+    }
+  });
 
-  const response = await fetch(`/api/users?${query}`);
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'Failed to fetch users');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'Failed to fetch users'));
   }
 
-  return response.json();
+  return data as unknown as PaginatedResult<User>;
 }
 
 interface UseUsersOptions {

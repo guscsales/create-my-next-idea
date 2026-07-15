@@ -78,6 +78,37 @@ export function formatCookieValue(
   return `${source}:${locale}`;
 }
 
+/**
+ * Client-side locale-cookie writer — the web-app half of the locale
+ * carry-forward the backend can no longer do (the legacy Better Auth
+ * `session.create.after` hook and `PUT /api/account/metadata` route set these
+ * cookies server-side; both now live in the frontend post-migration). Writes
+ * the same cookie name/value/attributes the legacy code used
+ * (`formatCookieValue` + `i18nConfig.cookieSettings`). No-ops on the server.
+ */
+export function setLocaleCookieClient(
+  locale: I18nLanguage,
+  scopes: I18nScope[] = ['admin'],
+  source: I18nCookieSource = 'manual'
+): void {
+  if (typeof document === 'undefined') return;
+
+  const { maxAge, path, sameSite, secure } = i18nConfig.cookieSettings;
+  const attributes = [
+    `Max-Age=${maxAge}`,
+    `Path=${path}`,
+    `SameSite=${sameSite}`
+  ];
+  if (secure) attributes.push('Secure');
+  const serializedAttributes = attributes.join('; ');
+  const value = formatCookieValue(source, locale);
+
+  for (const scope of scopes) {
+    // biome-ignore lint/suspicious/noDocumentCookie: matches the sidebar cookie pattern; Cookie Store API not yet available across all targets.
+    document.cookie = `${getLocaleCookieKey(scope)}=${value}; ${serializedAttributes}`;
+  }
+}
+
 export function localeFromUrlPrefix(pathname: string): I18nLanguage | null {
   for (const code of LANGUAGE_CODES) {
     const prefix = LANGUAGES[code].urlPrefix;

@@ -1,8 +1,4 @@
 import { PLANS } from '@legacy/factory/plans';
-import {
-  requireBillingActive,
-  requireSession
-} from '@legacy/plugins/auth/auth-guard';
 import { AbilityProvider } from '@legacy/plugins/authorization/ability-provider';
 import type {
   AppAction,
@@ -18,6 +14,7 @@ import { BuildingIcon, UsersIcon } from 'lucide-react';
 import { cookies, headers } from 'next/headers';
 import { getI18n } from '@/app/admin/_i18n/server';
 import { AdminSidebar } from '@/app/admin/(app)/_components/admin-sidebar';
+import { requireBillingActive, requireSession } from '@/lib/auth-guards';
 
 type NavItemWithAbility = {
   title: string;

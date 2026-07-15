@@ -8,6 +8,22 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import enDictionary from '@/app/admin/_i18n/dictionaries/en.json';
 import { I18nProvider } from '@/lib/i18n';
 
+// Mock the Eden client — the hook now calls `api.api.account.metadata.put`.
+const { apiMock } = vi.hoisted(() => ({
+  apiMock: { api: { account: { metadata: { put: vi.fn() } } } }
+}));
+
+vi.mock('@/lib/api', () => ({
+  api: apiMock,
+  edenErrorMessage: (
+    error: { value?: { error?: unknown } } | null,
+    fallback: string
+  ) => {
+    const message = error?.value?.error;
+    return typeof message === 'string' ? message : fallback;
+  }
+}));
+
 function createWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } }
@@ -28,16 +44,14 @@ function createWrapper() {
 
 describe('useAccountMetadata', () => {
   beforeEach(() => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: () => Promise.resolve({ locale: 'pt' })
-      })
-    );
+    apiMock.api.account.metadata.put.mockReset();
+    apiMock.api.account.metadata.put.mockResolvedValue({
+      data: { locale: 'pt' },
+      error: null
+    });
   });
 
-  it('PUTs the new locale to /api/account/metadata', async () => {
+  it('PUTs the new locale via the Eden client', async () => {
     const { useAccountMetadata } = await import('../use-account-metadata');
 
     const { result } = renderHook(() => useAccountMetadata(), {
@@ -48,21 +62,31 @@ describe('useAccountMetadata', () => {
       await result.current.updateAccountMetadata({ locale: 'pt' });
     });
 
-    const [url, options] = vi.mocked(fetch).mock.calls[0];
-    expect(url).toBe('/api/account/metadata');
-    expect(options?.method).toBe('PUT');
-    expect(JSON.parse(options?.body as string)).toEqual({ locale: 'pt' });
+    expect(apiMock.api.account.metadata.put).toHaveBeenCalledWith({
+      locale: 'pt'
+    });
+  });
+
+  it('sets the admin locale cookie from the resolved response locale', async () => {
+    const { useAccountMetadata } = await import('../use-account-metadata');
+
+    const { result } = renderHook(() => useAccountMetadata(), {
+      wrapper: createWrapper()
+    });
+
+    await act(async () => {
+      await result.current.updateAccountMetadata({ locale: 'pt' });
+    });
+
+    // The web-app locale carry-forward writes the admin cookie client-side.
+    expect(document.cookie).toContain('manual:pt');
   });
 
   it('throws on a server error response', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: () =>
-          Promise.resolve({ error: 'Failed to update account metadata' })
-      })
-    );
+    apiMock.api.account.metadata.put.mockResolvedValue({
+      data: null,
+      error: { value: { error: 'Failed to update account metadata' } }
+    });
 
     const { useAccountMetadata } = await import('../use-account-metadata');
 

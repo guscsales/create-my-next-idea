@@ -2,6 +2,7 @@
 
 import { toast } from '@repo/ui/core-components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api, edenErrorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 
 interface UseOrgMetadataMutationOptions {
@@ -18,18 +19,15 @@ async function putOrgMetadata({
   entries: Record<string, string | null>;
   fallbackError: string;
 }) {
-  const response = await fetch(`/api/organizations/${orgId}/metadata`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ entries })
-  });
+  const { data, error } = await api.api
+    .organizations({ id: orgId })
+    .metadata.put({ entries });
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? fallbackError);
+  if (error) {
+    throw new Error(edenErrorMessage(error, fallbackError));
   }
 
-  return response.json();
+  return data;
 }
 
 export function useOrgMetadataMutation(

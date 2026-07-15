@@ -9,6 +9,7 @@ export {
   isI18nLanguage,
   localeFromUrlPrefix,
   parseCookieValue,
+  setLocaleCookieClient,
   stripUrlPrefix
 } from './config';
 export type {

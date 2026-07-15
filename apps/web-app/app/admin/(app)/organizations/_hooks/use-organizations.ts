@@ -9,7 +9,7 @@ import {
   parseAsStringLiteral,
   useQueryStates
 } from 'nuqs';
-import qs from 'qs';
+import { api, edenErrorMessage } from '@/lib/api';
 
 type Organization = {
   id: string;
@@ -42,25 +42,21 @@ async function fetchOrganizations(params: {
   sortDirection: 'asc' | 'desc';
   search: string;
 }): Promise<PaginatedResult<Organization>> {
-  const query = qs.stringify(
-    {
+  const { data, error } = await api.api.organizations.get({
+    query: {
       page: params.page,
       pageSize: params.pageSize,
       sortBy: params.sortBy,
       sortDirection: params.sortDirection,
       ...(params.search ? { search: params.search } : {})
-    },
-    { skipNulls: true }
-  );
+    }
+  });
 
-  const response = await fetch(`/api/organizations?${query}`);
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error ?? 'admin_orgs_toast_error_fetch');
+  if (error) {
+    throw new Error(edenErrorMessage(error, 'admin_orgs_toast_error_fetch'));
   }
 
-  return response.json();
+  return data as unknown as PaginatedResult<Organization>;
 }
 
 export function useOrganizations() {

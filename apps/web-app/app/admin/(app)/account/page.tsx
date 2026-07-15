@@ -2,12 +2,12 @@ import {
   getUserMetadata,
   resolveUserLocale
 } from '@legacy/factory/metadata/services/user-metadata-service';
-import { requireSession } from '@legacy/plugins/auth/auth-guard';
 import { AppPageContent } from '@repo/ui/app-components/app-page-content';
 import { AppPageHeader } from '@repo/ui/app-components/app-page-header';
 import { PageSectionHeader } from '@repo/ui/app-components/page-section-header';
 import type { Metadata } from 'next';
 import { getI18n } from '@/app/admin/_i18n/server';
+import { requireSession } from '@/lib/auth-guards';
 import { PreferencesCard } from './_components/preferences-card';
 import { ProfileCard } from './_components/profile-card';
 

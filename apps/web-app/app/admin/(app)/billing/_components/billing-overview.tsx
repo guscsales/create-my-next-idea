@@ -1,6 +1,5 @@
 'use client';
 
-import type { SessionOrganizationBilling } from '@legacy/plugins/auth/auth-service';
 import type {
   DefaultPaymentMethod,
   LatestFailedInvoice
@@ -17,6 +16,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { useDateLocale } from '@/app/admin/_i18n/use-date-locale';
+import type { SessionOrganizationBilling } from '@/lib/auth-guards';
 import { useI18n } from '@/lib/i18n';
 import { CancelSubscriptionDialog } from './cancel-subscription-dialog';
 

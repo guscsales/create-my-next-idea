@@ -1,7 +1,6 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { authClient } from '@legacy/plugins/auth/auth-client';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -53,6 +52,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
+import { authClient } from '@/lib/auth-client';
 import { useI18n } from '@/lib/i18n';
 import { OrganizationsMultiSelect } from '../../organizations/_components/organization-multi-select-select';
 import { useUser } from '../_hooks/use-user';

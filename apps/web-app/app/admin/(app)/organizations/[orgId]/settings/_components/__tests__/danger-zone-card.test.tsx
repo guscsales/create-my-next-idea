@@ -18,6 +18,26 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush, refresh: mockRefresh })
 }));
 
+// The api-key regeneration flows through the Eden-backed `useApiKeyMutation`
+// hook. (The delete flow uses an inline component `fetch` to the still-present
+// legacy route, so it keeps its fetch mock below.)
+const { apiMock, orgById } = vi.hoisted(() => {
+  const byId = { 'public-key': { post: vi.fn() } };
+  const organizations = vi.fn(() => byId);
+  return { apiMock: { api: { organizations } }, orgById: byId };
+});
+
+vi.mock('@/lib/api', () => ({
+  api: apiMock,
+  edenErrorMessage: (
+    error: { value?: { error?: unknown } } | null,
+    fallback: string
+  ) => {
+    const message = error?.value?.error;
+    return typeof message === 'string' ? message : fallback;
+  }
+}));
+
 function createWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } }
@@ -131,13 +151,10 @@ describe('DangerZoneCard', () => {
   it('should call regenerate API on confirm', async () => {
     const user = userEvent.setup();
     const newKey = 'cmni_NewKeyAfterRegeneration12345';
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: () => Promise.resolve({ apiKey: newKey })
-      })
-    );
+    orgById['public-key'].post.mockResolvedValue({
+      data: { apiKey: newKey },
+      error: null
+    });
 
     render(<DangerZoneCard orgId="org-1" organizationName="Acme Corp" />, {
       wrapper: createWrapper()
@@ -152,10 +169,7 @@ describe('DangerZoneCard', () => {
     });
     await user.click(confirmButton);
 
-    expect(fetch).toHaveBeenCalledWith('/api/organizations/org-1/public-key', {
-      method: 'POST'
-    });
-
-    vi.unstubAllGlobals();
+    expect(apiMock.api.organizations).toHaveBeenCalledWith({ id: 'org-1' });
+    expect(orgById['public-key'].post).toHaveBeenCalled();
   });
 });

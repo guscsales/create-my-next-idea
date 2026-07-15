@@ -29,8 +29,10 @@ export type App = typeof app;
 
 // Only bind a port when run as the entrypoint (`bun src/index.ts`). Under
 // vitest (Node), `import.meta.main` is undefined, so importing `app` in tests
-// never opens a socket.
-if (import.meta.main) {
+// never opens a socket. `import.meta.main` is Bun-specific; the cast keeps this
+// module type-clean when the web-app imports `App` under its own (non-Bun)
+// tsconfig via the Eden type-only dependency.
+if ((import.meta as { main?: boolean }).main) {
   app.listen({ port: env.PORT, hostname: '0.0.0.0' });
   logger.info(`backend on :${env.PORT}`);
 }

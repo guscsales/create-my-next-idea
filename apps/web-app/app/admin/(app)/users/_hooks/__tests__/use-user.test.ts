@@ -27,6 +27,36 @@ const mockAllOrganizations = [
   { id: 'org2', name: 'Org Two', slug: 'org-two' }
 ];
 
+// Mock the Eden client. `api.api.users` is both a collection (`.post`) and a
+// callable scoping to an id, whose nested resources mirror the backend routes.
+const { apiMock, userById } = vi.hoisted(() => {
+  const byId = {
+    put: vi.fn(),
+    delete: vi.fn(),
+    active: { put: vi.fn() },
+    'resend-verification': { post: vi.fn() },
+    organizations: { get: vi.fn(), put: vi.fn() },
+    'active-organization': { put: vi.fn() }
+  };
+  const users = Object.assign(
+    vi.fn(() => byId),
+    { post: vi.fn() }
+  );
+  const organizations = { get: vi.fn() };
+  return { apiMock: { api: { users, organizations } }, userById: byId };
+});
+
+vi.mock('@/lib/api', () => ({
+  api: apiMock,
+  edenErrorMessage: (
+    error: { value?: { error?: unknown } } | null,
+    fallback: string
+  ) => {
+    const message = error?.value?.error;
+    return typeof message === 'string' ? message : fallback;
+  }
+}));
+
 function createWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } }
@@ -40,17 +70,37 @@ function createWrapper() {
   };
 }
 
-describe('useUser', () => {
-  beforeEach(() => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: () => Promise.resolve(mockCreatedUser)
-      })
-    );
+beforeEach(() => {
+  apiMock.api.users.mockClear();
+  apiMock.api.users.post.mockReset().mockResolvedValue({
+    data: mockCreatedUser,
+    error: null
   });
+  apiMock.api.organizations.get.mockReset().mockResolvedValue({
+    data: mockAllOrganizations,
+    error: null
+  });
+  userById.put.mockReset().mockResolvedValue({
+    data: mockCreatedUser,
+    error: null
+  });
+  userById.delete.mockReset().mockResolvedValue({ data: null, error: null });
+  userById.active.put.mockReset().mockResolvedValue({ data: {}, error: null });
+  userById['resend-verification'].post
+    .mockReset()
+    .mockResolvedValue({ data: {}, error: null });
+  userById.organizations.get
+    .mockReset()
+    .mockResolvedValue({ data: mockMemberships, error: null });
+  userById.organizations.put
+    .mockReset()
+    .mockResolvedValue({ data: mockMemberships, error: null });
+  userById['active-organization'].put
+    .mockReset()
+    .mockResolvedValue({ data: null, error: null });
+});
 
+describe('useUser', () => {
   it('should create a user via POST', async () => {
     const { useUser } = await import('../use-user');
 
@@ -66,10 +116,9 @@ describe('useUser', () => {
       expect(user).toEqual(mockCreatedUser);
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/users', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: 'John Doe', email: 'john@example.com' })
+    expect(apiMock.api.users.post).toHaveBeenCalledWith({
+      name: 'John Doe',
+      email: 'john@example.com'
     });
   });
 
@@ -87,19 +136,14 @@ describe('useUser', () => {
       });
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/users/u1', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: 'Updated', email: 'updated@example.com' })
+    expect(apiMock.api.users).toHaveBeenCalledWith({ id: 'u1' });
+    expect(userById.put).toHaveBeenCalledWith({
+      name: 'Updated',
+      email: 'updated@example.com'
     });
   });
 
   it('should delete a user via DELETE', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({}) })
-    );
-
     const { useUser } = await import('../use-user');
 
     const { result } = renderHook(() => useUser(), {
@@ -110,20 +154,15 @@ describe('useUser', () => {
       await result.current.deleteUser('u1');
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/users/u1', {
-      method: 'DELETE'
-    });
+    expect(apiMock.api.users).toHaveBeenCalledWith({ id: 'u1' });
+    expect(userById.delete).toHaveBeenCalled();
   });
 
   it('should handle create error', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: () =>
-          Promise.resolve({ error: 'A user with this email already exists' })
-      })
-    );
+    apiMock.api.users.post.mockResolvedValue({
+      data: null,
+      error: { value: { error: 'A user with this email already exists' } }
+    });
 
     const { useUser } = await import('../use-user');
 
@@ -152,11 +191,8 @@ describe('useUser', () => {
       await result.current.setUserActive({ id: 'u1', active: false });
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/users/u1/active', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ active: false })
-    });
+    expect(apiMock.api.users).toHaveBeenCalledWith({ id: 'u1' });
+    expect(userById.active.put).toHaveBeenCalledWith({ active: false });
   });
 
   it('should resend verification via POST', async () => {
@@ -170,34 +206,11 @@ describe('useUser', () => {
       await result.current.resendVerification('u1');
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/users/u1/resend-verification', {
-      method: 'POST'
-    });
+    expect(apiMock.api.users).toHaveBeenCalledWith({ id: 'u1' });
+    expect(userById['resend-verification'].post).toHaveBeenCalled();
   });
 
   it('should fetch user organizations when userId is provided', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockImplementation((url: string) => {
-        if (url.includes('/api/organizations?all=true')) {
-          return Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve(mockAllOrganizations)
-          });
-        }
-        if (url.includes('/organizations')) {
-          return Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve(mockMemberships)
-          });
-        }
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({})
-        });
-      })
-    );
-
     const { useUser } = await import('../use-user');
 
     const { result } = renderHook(() => useUser('u1'), {
@@ -212,22 +225,6 @@ describe('useUser', () => {
   });
 
   it('should fetch all organizations', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockImplementation((url: string) => {
-        if (url.includes('/api/organizations?all=true')) {
-          return Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve(mockAllOrganizations)
-          });
-        }
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve([])
-        });
-      })
-    );
-
     const { useUser } = await import('../use-user');
 
     const { result } = renderHook(() => useUser(), {
@@ -242,22 +239,6 @@ describe('useUser', () => {
   });
 
   it('should sync user organizations via PUT', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockImplementation((url: string, init?: RequestInit) => {
-        if (url.includes('/organizations') && init?.method === 'PUT') {
-          return Promise.resolve({
-            ok: true,
-            json: () => Promise.resolve(mockMemberships)
-          });
-        }
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve([])
-        });
-      })
-    );
-
     const { useUser } = await import('../use-user');
 
     const { result } = renderHook(() => useUser('u1'), {
@@ -272,10 +253,9 @@ describe('useUser', () => {
       expect(memberships).toEqual(mockMemberships);
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/users/u1/organizations', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ organizationIds: ['org1'] })
+    expect(apiMock.api.users).toHaveBeenCalledWith({ id: 'u1' });
+    expect(userById.organizations.put).toHaveBeenCalledWith({
+      organizationIds: ['org1']
     });
   });
 });

@@ -28,8 +28,23 @@ vi.mock('nuqs', () => ({
   useQueryStates: () => [mockParams, mockSetParams]
 }));
 
-// Mock fetch
-const mockFetchResponse = {
+// Mock the Eden client — the hook now calls `api.api.users.get`.
+const { apiMock } = vi.hoisted(() => ({
+  apiMock: { api: { users: { get: vi.fn() } } }
+}));
+
+vi.mock('@/lib/api', () => ({
+  api: apiMock,
+  edenErrorMessage: (
+    error: { value?: { error?: unknown } } | null,
+    fallback: string
+  ) => {
+    const message = error?.value?.error;
+    return typeof message === 'string' ? message : fallback;
+  }
+}));
+
+const mockResponse = {
   data: [
     {
       id: '1',
@@ -59,13 +74,11 @@ function createWrapper() {
 
 describe('useUsers', () => {
   beforeEach(() => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: () => Promise.resolve(mockFetchResponse)
-      })
-    );
+    apiMock.api.users.get.mockReset();
+    apiMock.api.users.get.mockResolvedValue({
+      data: mockResponse,
+      error: null
+    });
     mockParams = {
       page: 1,
       pageSize: 20,
@@ -89,12 +102,12 @@ describe('useUsers', () => {
       expect(result.current.isLoadingUsers).toBe(false);
     });
 
-    expect(result.current.users).toEqual(mockFetchResponse.data);
-    expect(result.current.pagination).toEqual(mockFetchResponse.pagination);
+    expect(result.current.users).toEqual(mockResponse.data);
+    expect(result.current.pagination).toEqual(mockResponse.pagination);
     expect(result.current.usersError).toBeNull();
   });
 
-  it('should call fetch with correct query string', async () => {
+  it('should call the Eden client with the correct query', async () => {
     const { useUsers } = await import('../use-users');
 
     renderHook(() => useUsers(), {
@@ -102,25 +115,24 @@ describe('useUsers', () => {
     });
 
     await waitFor(() => {
-      expect(fetch).toHaveBeenCalled();
+      expect(apiMock.api.users.get).toHaveBeenCalled();
     });
 
-    const fetchCall = vi.mocked(fetch).mock.calls[0][0] as string;
-    expect(fetchCall).toContain('/api/users');
-    expect(fetchCall).toContain('page=1');
-    expect(fetchCall).toContain('pageSize=20');
-    expect(fetchCall).toContain('sortBy=name');
-    expect(fetchCall).toContain('sortDirection=asc');
+    expect(apiMock.api.users.get).toHaveBeenCalledWith({
+      query: expect.objectContaining({
+        page: 1,
+        pageSize: 20,
+        sortBy: 'name',
+        sortDirection: 'asc'
+      })
+    });
   });
 
   it('should handle fetch errors', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: () => Promise.resolve({ error: 'Server error' })
-      })
-    );
+    apiMock.api.users.get.mockResolvedValue({
+      data: null,
+      error: { value: { error: 'Server error' } }
+    });
 
     const { useUsers } = await import('../use-users');
 
@@ -146,7 +158,7 @@ describe('useUsers', () => {
     expect(result.current.params).toEqual(mockParams);
   });
 
-  it('should include organizationId in fetch query when provided', async () => {
+  it('should include organizationId in the query when provided', async () => {
     const { useUsers } = await import('../use-users');
 
     renderHook(() => useUsers({ organizationId: 'org-123' }), {
@@ -154,14 +166,15 @@ describe('useUsers', () => {
     });
 
     await waitFor(() => {
-      expect(fetch).toHaveBeenCalled();
+      expect(apiMock.api.users.get).toHaveBeenCalled();
     });
 
-    const fetchCall = vi.mocked(fetch).mock.calls[0][0] as string;
-    expect(fetchCall).toContain('organizationId=org-123');
+    expect(apiMock.api.users.get).toHaveBeenCalledWith({
+      query: expect.objectContaining({ organizationId: 'org-123' })
+    });
   });
 
-  it('should not include organizationId in fetch query when not provided', async () => {
+  it('should not include organizationId in the query when not provided', async () => {
     const { useUsers } = await import('../use-users');
 
     renderHook(() => useUsers(), {
@@ -169,10 +182,10 @@ describe('useUsers', () => {
     });
 
     await waitFor(() => {
-      expect(fetch).toHaveBeenCalled();
+      expect(apiMock.api.users.get).toHaveBeenCalled();
     });
 
-    const fetchCall = vi.mocked(fetch).mock.calls[0][0] as string;
-    expect(fetchCall).not.toContain('organizationId');
+    const query = apiMock.api.users.get.mock.calls[0][0].query;
+    expect(query).not.toHaveProperty('organizationId');
   });
 });

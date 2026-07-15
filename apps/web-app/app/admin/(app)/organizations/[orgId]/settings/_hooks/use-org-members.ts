@@ -1,6 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { api } from '@/lib/api';
 
 interface OrgMember {
   memberId: string;
@@ -13,13 +14,15 @@ interface OrgMember {
 }
 
 async function fetchOrgMembers(orgId: string): Promise<OrgMember[]> {
-  const response = await fetch(`/api/organizations/${orgId}/users`);
+  const { data, error } = await api.api
+    .organizations({ id: orgId })
+    .users.get();
 
-  if (!response.ok) {
+  if (error) {
     throw new Error('Failed to fetch organization members');
   }
 
-  return response.json();
+  return data as unknown as OrgMember[];
 }
 
 export function useOrgMembers(orgId: string) {

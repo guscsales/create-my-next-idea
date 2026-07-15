@@ -14,6 +14,32 @@ const mockCreatedOrg = {
   slug: 'test-org'
 };
 
+// Mock the Eden client. `api.api.organizations` is BOTH a collection object
+// (`.post`) and a callable that scopes to an id (`(...).get/.put/.delete`).
+const { apiMock, orgById } = vi.hoisted(() => {
+  const byId = {
+    get: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn()
+  };
+  const organizations = Object.assign(
+    vi.fn(() => byId),
+    { post: vi.fn() }
+  );
+  return { apiMock: { api: { organizations } }, orgById: byId };
+});
+
+vi.mock('@/lib/api', () => ({
+  api: apiMock,
+  edenErrorMessage: (
+    error: { value?: { error?: unknown } } | null,
+    fallback: string
+  ) => {
+    const message = error?.value?.error;
+    return typeof message === 'string' ? message : fallback;
+  }
+}));
+
 function createWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } }
@@ -34,13 +60,18 @@ function createWrapper() {
 
 describe('useOrganization', () => {
   beforeEach(() => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: () => Promise.resolve(mockCreatedOrg)
-      })
-    );
+    apiMock.api.organizations.mockClear();
+    apiMock.api.organizations.post.mockReset();
+    orgById.get.mockReset();
+    orgById.put.mockReset();
+    orgById.delete.mockReset();
+    apiMock.api.organizations.post.mockResolvedValue({
+      data: mockCreatedOrg,
+      error: null
+    });
+    orgById.get.mockResolvedValue({ data: mockCreatedOrg, error: null });
+    orgById.put.mockResolvedValue({ data: mockCreatedOrg, error: null });
+    orgById.delete.mockResolvedValue({ data: null, error: null });
   });
 
   it('should create an organization via POST', async () => {
@@ -58,10 +89,9 @@ describe('useOrganization', () => {
       expect(org).toEqual(mockCreatedOrg);
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/organizations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: 'Test Org', slug: 'test-org' })
+    expect(apiMock.api.organizations.post).toHaveBeenCalledWith({
+      name: 'Test Org',
+      slug: 'test-org'
     });
   });
 
@@ -79,19 +109,14 @@ describe('useOrganization', () => {
       });
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/organizations/org1', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: 'Updated Org', slug: 'updated-org' })
+    expect(apiMock.api.organizations).toHaveBeenCalledWith({ id: 'org1' });
+    expect(orgById.put).toHaveBeenCalledWith({
+      name: 'Updated Org',
+      slug: 'updated-org'
     });
   });
 
   it('should delete an organization via DELETE', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({}) })
-    );
-
     const { useOrganization } = await import('../use-organization');
 
     const { result } = renderHook(() => useOrganization(), {
@@ -102,20 +127,15 @@ describe('useOrganization', () => {
       await result.current.deleteOrganization('org1');
     });
 
-    expect(fetch).toHaveBeenCalledWith('/api/organizations/org1', {
-      method: 'DELETE'
-    });
+    expect(apiMock.api.organizations).toHaveBeenCalledWith({ id: 'org1' });
+    expect(orgById.delete).toHaveBeenCalled();
   });
 
   it('should handle create error', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: () =>
-          Promise.resolve({ error: 'Organization slug already exists' })
-      })
-    );
+    apiMock.api.organizations.post.mockResolvedValue({
+      data: null,
+      error: { value: { error: 'Organization slug already exists' } }
+    });
 
     const { useOrganization } = await import('../use-organization');
 
@@ -134,13 +154,10 @@ describe('useOrganization', () => {
   });
 
   it('should handle update error', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: () => Promise.resolve({ error: 'Failed to update organization' })
-      })
-    );
+    orgById.put.mockResolvedValue({
+      data: null,
+      error: { value: { error: 'Failed to update organization' } }
+    });
 
     const { useOrganization } = await import('../use-organization');
 
@@ -159,13 +176,10 @@ describe('useOrganization', () => {
   });
 
   it('should handle delete error', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: () => Promise.resolve({ error: 'Failed to delete organization' })
-      })
-    );
+    orgById.delete.mockResolvedValue({
+      data: null,
+      error: { value: { error: 'Failed to delete organization' } }
+    });
 
     const { useOrganization } = await import('../use-organization');
 

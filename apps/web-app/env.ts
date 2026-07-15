@@ -10,6 +10,7 @@ const envSchema = z.object({
   BETTER_AUTH_SECRET: z.string(),
   BETTER_AUTH_URL: z.url(),
   BETTER_AUTH_ALLOWED_ORIGINS: z.string(),
+  NEXT_PUBLIC_API_URL: z.url(),
   NEXT_PUBLIC_WEBSITE_URL: z.url(),
   RESEND_API_KEY: z.string(),
   RESEND_FROM_EMAIL: z.string(),
