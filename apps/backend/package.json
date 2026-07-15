@@ -23,6 +23,8 @@
     "@repo/logger": "workspace:*",
     "@trigger.dev/sdk": "4.4.3",
     "better-auth": "1.6.5",
+    "date-fns": "^4.1.0",
+    "drizzle-orm": "^0.45.1",
     "elysia": "^1.4.29",
     "resend": "^6.9.4",
     "stripe": "^22.1.1",
@@ -30,6 +32,10 @@
   },
   "devDependencies": {
     "@trigger.dev/build": "4.4.3",
-    "@vitejs/plugin-react": "^5.1.4"
+    "@vitejs/plugin-react": "^5.1.4",
+    "@vitest/coverage-v8": "^4.0.18",
+    "dotenv": "^17.3.1",
+    "trigger.dev": "^4.4.3",
+    "vitest": "^4.0.18"
   }
 }
