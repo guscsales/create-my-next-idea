@@ -182,6 +182,41 @@ describe('POST /api/auth/signup (custom form route)', () => {
     expect(refreshedUser.activeOrganizationId).toBe(org.id);
   });
 
+  it('forwards Better Auth Set-Cookie so email/password signup auto-logs-in', async () => {
+    const email = `signup-cookie-${Date.now()}@example.com`;
+    const res = await app.handle(
+      new Request('http://localhost/api/auth/signup', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          name: 'Cookie User',
+          organizationName: 'Acme Inc',
+          password: 'super-secret-123'
+        })
+      })
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ status: true });
+
+    // The response must carry the session cookie (auto-login).
+    const cookie = cookieHeaderFrom(res);
+    expect(cookie).not.toBe('');
+
+    // And that cookie must resolve a real session for the new user.
+    const sessionRes = await app.handle(
+      new Request('http://localhost/api/auth/get-session', {
+        method: 'GET',
+        headers: { cookie }
+      })
+    );
+    expect(sessionRes.status).toBe(200);
+    const session = (await sessionRes.json()) as {
+      user: { email: string };
+    } | null;
+    expect(session?.user.email).toBe(email);
+  });
+
   it('returns 409 { error: { code: "email_already_in_use" } } for a duplicate email and creates no new user', async () => {
     const email = `dupe-${Date.now()}@example.com`;
     const body = {

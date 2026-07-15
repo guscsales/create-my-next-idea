@@ -48,13 +48,26 @@ export const signupRoutes = new Elysia().post(
     );
 
     if (cmniConfig.loginType === 'emailAndPassword' && password) {
-      await auth.api.signUpEmail({
+      // Forward Better Auth's `Set-Cookie` so a successful signup auto-logs the
+      // user in. The legacy web-app relied on the `nextCookies()` plugin to
+      // bridge these cookies into Next.js' cookie store; on this Elysia server
+      // there is no such bridge, so we must copy them onto the response
+      // ourselves. `returnHeaders: true` surfaces the session `Set-Cookie`
+      // header(s) alongside the normal JSON response.
+      const { headers } = await auth.api.signUpEmail({
         body: { email, name, password, callbackURL: callbackURL ?? '/admin' },
-        headers: request.headers
+        headers: request.headers,
+        returnHeaders: true
       });
+      const setCookies = headers.getSetCookie?.() ?? [];
+      if (setCookies.length > 0) {
+        set.headers['set-cookie'] = setCookies;
+      }
       return { status: true };
     }
 
+    // Magic-link signup only sends an email — no session is created until the
+    // link is clicked, so there is no `Set-Cookie` to forward here.
     await auth.api.signInMagicLink({
       body: { email, name, callbackURL: callbackURL ?? '/admin' },
       headers: request.headers

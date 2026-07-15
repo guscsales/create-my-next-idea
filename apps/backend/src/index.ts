@@ -8,6 +8,7 @@ import { authModule } from './modules/auth';
 import { billingModule } from './modules/billing';
 import { metadataModule } from './modules/metadata';
 import { organizationsModule } from './modules/organizations';
+import { sessionModule } from './modules/session';
 import { usersModule } from './modules/users';
 
 const logger = createLoggerClient('backend');
@@ -16,6 +17,7 @@ export const app = new Elysia()
   .use(cors({ origin: env.WEBSITE_URL, credentials: true }))
   .use(errorHandler)
   .use(authModule)
+  .use(sessionModule)
   .use(usersModule)
   .use(organizationsModule)
   .use(metadataModule)
