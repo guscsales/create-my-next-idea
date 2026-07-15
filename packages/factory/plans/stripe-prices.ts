@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import { PLAN_IDS, type PlanId } from '@repo/contracts/plans';
 import { env } from '@/env';
 

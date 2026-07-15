@@ -5,6 +5,7 @@ import { env } from '../env';
 import { errorHandler } from './lib/error-handler';
 import { adminModule } from './modules/admin';
 import { authModule } from './modules/auth';
+import { billingModule } from './modules/billing';
 import { metadataModule } from './modules/metadata';
 import { organizationsModule } from './modules/organizations';
 import { usersModule } from './modules/users';
@@ -19,6 +20,7 @@ export const app = new Elysia()
   .use(organizationsModule)
   .use(metadataModule)
   .use(adminModule)
+  .use(billingModule)
   .get('/health', () => ({ status: 'ok' }));
 
 export type App = typeof app;

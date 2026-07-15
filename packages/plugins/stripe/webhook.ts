@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import { createLoggerClient } from '@repo/logger';
 import type Stripe from 'stripe';
 import { env } from '@/env';

@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import type { PlanId, PlanStatus } from '@legacy/factory/plans';
 import { resolvePlanIdFromPriceId as _resolvePlanIdFromPriceId } from '@legacy/factory/plans/stripe-prices';
 import {

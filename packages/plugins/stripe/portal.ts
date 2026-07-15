@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import { createLoggerClient } from '@repo/logger';
 import { getStripeClient } from './client';
 import { getOrCreateStripeCustomer } from './customer';

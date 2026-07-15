@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import { getUserLocale } from '@legacy/factory/metadata/services/user-metadata-service';
 import { PLANS, type PlanId, type PlanStatus } from '@legacy/factory/plans';
 import {

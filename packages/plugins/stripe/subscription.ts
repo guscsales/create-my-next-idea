@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import type { PlanId } from '@legacy/factory/plans';
 import { getStripePriceId } from '@legacy/factory/plans/stripe-prices';
 import { getSubscriptionByOrganizationId } from '@legacy/factory/subscriptions/services/subscription-service';

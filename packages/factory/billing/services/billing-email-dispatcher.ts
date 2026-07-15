@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import type { SubscriptionSyncResult } from '@legacy/factory/billing/services/billing-state-service';
 import type { stripeSendBillingEmail } from '@legacy/trigger/stripe-send-billing-email';
 import { triggerTask } from '@legacy/trigger/utils';

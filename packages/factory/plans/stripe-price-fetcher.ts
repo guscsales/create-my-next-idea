@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/modules/billing — deleted in T16
 import 'server-only';
 
 import { getStripeClient } from '@legacy/plugins/stripe/client';
