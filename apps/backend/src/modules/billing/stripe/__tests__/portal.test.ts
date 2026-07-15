@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/env', () => ({
-  env: { STRIPE_SECRET_KEY: 'sk_test_123' }
+  env: { PAYMENT_PROVIDER_SECRET_KEY: 'sk_test_123' }
 }));
 
 const portalCreate = vi.fn();

@@ -72,19 +72,19 @@ required key crashes the process immediately. **Required:**
 | Var | Notes |
 |---|---|
 | `DATABASE_URL` | Postgres connection URL |
-| `BETTER_AUTH_SECRET` | Better Auth signing secret |
-| `BETTER_AUTH_URL` | backend public URL (`https://api.<domain>`) |
-| `BETTER_AUTH_ALLOWED_ORIGINS` | comma-separated trusted origins |
-| `STRIPE_SECRET_KEY` | Stripe server key |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
-| `RESEND_API_KEY` | Resend API key |
-| `RESEND_FROM_EMAIL` | verified sender |
-| `TRIGGER_SECRET_KEY` | Trigger.dev secret |
+| `AUTH_PROVIDER_SECRET` | Better Auth signing secret |
+| `AUTH_PROVIDER_URL` | backend public URL (`https://api.<domain>`) |
+| `AUTH_PROVIDER_ALLOWED_ORIGINS` | comma-separated trusted origins |
+| `PAYMENT_PROVIDER_SECRET_KEY` | Stripe server key |
+| `PAYMENT_PROVIDER_WEBHOOK_SECRET` | Stripe webhook signing secret |
+| `EMAIL_PROVIDER_API_KEY` | Resend API key |
+| `EMAIL_PROVIDER_FROM_EMAIL` | verified sender |
+| `JOBS_QUEUE_PROVIDER_SECRET_KEY` | Trigger.dev secret |
 | `ENCRYPTION_SECRET` | **64 hex chars = 32-byte AES-256-GCM key.** Easy to miss — it is required, `min(32)`, and AES-256 needs exactly 32 bytes. |
 | `INTERNAL_API_KEY` | guards the internal onboard route |
 | `WEBSITE_URL` | web-app public URL (Stripe return URLs, CORS origin) |
 
-**Optional:** `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_PRO`, `COOKIE_DOMAIN` (enables
+**Optional:** `PAYMENT_PROVIDER_PRICE_STARTER`, `PAYMENT_PROVIDER_PRICE_PRO`, `COOKIE_DOMAIN` (enables
 cross-subdomain cookies — see gotcha G3), `PORT` (defaults to **80** for Vercel Container
 Images).
 

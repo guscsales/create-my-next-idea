@@ -46,53 +46,13 @@ bun install
 
 ## Environment setup
 
-No `.env` files are committed — everything under `.env*` is gitignored. Create the files below by hand. Bun auto-loads `apps/backend/.env`, and Next auto-loads `apps/web-app/.env.local`. The DB tooling (`bun db:*`) reads `DATABASE_URL` from a **repo-root `.env.local`**.
+No `.env` files are committed — everything under `.env*` is gitignored, so create them by hand. Every variable is **documented, with a comment, in the `env.ts` that validates it** — that is the single source of truth, and this README intentionally lists none:
 
-The full backend variable reference (with notes on each) is in [`docs/MIGRATION-GUIDE.md` §2](docs/MIGRATION-GUIDE.md#2-prerequisites--required-env). A minimal, copy-pasteable local setup:
+- **`apps/backend/env.ts`** — all backend variables (auth / payment / email / jobs providers, database, encryption, internal key, cookies, port). Validated at boot; the process crashes if a required one is missing. Bun auto-loads `apps/backend/.env`.
+- **`apps/web-app/env.ts`** — the frontend's public (`NEXT_PUBLIC_*`) values only; it holds no server secrets. Next auto-loads `apps/web-app/.env.local`.
+- **repo-root `.env.local`** — read by the Drizzle tooling (`bun db:*`) for `DATABASE_URL`.
 
-**`apps/backend/.env`** — the backend validates these with Zod at boot and crashes if any required one is missing.
-
-```bash
-# --- Local dev topology (backend :2609, web-app :7879) ---
-PORT=2609
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/create_my_next_idea
-BETTER_AUTH_SECRET=dev-secret-change-me-at-least-32-characters
-BETTER_AUTH_URL=http://localhost:2609
-BETTER_AUTH_ALLOWED_ORIGINS=http://localhost:7879,http://localhost:2609
-WEBSITE_URL=http://localhost:7879
-
-# --- AES-256-GCM key: exactly 64 hex chars (32 bytes). Generate: openssl rand -hex 32 ---
-ENCRYPTION_SECRET=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-INTERNAL_API_KEY=dev-internal-api-key
-
-# --- Third-party (dummy placeholders boot fine; real keys needed to exercise flows) ---
-STRIPE_SECRET_KEY=sk_test_placeholder
-STRIPE_WEBHOOK_SECRET=whsec_test_placeholder
-RESEND_API_KEY=re_test_placeholder
-RESEND_FROM_EMAIL=dev@example.com
-TRIGGER_SECRET_KEY=tr_test_placeholder
-
-# --- Optional ---
-# STRIPE_PRICE_STARTER=price_...
-# STRIPE_PRICE_PRO=price_...
-# COOKIE_DOMAIN=.example.com   # enables cross-subdomain cookies (prod only)
-```
-
-**`apps/web-app/.env.local`** — what the frontend actually needs:
-
-```bash
-NEXT_PUBLIC_API_URL=http://localhost:2609
-NEXT_PUBLIC_WEBSITE_URL=http://localhost:7879
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_placeholder
-```
-
-> `apps/web-app/env.ts` still declares several server-only vars (a known deferred cleanup from the migration). The frontend only relies on the `NEXT_PUBLIC_*` set above.
-
-**`.env.local`** (repo root) — read by the Drizzle tooling (`bun db:push`, `db:migrate`, `db:studio`, `db:generate`):
-
-```bash
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/create_my_next_idea
-```
+Open each `env.ts`, copy the keys it declares into the matching `.env` file, and fill in your values. Local dev topology: backend on `:2609`, web-app on `:7879`.
 
 ---
 

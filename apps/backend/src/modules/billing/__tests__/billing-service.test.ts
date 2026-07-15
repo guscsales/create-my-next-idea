@@ -4,10 +4,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // env module the source imports (aliased `@/env` == `apps/backend/env.ts`).
 vi.mock('@/env', () => ({
   env: {
-    STRIPE_SECRET_KEY: 'sk_test_123',
-    STRIPE_WEBHOOK_SECRET: 'whsec_test',
-    STRIPE_PRICE_STARTER: 'price_solo',
-    STRIPE_PRICE_PRO: 'price_scale'
+    PAYMENT_PROVIDER_SECRET_KEY: 'sk_test_123',
+    PAYMENT_PROVIDER_WEBHOOK_SECRET: 'whsec_test',
+    PAYMENT_PROVIDER_PRICE_STARTER: 'price_solo',
+    PAYMENT_PROVIDER_PRICE_PRO: 'price_scale'
   }
 }));
 

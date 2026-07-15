@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/env', () => ({
   env: {
-    STRIPE_PRICE_STARTER: 'price_test_solo',
-    STRIPE_PRICE_PRO: 'price_test_scale'
+    PAYMENT_PROVIDER_PRICE_STARTER: 'price_test_solo',
+    PAYMENT_PROVIDER_PRICE_PRO: 'price_test_scale'
   }
 }));
 

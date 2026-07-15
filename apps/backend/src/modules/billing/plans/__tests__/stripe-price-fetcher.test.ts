@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/env', () => ({
   env: {
-    STRIPE_SECRET_KEY: 'sk_test_123',
-    STRIPE_PRICE_STARTER: 'price_test_solo',
-    STRIPE_PRICE_PRO: 'price_test_scale'
+    PAYMENT_PROVIDER_SECRET_KEY: 'sk_test_123',
+    PAYMENT_PROVIDER_PRICE_STARTER: 'price_test_solo',
+    PAYMENT_PROVIDER_PRICE_PRO: 'price_test_scale'
   }
 }));
 

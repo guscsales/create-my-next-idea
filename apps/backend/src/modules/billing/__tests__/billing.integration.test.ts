@@ -25,7 +25,7 @@ const app = new Elysia().use(errorHandler).use(billingModule);
 
 // Real Stripe SDK — used ONLY for offline HMAC signing (no network). The async
 // crypto variants are required under both Bun (production) and Node (vitest).
-const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
+const stripe = new Stripe(env.PAYMENT_PROVIDER_SECRET_KEY, {
   apiVersion: '2026-04-22.dahlia',
   typescript: true
 });
@@ -155,7 +155,7 @@ describe('POST /api/stripe/webhook raw-body integrity (integration)', () => {
   it('verifies a genuine signature over the exact raw bytes and records the event', async () => {
     const signature = await stripe.webhooks.generateTestHeaderStringAsync({
       payload,
-      secret: env.STRIPE_WEBHOOK_SECRET
+      secret: env.PAYMENT_PROVIDER_WEBHOOK_SECRET
     });
 
     const res = await signedRequest(payload, signature);
@@ -168,7 +168,7 @@ describe('POST /api/stripe/webhook raw-body integrity (integration)', () => {
   it('short-circuits a re-delivered event as duplicate (idempotency PK)', async () => {
     const signature = await stripe.webhooks.generateTestHeaderStringAsync({
       payload,
-      secret: env.STRIPE_WEBHOOK_SECRET
+      secret: env.PAYMENT_PROVIDER_WEBHOOK_SECRET
     });
 
     const first = await signedRequest(payload, signature);
@@ -186,7 +186,7 @@ describe('POST /api/stripe/webhook raw-body integrity (integration)', () => {
   it('rejects a tampered body with 400 invalid_signature (Elysia never corrupts the raw bytes)', async () => {
     const signature = await stripe.webhooks.generateTestHeaderStringAsync({
       payload,
-      secret: env.STRIPE_WEBHOOK_SECRET
+      secret: env.PAYMENT_PROVIDER_WEBHOOK_SECRET
     });
 
     // Same signature, one extra byte on the body → HMAC must not match.

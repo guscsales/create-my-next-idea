@@ -61,9 +61,9 @@ const defaultCookieAttributes = env.COOKIE_DOMAIN
 
 export const auth = betterAuth({
   basePath: '/api/auth',
-  baseURL: env.BETTER_AUTH_URL,
-  secret: env.BETTER_AUTH_SECRET,
-  trustedOrigins: env.BETTER_AUTH_ALLOWED_ORIGINS.split(',').map((s) =>
+  baseURL: env.AUTH_PROVIDER_URL,
+  secret: env.AUTH_PROVIDER_SECRET,
+  trustedOrigins: env.AUTH_PROVIDER_ALLOWED_ORIGINS.split(',').map((s) =>
     s.trim()
   ),
   database: drizzleAdapter(db, {

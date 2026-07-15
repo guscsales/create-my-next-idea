@@ -8,8 +8,8 @@ import { env } from '../../../../env';
  */
 const PLAN_TO_STRIPE_PRICE_ID: Record<PlanId, string | undefined> = {
   trial: undefined,
-  starter: env.STRIPE_PRICE_STARTER,
-  pro: env.STRIPE_PRICE_PRO,
+  starter: env.PAYMENT_PROVIDER_PRICE_STARTER,
+  pro: env.PAYMENT_PROVIDER_PRICE_PRO,
   enterprise: undefined
 };
 

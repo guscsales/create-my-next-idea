@@ -11,9 +11,11 @@ interface SendEmailParams {
 }
 
 function getFromEmail(): string {
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
+  const fromEmail = process.env.EMAIL_PROVIDER_FROM_EMAIL;
   if (!fromEmail) {
-    throw new Error('RESEND_FROM_EMAIL environment variable is not set');
+    throw new Error(
+      'EMAIL_PROVIDER_FROM_EMAIL environment variable is not set'
+    );
   }
   return fromEmail;
 }

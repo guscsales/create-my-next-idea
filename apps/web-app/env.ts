@@ -5,29 +5,22 @@ if (process.env.USE_DOTENV) {
   config({ path: '.env.local' });
 }
 
+/**
+ * Web-app environment. The frontend is a pure client of the backend: it holds
+ * NO server secrets, NO database URL, and NO third-party server SDKs. Keep this
+ * schema to public (`NEXT_PUBLIC_*`) values plus the handful of build/runtime
+ * toggles the app itself reads. Document each variable here, not in the README.
+ */
 const envSchema = z.object({
-  DATABASE_URL: z.url(),
-  BETTER_AUTH_SECRET: z.string(),
-  BETTER_AUTH_URL: z.url(),
-  BETTER_AUTH_ALLOWED_ORIGINS: z.string(),
+  // Base URL of the backend API (Elysia). Everything the web-app does — the
+  // Eden client, RSC auth guards, server-side fetches — targets this origin.
+  // Dev: http://localhost:2609.
   NEXT_PUBLIC_API_URL: z.url(),
+  // Public URL of this web-app itself. Used to build canonical / OG URLs in the
+  // CMS. Dev: http://localhost:7879.
   NEXT_PUBLIC_WEBSITE_URL: z.url(),
-  RESEND_API_KEY: z.string(),
-  RESEND_FROM_EMAIL: z.string(),
-  INTERNAL_API_KEY: z.string(),
-  TRIGGER_SECRET_KEY: z.string(),
-  ENCRYPTION_SECRET: z
-    .string()
-    .min(32, 'Encryption secret must be at least 32 characters'),
-  STRIPE_SECRET_KEY: z.string(),
-  NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z.string(),
-  STRIPE_WEBHOOK_SECRET: z.string(),
-  STRIPE_PRICE_STARTER: z.string().optional(),
-  STRIPE_PRICE_PRO: z.string().optional(),
-  ENABLE_TELEMETRY: z
-    .preprocess((val) => val === 'true' || val === true, z.boolean())
-    .optional()
-    .default(false),
+  // Optional dev override: force a country code for geo / currency resolution
+  // instead of deriving it from request headers. Leave unset in production.
   MOCK_COUNTRY: z.string().optional()
 });
 

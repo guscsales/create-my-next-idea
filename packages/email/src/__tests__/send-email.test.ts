@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-process.env.RESEND_API_KEY = 're_test_123';
-process.env.RESEND_FROM_EMAIL =
+process.env.EMAIL_PROVIDER_API_KEY = 're_test_123';
+process.env.EMAIL_PROVIDER_FROM_EMAIL =
   'Create My Next Idea <notifications@example.com>';
 
 const mockSend = vi.fn();

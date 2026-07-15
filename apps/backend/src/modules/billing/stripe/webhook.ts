@@ -38,9 +38,9 @@ export async function verifyAndParse(
     );
   }
 
-  if (!env.STRIPE_WEBHOOK_SECRET) {
+  if (!env.PAYMENT_PROVIDER_WEBHOOK_SECRET) {
     throw new StripeSignatureVerificationError(
-      'STRIPE_WEBHOOK_SECRET is not set'
+      'PAYMENT_PROVIDER_WEBHOOK_SECRET is not set'
     );
   }
 
@@ -49,7 +49,7 @@ export async function verifyAndParse(
     return await stripe.webhooks.constructEventAsync(
       params.rawBody,
       params.signature,
-      env.STRIPE_WEBHOOK_SECRET
+      env.PAYMENT_PROVIDER_WEBHOOK_SECRET
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : 'unknown error';
