@@ -16,7 +16,7 @@ import { MailCheckIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
+import { type Resolver, useForm } from 'react-hook-form';
 import { useI18n } from '@/lib/i18n';
 import {
   type SignupSchema,
@@ -40,7 +40,12 @@ export function SignUpForm() {
     setError,
     formState: { errors }
   } = useForm<SignupSchema>({
-    resolver: zodResolver(signupSchema)
+    // `signupSchema` is chosen at runtime from `cmniConfig.loginType`
+    // (password schema in emailAndPassword mode, base schema otherwise), so its
+    // static type is a union that TS widens to the base shape. The form always
+    // works in `SignupSchema` terms and the password inputs only render in
+    // password mode, so cast the resolver to keep runtime validation intact.
+    resolver: zodResolver(signupSchema) as unknown as Resolver<SignupSchema>
   });
 
   function onSubmit(data: SignupSchema) {

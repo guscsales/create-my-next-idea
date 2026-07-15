@@ -110,7 +110,9 @@ export function AdminSidebar({
         pillCanceled: t('admin_nav_user_pill_canceled'),
         pillUnpaid: t('admin_nav_user_pill_unpaid')
       }}
-      onLogout={() => authClient.signOut()}
+      onLogout={async () => {
+        await authClient.signOut();
+      }}
     />
   );
 }

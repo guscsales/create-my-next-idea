@@ -110,14 +110,14 @@ describe('useLimitGuard', () => {
     mockUseOrgLimits.mockReturnValue({ data: undefined, isLoading: false });
     mockFetchQuery.mockResolvedValue({
       planId: 'starter',
-      limits: { contents_per_month: { limit: 20, used: 20, remaining: 0 } }
+      limits: { organizations: { limit: 20, used: 20, remaining: 0 } }
     });
     const { result } = renderHook(() =>
-      useLimitGuard('org_1', 'contents_per_month')
+      useLimitGuard('org_1', 'organizations')
     );
     await result.current.check();
     expect(mockPush).toHaveBeenCalledWith(
-      '/admin/billing?limit=contents_per_month#plans'
+      '/admin/billing?limit=organizations#plans'
     );
   });
 });

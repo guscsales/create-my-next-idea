@@ -42,7 +42,7 @@ export function ForgotPasswordForm() {
 
   function onSubmit(data: ForgotPasswordSchema) {
     startTransition(async () => {
-      const { error } = await authClient.forgetPassword({
+      const { error } = await authClient.requestPasswordReset({
         email: data.email,
         redirectTo: '/auth/reset-password'
       });
