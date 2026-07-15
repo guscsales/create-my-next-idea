@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/trigger — deleted in T16
 import { db } from '@repo/db';
 import { subscriptions } from '@repo/db/schemas';
 import { createLoggerClient } from '@repo/logger';

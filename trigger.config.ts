@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/trigger.config.ts — deleted in T16
 import { ffmpeg } from '@trigger.dev/build/extensions/core';
 import { defineConfig } from '@trigger.dev/sdk/v3';
 

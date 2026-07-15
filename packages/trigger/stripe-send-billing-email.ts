@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/trigger — deleted in T16
 import { getBillingRecipientForUser } from '@legacy/factory/billing/services/billing-recipient-service';
 import { sendEmail } from '@repo/email';
 import SubscriptionActiveEmail from '@repo/email/templates/billing-templates/subscription-active';

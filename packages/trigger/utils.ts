@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/lib/trigger.ts — deleted in T16
 import { createLoggerClient } from '@repo/logger';
 import {
   type AnyTask,

@@ -1,3 +1,4 @@
+// LEGACY: superseded by apps/backend/src/lib/__tests__/trigger.test.ts — deleted in T16
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/env', () => ({
