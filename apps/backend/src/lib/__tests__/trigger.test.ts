@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockTriggerSdk = vi.fn();
+const mockConfigure = vi.fn();
 const loggerInfo = vi.fn();
 const loggerError = vi.fn();
 
 vi.mock('@trigger.dev/sdk', () => ({
+  configure: (...args: unknown[]) => mockConfigure(...args),
   tasks: {
     trigger: (...args: unknown[]) => mockTriggerSdk(...args)
   }
@@ -110,5 +112,15 @@ describe('triggerTask', () => {
         errorName: undefined
       })
     );
+  });
+
+  it('configures the SDK with the jobs-queue secret on module load', async () => {
+    vi.resetModules();
+    mockConfigure.mockClear();
+    await import('../trigger');
+
+    expect(mockConfigure).toHaveBeenCalledWith({
+      accessToken: expect.any(String)
+    });
   });
 });

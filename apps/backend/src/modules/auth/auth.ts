@@ -45,17 +45,17 @@ function _acceptLanguageFrom(
 const COOKIE_PREFIX = 'create-my-next-idea';
 
 /**
- * Cross-subdomain cookie config. When `COOKIE_DOMAIN` is set (e.g.
+ * Cross-subdomain cookie config. When `AUTH_PROVIDER_COOKIE_DOMAIN` is set (e.g.
  * `.example.com`), cookies are shared across the api + web subdomains and must
  * be `SameSite=None; Secure` to survive cross-site XHR. When unset (local dev,
  * same-origin), we leave Better Auth's secure same-site defaults in place.
  */
 const crossSubDomainCookies = {
-  enabled: !!env.COOKIE_DOMAIN,
-  domain: env.COOKIE_DOMAIN
+  enabled: !!env.AUTH_PROVIDER_COOKIE_DOMAIN,
+  domain: env.AUTH_PROVIDER_COOKIE_DOMAIN
 };
 
-const defaultCookieAttributes = env.COOKIE_DOMAIN
+const defaultCookieAttributes = env.AUTH_PROVIDER_COOKIE_DOMAIN
   ? ({ sameSite: 'none', secure: true, partitioned: false } as const)
   : undefined;
 

@@ -1,10 +1,17 @@
 import { createLoggerClient } from '@repo/logger';
 import {
   type AnyTask,
+  configure,
   type TaskIdentifier,
   type TaskPayload,
   tasks
 } from '@trigger.dev/sdk';
+import { env } from '@/env';
+
+// Authenticate the dispatcher with the vendor-neutral jobs-queue secret. This
+// replaces the SDK's implicit `TRIGGER_SECRET_KEY` process.env lookup, so the
+// codebase references only `JOBS_QUEUE_PROVIDER_SECRET_KEY`.
+configure({ accessToken: env.JOBS_QUEUE_PROVIDER_SECRET_KEY });
 
 /**
  * Fire-and-forget Trigger.dev dispatch helper — copied from
