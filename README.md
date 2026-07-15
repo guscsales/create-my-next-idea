@@ -160,7 +160,7 @@ Run a single file:
 bun vitest run apps/backend/src/modules/users/__tests__/user-service.test.ts
 ```
 
-Integration suites (`*.integration.test.ts`) each launch their own throwaway `postgres:17` container, push the schema, and tear it down on exit. See [`.ai/TESTING.md`](.ai/TESTING.md) for the full testing contract (error-case coverage, response-body assertions, no-regressions rule).
+Integration suites (`*.integration.test.ts`) each launch their own throwaway `postgres:17` container, push the schema, and tear it down on exit. See [`.agents/docs/TESTING.md`](.agents/docs/TESTING.md) for the full testing contract (error-case coverage, response-body assertions, no-regressions rule).
 
 ---
 
@@ -213,8 +213,8 @@ packages/
 ## Further docs
 
 - [`docs/MIGRATION-GUIDE.md`](docs/MIGRATION-GUIDE.md) — full migration playbook, env reference, gotchas, Docker notes.
-- [`.ai/`](.ai/) — curated reference for AI coding tools and human onboarding:
-  - [`.ai/ARCHITECTURE.md`](.ai/ARCHITECTURE.md) — monorepo layout, backend 4-layer pattern, request flow, auth/session topology.
-  - [`.ai/PATTERNS.md`](.ai/PATTERNS.md) — copy-follow patterns (new module, Eden hook, React Query naming, cache invalidation, forms, i18n).
-  - [`.ai/UI.md`](.ai/UI.md) — UI conventions (`@repo/ui`, mobile-first, motion, alignment).
-  - [`.ai/TESTING.md`](.ai/TESTING.md) — the testing contract.
+- [`.agents/docs/`](.agents/docs/) — curated reference for AI coding tools and human onboarding:
+  - [`.agents/docs/ARCHITECTURE.md`](.agents/docs/ARCHITECTURE.md) — monorepo layout, backend 4-layer pattern, request flow, auth/session topology.
+  - [`.agents/docs/PATTERNS.md`](.agents/docs/PATTERNS.md) — copy-follow patterns (new module, Eden hook, React Query naming, cache invalidation, forms, i18n).
+  - [`.agents/docs/UI.md`](.agents/docs/UI.md) — UI conventions (`@repo/ui`, mobile-first, motion, alignment).
+  - [`.agents/docs/TESTING.md`](.agents/docs/TESTING.md) — the testing contract.
