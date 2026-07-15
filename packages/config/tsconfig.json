@@ -1,10 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "rootDir": "src",
-    "paths": {
-      "@/*": ["../../apps/web-app/*"]
-    }
+    "rootDir": "src"
   },
   "include": ["src"]
 }

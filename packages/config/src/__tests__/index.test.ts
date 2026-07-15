@@ -1,15 +1,14 @@
 import path from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-vi.mock('@/env', () => ({
-  env: {
-    NEXT_PUBLIC_WEBSITE_URL: 'https://example.com/'
-  }
-}));
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('@repo/config', () => {
   beforeEach(() => {
     vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_WEBSITE_URL', 'https://example.com/');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it('exposes site with a trailing slash stripped from the URL', async () => {
